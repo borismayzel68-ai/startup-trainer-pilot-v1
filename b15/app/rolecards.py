@@ -41,12 +41,42 @@ UI = {
             k_h='Ihr LSM-Plan in diesem Browser', k_none='Noch kein Plan. Machen Sie den LSM-Selbstcheck — Lückenkarte und Plan erscheinen hier.',
             k_go='LSM-Selbstcheck starten', k_cont='LSM-Plan öffnen', k_sub='Diese Technologie hinzufügen', k_untitled='Technologie ohne Titel', k_note='Der Plan bleibt nur in diesem Browser-Tab und wird nirgends gesendet.'),
 }
+# Вариант А, п. 5: «Срок и стоимость следующего шага» на странице «Мой план». Только на этой странице, поэтому строки лежат
+# не в UI (он встроен в 24 страницы), а в data-est раздела. Своих цифр нет: срок и стоимость берутся из паспорта проекта
+# самого посетителя; без записи или без источника — «НЕТ ДАННЫХ». Слова «проверено/подтверждено/доказано», уровни E и обещания не используются.
+KEST = {
+ 'ru': dict(h='Срок и стоимость следующего шага — гипотеза', step='Следующий шаг по плану', zone='зона',
+            nostep='По вашей карте все пять зон закрыты документами — следующего шага по плану нет.',
+            term='Срок', cost='Стоимость',
+            nd_term='НЕТ ДАННЫХ — срок не назван', nd_cost='НЕТ ДАННЫХ — стоимость не названа',
+            nd_src='НЕТ ДАННЫХ — у цифры нет источника, поэтому она не показана',
+            own='ваша запись в паспорте проекта, документов к ней мы не видели', cost_for='шаг паспорта',
+            note='Nocvela не называет сроки и цены сама: цифра без источника не показывается. Это гипотеза для разговора, а не обещание и не прайс. Срок и стоимость называет исполнитель шага или специалист, письменно.',
+            fill='Заполнить в паспорте проекта', ask='Попросить специалиста назвать срок и цену'),
+ 'en': dict(h='Time and cost of the next step — a hypothesis', step='Next step in your plan', zone='zone',
+            nostep='On your map all five zones are covered by documents — there is no next step in the plan.',
+            term='Time', cost='Cost',
+            nd_term='NO DATA — no date given', nd_cost='NO DATA — no cost given',
+            nd_src='NO DATA — the figure has no source, so it is not shown',
+            own='your entry in the project passport; we have not seen documents for it', cost_for='passport step',
+            note='Nocvela does not name times or prices itself: a figure without a source is not shown. This is a hypothesis for a conversation, not a promise and not a price list. The time and cost are named in writing by whoever carries out the step, or by a specialist.',
+            fill='Fill in the project passport', ask='Ask a specialist to name the time and price'),
+ 'de': dict(h='Zeit und Kosten des nächsten Schritts — eine Hypothese', step='Nächster Schritt im Plan', zone='Zone',
+            nostep='Auf Ihrer Karte sind alle fünf Zonen durch Dokumente belegt — im Plan gibt es keinen nächsten Schritt.',
+            term='Zeit', cost='Kosten',
+            nd_term='KEINE DATEN — kein Termin genannt', nd_cost='KEINE DATEN — keine Kosten genannt',
+            nd_src='KEINE DATEN — die Zahl hat keine Quelle und wird deshalb nicht gezeigt',
+            own='Ihr Eintrag im Projektpass; Dokumente dazu haben wir nicht gesehen', cost_for='Pass-Schritt',
+            note='Nocvela nennt Zeiten und Preise nicht selbst: eine Zahl ohne Quelle wird nicht gezeigt. Das ist eine Hypothese für ein Gespräch, kein Versprechen und keine Preisliste. Zeit und Kosten nennt schriftlich, wer den Schritt ausführt, oder eine Fachperson.',
+            fill='Projektpass ausfüllen', ask='Fachperson um Zeit und Preis bitten'),
+}
 ROLEKEY = {'buyers': 'buyers', 'licensees': 'licensees', 'investors': 'investors', 'funds': 'funds', 'transfer': 'transfer', 'experts': 'experts', 'kabinet': 'kabinet'}
 def section(key, lang, pre):
     if key not in ROLEKEY: return ''
     u = UI[lang]
     if key == 'kabinet':
-        return f'<section class="rcards" id="nv-rcards" data-mode="kabinet"><h2>{e(u["k_h"])}</h2><div id="nv-kab"><p>{e(u["k_none"])}</p><p><a class="btn s" href="{pre}/mvp/lsm/#selfcheck">{e(u["k_go"])}</a></p></div></section>'
+        est = e(json.dumps(KEST[lang], ensure_ascii=False))
+        return f'<section class="rcards" id="nv-rcards" data-mode="kabinet" data-est="{est}"><h2>{e(u["k_h"])}</h2><div id="nv-kab"><p>{e(u["k_none"])}</p><p><a class="btn s" href="{pre}/mvp/lsm/#selfcheck">{e(u["k_go"])}</a></p></div></section>'
     m = MODES[key]
     nxt = '' if key == 'experts' else '<h3>%s</h3><ol class="rnext">%s</ol>' % (e(u['next_h']), ''.join('<li>%s</li>' % e(x) for x in u['next']))
     sub = '<p class="lead2">%s</p><div class="chips" id="nv-rzones"></div>' % e(u['exp_sub']) if key == 'experts' else ''

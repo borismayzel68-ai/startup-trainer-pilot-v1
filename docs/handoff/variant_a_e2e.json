@@ -1,0 +1,102 @@
+{
+ "K1_no_plan_no_block": {
+  "pass": true,
+  "ev": ""
+ },
+ "K2_block_present": {
+  "pass": true,
+  "ev": "Срок и стоимость следующего шага — гипотеза  Следующий шаг по плану: Клиника (зона) — Прот"
+ },
+ "K2_first_open_step_is_clin": {
+  "pass": true,
+  "ev": ""
+ },
+ "K2_term_nodata": {
+  "pass": true,
+  "ev": ""
+ },
+ "K2_cost_nodata": {
+  "pass": true,
+  "ev": ""
+ },
+ "K2_no_digits_invented": {
+  "pass": true,
+  "ev": "цифр в блоке: 0"
+ },
+ "K2_disclaimer": {
+  "pass": true,
+  "ev": ""
+ },
+ "K2_links": {
+  "pass": true,
+  "ev": ""
+ },
+ "K3_late_stage_first_is_com": {
+  "pass": true,
+  "ev": "Срок и стоимость следующего шага — гипотеза  Следующий шаг по плану: Продажи (зона) — Договор или письмо о пилоте с источником оплаты  Срок "
+ },
+ "K4_care_reg_text": {
+  "pass": true,
+  "ev": "Срок и стоимость следующего шага — гипотеза  Следующий шаг по плану: Регуляторика (зона) — Письменная позиция специалиста: относится ли сервис к медицинской деятельности или к медизделиям и какие доку"
+ },
+ "K5_all_docs_no_step": {
+  "pass": true,
+  "ev": "Срок и стоимость следующего шага — гипотеза  По вашей карте все пять зон закрыты документами — следующего шага по плану "
+ },
+ "K6_due_shown": {
+  "pass": true,
+  "ev": ""
+ },
+ "K6_cost_shown_with_source": {
+  "pass": true,
+  "ev": ""
+ },
+ "K7_figure_without_source_hidden": {
+  "pass": true,
+  "ev": "называет сроки и цены сама: цифра без источника не показывается. Это гипотеза для разговора, а не обещание и не прайс. Срок и стоимость называет исполнитель шага или специалист, письменно.  Заполнить в паспорте проекта Попросить специалиста назвать срок и цену"
+ },
+ "K8_skip_nodata_take_next": {
+  "pass": true,
+  "ev": ""
+ },
+ "K9_no_html_injection": {
+  "pass": true,
+  "ev": ""
+ },
+ "K10_bad_date_ignored": {
+  "pass": true,
+  "ev": ""
+ },
+ "K11_broken_passport_json": {
+  "pass": true,
+  "ev": ""
+ },
+ "K12_en_texts": {
+  "pass": true,
+  "ev": "Time and cost of the next step — a hypothesis  Next step in your plan: Clinical (zone) — Clinical us"
+ },
+ "K12_en_links_prefixed": {
+  "pass": true,
+  "ev": ""
+ },
+ "K12_de_texts": {
+  "pass": true,
+  "ev": "Zeit und Kosten des nächsten Schritts — eine Hypothese  Nächster Schritt im Plan: Klinik (Zone) — Pr"
+ },
+ "K12_de_links_prefixed": {
+  "pass": true,
+  "ev": ""
+ },
+ "K13_forbidden_terms_clean": {
+  "pass": true,
+  "ev": "[]"
+ },
+ "K14_390_no_hscroll": {
+  "pass": true,
+  "ev": "scrollWidth=390"
+ },
+ "K15_no_js_errors": {
+  "pass": true,
+  "ev": "[]"
+ }
+}
