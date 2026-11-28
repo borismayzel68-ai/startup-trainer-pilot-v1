@@ -1,0 +1,20 @@
+pages DE 27
+pages RU 68 EN 68
+RU without EN twin: 0 []
+EN without RU twin: 0
+broken internal links: 0 []
+language leaks (link to other language outside switcher): 139 [('/card/', '/en/card/'), ('/card/', '/en/card/'), ('/catalog/brands/licvera/', '/en/catalog/brands/licvera/'), ('/catalog/brands/licvera/', '/en/catalog/brands/licvera/'), ('/catalog/brands/lsm/', '/en/catalog/brands/lsm/'), ('/catalog/brands/lsm/', '/en/catalog/brands/lsm/'), ('/en/card/', '/card/'), ('/en/card/', '/de/card/'), ('/en/card/', '/card/'), ('/en/card/', '/de/card/'), ('/en/catalog/brands/licvera/', '/catalog/brands/licvera/'), ('/en/catalog/brands/licvera/', '/de/catalog/brands/licvera/'), ('/en/catalog/brands/licvera/', '/catalog/brands/licvera/'), ('/en/catalog/brands/licvera/', '/de/catalog/brands/licvera/'), ('/en/catalog/brands/lsm/', '/catalog/brands/lsm/')]
+broken #anchors: 0 []
+pages without noindex meta: 0 []
+switcher/hreflang/lang issues: 408 [('/approach/', 'no switcher'), ('/approach/', 'no lang.js'), ('/approach/', 'hreflang'), ('/card/', 'no switcher'), ('/card/', 'no lang.js'), ('/card/', 'hreflang'), ('/catalog/brands/licvera/calculator/', 'no switcher'), ('/catalog/brands/licvera/calculator/', 'no lang.js'), ('/catalog/brands/licvera/calculator/', 'hreflang'), ('/catalog/brands/licvera/', 'no switcher')]
+EN pages with Cyrillic: 4 [('/en/catalog/brands/lsm/', 70), ('/en/', 70), ('/en/mvp/lsm/', 70), ('/en/submit/', 70)]
+robots.txt: # Nocvela — превью сборки b15. Индексацию закрывает meta robots noindex. | User-agent: * | Allow: / | 
+FORBIDDEN голубой океан/blue ocean: 0 []
+FORBIDDEN уникальн/unique: 0 []
+FORBIDDEN Artgen: 0 []
+FORBIDDEN Rounds: 0 []
+FORBIDDEN seedfund@: 0 []
+FORBIDDEN ИИ-проверка стартапа: 0 []
+FORBIDDEN быстрее аналитика: 0 []
+FORBIDDEN Geist: 0 []
+FORBIDDEN e-mail @: 12 [('catalog/brands/lsm/index.html', '="email" inputmode="email" placeholder="name@example.com или @telegram" required aria-'), ('de/catalog/brands/lsm/index.html', '="email" inputmode="email" placeholder="name@example.com oder @telegram" required aria'), ('de/invitation/index.html', '="email" inputmode="email" placeholder="name@example.com oder @telegram" required aria')]

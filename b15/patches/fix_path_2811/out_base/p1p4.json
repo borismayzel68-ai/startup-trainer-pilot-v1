@@ -1,0 +1,547 @@
+{
+ "base": "http://127.0.0.1:8821",
+ "results": [
+  {
+   "item": "П1",
+   "test": "submit/ru_no_false_success",
+   "passed": true,
+   "evidence": "ту.\n\nДобавить технологию\n\nНе отправлено: нет связи с сервером заявок, заявка не принята. Проверьте сеть и нажмите кнопку ещё раз — или скачайте черновик и отправьте его позже.\n\nСкачать черновик заявки"
+  },
+  {
+   "item": "П1",
+   "test": "submit/ru_draft_download",
+   "passed": true,
+   "evidence": "NV-20261128-3980-draft.txt | Черновик заявки Nocvela — НЕ ОТПРАВЛЕН\n2026-11-28T18:42:39.961Z\n\nlead_id: NV-20261128-3980\ngoal: submit_technology\nrole:"
+  },
+  {
+   "item": "П1",
+   "test": "invitation/ru_no_false_success",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П1",
+   "test": "invitation/ru_draft_offered",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/ru_vet_no_device_class",
+   "passed": true,
+   "evidence": "Шаг 3 · Регуляторика\nПисьменная позиция специалиста по ветеринарному регулированию: нужна ли регистрация и в каком порядке\nОткрывает разговор о: пилот"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/ru_care_no_device_class",
+   "passed": true,
+   "evidence": "Шаг 3 · Регуляторика\nПисьменная позиция специалиста: относится ли сервис к медицинской деятельности или к медизделиям и какие документы нужны\nОткрывает разговор о: пилот"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/ru_dev_keeps_class",
+   "passed": true,
+   "evidence": "Шаг 3 · Регуляторика\nЗаключение о классе изделия или регуляторном пути\nОткрывает разговор о: пилот"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/ru_E_per_zone",
+   "passed": true,
+   "evidence": "Права\nнет данных\nоснование: нет данных\nТехника\nнет данных\nоснование: нет данных\nКлиника\nнет данных\nоснование: нет данных\nРегуляторика\nнет данных\nоснование: нет данных\nПродажи\nнет данных\nоснование: нет данных"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/ru_E2_max_selfreport",
+   "passed": true,
+   "evidence": "Права\nесть документ\nоснование: документ по вашей отметке, без независимой проверки"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/ru_not_proven_block",
+   "passed": true,
+   "evidence": "ание документа здесь никто не смотрел.\nКарта не показывает, что технология работает, безопасна или нужна покупателю.\nРегуляторный и правовой вывод делает специалист; здесь — только порядок шагов.\nФорматы сделки — темы для разговора, а не обещание сделки.\n\nСкопировать план Перенести в паспорт проекта"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/ru_copy_plan",
+   "passed": true,
+   "evidence": "План LSM · Синт-ЛСМ\nСтадия: Исследование · Направление: Медицинские изделия\n\nКарта пробелов:\n· Права: есть документ (основание: документ по вашей отметке, без независимой проверки)\n· Техника: нет данн"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/ru_E_not_badge",
+   "passed": true,
+   "evidence": "проверка слов-оценок в карте"
+  },
+  {
+   "item": "П1",
+   "test": "lsm/ru_no_false_success",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П1",
+   "test": "lsm/ru_draft_offered",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П4",
+   "test": "/submit//ru_flags_phrasing",
+   "passed": true,
+   "evidence": "['Проверьте формулировку:\\n«гарантируем» — обещание результата\\n«уникальный» — сравнение без источника\\n«аналогов нет» — сравнение без источника\\n«100%» — абсолютная цифра без источника\\n«заменяет врача» — продукт не заменяет специалиста\\nПокупатель и эксперт верят документам, а не обещаниям: лучше "
+  },
+  {
+   "item": "П4",
+   "test": "/submit//ru_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П4",
+   "test": "/invitation//ru_flags_phrasing",
+   "passed": true,
+   "evidence": "['Проверьте формулировку:\\n«гарантируем» — обещание результата\\n«уникальный» — сравнение без источника\\n«аналогов нет» — сравнение без источника\\n«100%» — абсолютная цифра без источника\\n«заменяет врача» — продукт не заменяет специалиста\\nПокупатель и эксперт верят документам, а не обещаниям: лучше "
+  },
+  {
+   "item": "П4",
+   "test": "/invitation//ru_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П4",
+   "test": "/mvp/lsm//ru_flags_phrasing",
+   "passed": true,
+   "evidence": "['Проверьте формулировку:\\n«гарантируем» — обещание результата\\n«уникальный» — сравнение без источника\\n«аналогов нет» — сравнение без источника\\n«100%» — абсолютная цифра без источника\\n«заменяет врача» — продукт не заменяет специалиста\\nПокупатель и эксперт верят документам, а не обещаниям: лучше "
+  },
+  {
+   "item": "П4",
+   "test": "/mvp/lsm//ru_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "O-G1",
+   "test": "submit/ru_honest_success",
+   "passed": true,
+   "evidence": "['Заявка на технологию NV-20261128-4668 отправлена, подтверждение после проверки. Аналитик посмотрит материалы и напишет по указанному контакту, чтобы договориться о короткой встрече.']"
+  },
+  {
+   "item": "O-G1",
+   "test": "inv/ru_honest_success",
+   "passed": true,
+   "evidence": "['Заявка NV-20261128-4316 отправлена, подтверждение после проверки: куратор ответит по контакту, который вы указали.']"
+  },
+  {
+   "item": "O-G1",
+   "test": "lsm/ru_honest_success",
+   "passed": true,
+   "evidence": "['Отправлено: заявка NV-20261128-4300, подтверждение после проверки. Аналитик ответит по указанному контакту. Следующий шаг — добавьте карточку технологии.']"
+  },
+  {
+   "item": "O-G2",
+   "test": "lsm/ru_contact_text_true",
+   "passed": true,
+   "evidence": "['\\nКак с вами связаться (почта или Telegram) *\\nСогласен(на) на обработку указанных контактных данных для ответа на заявку\\nОтправить на просмотр аналитику\\n\\nОтправлено: заявка NV-20261128-4300, подтверждение после проверки.', ' Аналитик ответит по указанному контакту.', ' Для ответа форма просит "
+  },
+  {
+   "item": "LSM→паспорт",
+   "test": "lsm/ru_transfer_link",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П1",
+   "test": "submit/en_no_false_success",
+   "passed": true,
+   "evidence": "chnology\n\nNot sent: no connection to the request server, the request was not received. Check your connection and press the button again — or download a draft and send it later.\n\nDownload request draft"
+  },
+  {
+   "item": "П1",
+   "test": "submit/en_draft_download",
+   "passed": true,
+   "evidence": "NV-20261128-6042-draft.txt | Nocvela request draft — NOT SENT\n2026-11-28T18:43:01.760Z\n\nlead_id: NV-20261128-6042\ngoal: submit_technology\nrole: devel"
+  },
+  {
+   "item": "П1",
+   "test": "invitation/en_no_false_success",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П1",
+   "test": "invitation/en_draft_offered",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/en_vet_no_device_class",
+   "passed": true,
+   "evidence": "Step 3 · Regulatory\nWritten opinion of a veterinary regulatory specialist: is registration needed and by which procedure\nOpens a conversation about: pilot"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/en_care_no_device_class",
+   "passed": true,
+   "evidence": "Step 3 · Regulatory\nWritten specialist opinion: is the service a medical activity or a medical device, and which documents it needs\nOpens a conversation about: pilot"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/en_dev_keeps_class",
+   "passed": true,
+   "evidence": "Step 3 · Regulatory\nOpinion on device class or regulatory pathway\nOpens a conversation about: pilot"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/en_E_per_zone",
+   "passed": true,
+   "evidence": "Rights\nno data\nsupport: no data\nTechnology\nno data\nsupport: no data\nClinical\nno data\nsupport: no data\nRegulatory\nno data\nsupport: no data\nSales\nno data\nsupport: no data"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/en_E2_max_selfreport",
+   "passed": true,
+   "evidence": "Rights\ndocument on file\nsupport: a document as you marked it, no independent check"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/en_not_proven_block",
+   "passed": true,
+   "evidence": "p does not show that the technology works, is safe or is needed by a buyer.\nRegulatory and legal conclusions are made by a specialist; here you only get the order of steps.\nDeal formats are topics for a conversation, not a promise of a deal.\n\nCopy plan Transfer to the project passport (Russian tool)"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/en_copy_plan",
+   "passed": true,
+   "evidence": "LSM plan · Синт-ЛСМ\nStage: Исследование · Field: Medical devices\n\nGap map:\n· Rights: document on file (support: a document as you marked it, no independent check)\n· Technology: no data (support: no da"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/en_E_not_badge",
+   "passed": true,
+   "evidence": "проверка слов-оценок в карте"
+  },
+  {
+   "item": "П1",
+   "test": "lsm/en_no_false_success",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П1",
+   "test": "lsm/en_draft_offered",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П4",
+   "test": "/submit//en_flags_phrasing",
+   "passed": true,
+   "evidence": "['Check the wording:\\n«гарантируем» — promise of a result\\n«уникальный» — comparison without a source\\n«аналогов нет» — comparison without a source\\n«100%» — absolute figure without a source\\n«заменяет врача» — a product does not replace a specialist\\nBuyers and experts trust documents, not promises"
+  },
+  {
+   "item": "П4",
+   "test": "/submit//en_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П4",
+   "test": "/invitation//en_flags_phrasing",
+   "passed": true,
+   "evidence": "['Check the wording:\\n«гарантируем» — promise of a result\\n«уникальный» — comparison without a source\\n«аналогов нет» — comparison without a source\\n«100%» — absolute figure without a source\\n«заменяет врача» — a product does not replace a specialist\\nBuyers and experts trust documents, not promises"
+  },
+  {
+   "item": "П4",
+   "test": "/invitation//en_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П4",
+   "test": "/mvp/lsm//en_flags_phrasing",
+   "passed": true,
+   "evidence": "['Check the wording:\\n«гарантируем» — promise of a result\\n«уникальный» — comparison without a source\\n«аналогов нет» — comparison without a source\\n«100%» — absolute figure without a source\\n«заменяет врача» — a product does not replace a specialist\\nBuyers and experts trust documents, not promises"
+  },
+  {
+   "item": "П4",
+   "test": "/mvp/lsm//en_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "O-G1",
+   "test": "submit/en_honest_success",
+   "passed": true,
+   "evidence": "['Technology request NV-20261128-0174 sent, confirmation after review. An analyst will review the materials and write to the contact you provided to arrange a short meeting.']"
+  },
+  {
+   "item": "O-G1",
+   "test": "inv/en_honest_success",
+   "passed": true,
+   "evidence": "['Request NV-20261128-5857 sent, confirmation after review: the curator will reply to the contact you provided.']"
+  },
+  {
+   "item": "O-G1",
+   "test": "lsm/en_honest_success",
+   "passed": true,
+   "evidence": "['Sent: request NV-20261128-9924, confirmation after review. An analyst will reply to the contact you provided. Next step — add your technology card.']"
+  },
+  {
+   "item": "O-G2",
+   "test": "lsm/en_contact_text_true",
+   "passed": true,
+   "evidence": "['\\nHow to reach you (email or Telegram) *\\nI agree to the processing of the contact details provided in order to reply to my request\\nSend to an analyst for review\\n\\nSent: request NV-20261128-9924, confirmation after review.', ' An analyst will reply to the contact you provided.', ' To reply, the "
+  },
+  {
+   "item": "LSM→паспорт",
+   "test": "lsm/en_transfer_link",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П1",
+   "test": "submit/de_no_false_success",
+   "passed": true,
+   "evidence": "icht gesendet: keine Verbindung zum Anfrageserver, die Anfrage ist nicht eingegangen. Verbindung prüfen und erneut senden — oder Entwurf herunterladen und später senden.\n\nAnfrage-Entwurf herunterladen"
+  },
+  {
+   "item": "П1",
+   "test": "submit/de_draft_download",
+   "passed": true,
+   "evidence": "NV-20261128-4928-draft.txt | Nocvela-Anfrageentwurf — NICHT GESENDET\n2026-11-28T18:43:21.943Z\n\nlead_id: NV-20261128-4928\ngoal: submit_technology\nrole"
+  },
+  {
+   "item": "П1",
+   "test": "invitation/de_no_false_success",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П1",
+   "test": "invitation/de_draft_offered",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/de_vet_no_device_class",
+   "passed": true,
+   "evidence": "Schritt 3 · Regulatorik\nSchriftliche Stellungnahme einer Fachperson für Veterinärrecht: Ist eine Zulassung nötig und nach welchem Verfahren?\nÖffnet das Gespräch über: Pilot"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/de_care_no_device_class",
+   "passed": true,
+   "evidence": "Schritt 3 · Regulatorik\nSchriftliche Stellungnahme einer Fachperson: Ist der Dienst eine medizinische Tätigkeit oder ein Medizinprodukt, und welche Unterlagen braucht er?\nÖffnet das Gespräch über: Pilot"
+  },
+  {
+   "item": "П2",
+   "test": "lsm/de_dev_keeps_class",
+   "passed": true,
+   "evidence": "Schritt 3 · Regulatorik\nGutachten zu Produktklasse oder regulatorischem Weg\nÖffnet das Gespräch über: Pilot"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/de_E_per_zone",
+   "passed": true,
+   "evidence": "Rechte\nkeine Daten\nBeleg: keine Daten\nTechnik\nkeine Daten\nBeleg: keine Daten\nKlinik\nkeine Daten\nBeleg: keine Daten\nRegulatorik\nkeine Daten\nBeleg: keine Daten\nVertrieb\nkeine Daten\nBeleg: keine Daten"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/de_E2_max_selfreport",
+   "passed": true,
+   "evidence": "Rechte\nDokument liegt vor\nBeleg: Dokument laut Ihrer Angabe, ohne unabhängige Prüfung"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/de_not_proven_block",
+   "passed": true,
+   "evidence": "ie funktioniert, sicher ist oder von Käufern gebraucht wird.\nRegulatorische und rechtliche Schlüsse zieht eine Fachperson; hier steht nur die Reihenfolge der Schritte.\nDealformate sind Gesprächsthemen, kein Versprechen eines Deals.\n\nPlan kopieren In den Projektpass übernehmen (Werkzeug auf Russisch)"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/de_copy_plan",
+   "passed": true,
+   "evidence": "LSM-Plan · Синт-ЛСМ\nPhase: Исследование · Bereich: Medizinprodukte\n\nLückenkarte:\n· Rechte: Dokument liegt vor (Beleg: Dokument laut Ihrer Angabe, ohne unabhängige Prüfung)\n· Technik: keine Daten (Bele"
+  },
+  {
+   "item": "П3",
+   "test": "lsm/de_E_not_badge",
+   "passed": true,
+   "evidence": "проверка слов-оценок в карте"
+  },
+  {
+   "item": "П1",
+   "test": "lsm/de_no_false_success",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П1",
+   "test": "lsm/de_draft_offered",
+   "passed": true,
+   "evidence": "1"
+  },
+  {
+   "item": "П4",
+   "test": "/submit//de_flags_phrasing",
+   "passed": true,
+   "evidence": "['Formulierung prüfen:\\n«гарантируем» — Ergebnisversprechen\\n«уникальный» — Vergleich ohne Quelle\\n«аналогов нет» — Vergleich ohne Quelle\\n«100%» — absolute Zahl ohne Quelle\\n«заменяет врача» — ein Produkt ersetzt keine Fachperson\\nKäufer und Fachleute vertrauen Dokumenten, nicht Versprechen: nennen"
+  },
+  {
+   "item": "П4",
+   "test": "/submit//de_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П4",
+   "test": "/invitation//de_flags_phrasing",
+   "passed": true,
+   "evidence": "['Formulierung prüfen:\\n«гарантируем» — Ergebnisversprechen\\n«уникальный» — Vergleich ohne Quelle\\n«аналогов нет» — Vergleich ohne Quelle\\n«100%» — absolute Zahl ohne Quelle\\n«заменяет врача» — ein Produkt ersetzt keine Fachperson\\nKäufer und Fachleute vertrauen Dokumenten, nicht Versprechen: nennen"
+  },
+  {
+   "item": "П4",
+   "test": "/invitation//de_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "П4",
+   "test": "/mvp/lsm//de_flags_phrasing",
+   "passed": true,
+   "evidence": "['Formulierung prüfen:\\n«гарантируем» — Ergebnisversprechen\\n«уникальный» — Vergleich ohne Quelle\\n«аналогов нет» — Vergleich ohne Quelle\\n«100%» — absolute Zahl ohne Quelle\\n«заменяет врача» — ein Produkt ersetzt keine Fachperson\\nKäufer und Fachleute vertrauen Dokumenten, nicht Versprechen: nennen"
+  },
+  {
+   "item": "П4",
+   "test": "/mvp/lsm//de_clean_text_no_warning",
+   "passed": true,
+   "evidence": "[]"
+  },
+  {
+   "item": "O-G1",
+   "test": "submit/de_honest_success",
+   "passed": true,
+   "evidence": "['Technologie-Anfrage NV-20261128-5551 gesendet, Bestätigung nach Prüfung. Ein Analyst sichtet die Unterlagen und schreibt Ihnen über den angegebenen Kontakt, um einen kurzen Termin zu vereinbaren.']"
+  },
+  {
+   "item": "O-G1",
+   "test": "inv/de_honest_success",
+   "passed": true,
+   "evidence": "['Anfrage NV-20261128-4882 gesendet, Bestätigung nach Prüfung: Der Kurator antwortet über den angegebenen Kontakt.']"
+  },
+  {
+   "item": "O-G1",
+   "test": "lsm/de_honest_success",
+   "passed": true,
+   "evidence": "['Gesendet: Anfrage NV-20261128-6703, Bestätigung nach Prüfung. Ein Analyst antwortet über den angegebenen Kontakt. Nächster Schritt — fügen Sie Ihre Technologiekarte hinzu.']"
+  },
+  {
+   "item": "O-G2",
+   "test": "lsm/de_contact_text_true",
+   "passed": true,
+   "evidence": "['\\nWie erreichen wir Sie (E-Mail oder Telegram) *\\nIch bin mit der Verarbeitung der angegebenen Kontaktdaten zur Beantwortung meiner Anfrage einverstanden\\nZur Sichtung an den Analysten senden\\n\\nGesendet: Anfrage NV-20261128-6703, Bestätigung nach Prüfung.', ' Ein Analyst antwortet über den angege"
+  },
+  {
+   "item": "LSM→паспорт",
+   "test": "lsm/de_transfer_link",
+   "passed": true,
+   "evidence": "1"
+  }
+ ],
+ "blocked_posts": [
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "submit"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "invitation"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "lsm"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "submit"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "invitation"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "lsm"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "submit"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "invitation"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "lsm"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ],
+  [
+   "POST",
+   "https://docs.google.com/forms/d/e/1FAIpQLSdUpUr4o6vWO-Hpn90_UXfsdVRAOn2CXXEtq4US1Xm2qW9PFg/formResponse",
+   "og1-fulfilled-locally"
+  ]
+ ]
+}

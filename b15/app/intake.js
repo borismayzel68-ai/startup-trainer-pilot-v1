@@ -1,0 +1,387 @@
+/* Разбор текста заявки и перенос из самопроверки LSM в Паспорт проекта.
+   Правила: работает в браузере, ничего не отправляет; всё, что найдено, — ПРЕДЛОЖЕНИЕ с меткой «только слова»; документ и независимость отмечает человек.
+   Программа ищет слова и отсутствие слов. Она не проверяет, что написанное — правда. */
+(function(){
+var P=window.NVPROJ; var K='nv-proj-v1';
+function T(s){return String(s==null?'':s);}
+/*NV-REFINE-BEGIN*/var NVREF=(function(){'use strict';var module={exports:{}};
+const MAX_TEXT_CHARS = 20000;
+const MAX_FRAGMENT_CHARS = 2000;
+const TOO_LONG_TEXT = 'Текст слишком длинный для автоматической проверки противоречий (больше ' +
+  MAX_TEXT_CHARS + ' знаков). Разбейте его на части или проверьте вручную.';
+const COUNTED = ['клиник', 'лаборатор', 'пациент', 'сотрудник', 'клиент', 'пользовател', 'врач', 'больниц', 'партнер', 'площадк'];
+const OBJECTS = ['устройств', 'датчик', 'упаковк', 'прибор', 'продукт', 'изделие', 'платформ', 'сервис'];
+const METRICS = [
+  ['себестоим', 'cost'], ['розничн', 'price'], ['цен', 'price'], ['зарплат', 'salary'], ['аренд', 'rent'],
+  ['вес', 'weight'], ['масс', 'weight'], ['чек', 'avg_check'], ['подписк', 'subscription'], ['выручк', 'revenue'],
+  ['прибыл', 'profit'], ['маржинальн', 'margin'], ['затрат', 'expenses'], ['расход', 'expenses'], ['стоимост', 'generic'],
+];
+const SCOPE = [['перв', 'ord1'], ['втор', 'ord2'], ['трет', 'ord3'], ['четверт', 'ord4'], ['последн', 'last'],
+  ['следующ', 'next'], ['этап', 'phase'], ['пилот', 'phase'], ['фаз', 'phase'],
+  ['ежемесячн', 'per_month'], ['ежегодн', 'per_year'], ['ежеквартальн', 'per_quarter'], ['еженедельн', 'per_week'],
+  ['ежедневн', 'per_day'], ['квартал', 'quarter'], ['январ', 'm01'], ['феврал', 'm02'], ['март', 'm03'], ['апрел', 'm04'],
+  ['июн', 'm06'], ['июл', 'm07'], ['август', 'm08'], ['сентябр', 'm09'], ['октябр', 'm10'], ['ноябр', 'm11'], ['декабр', 'm12']];
+const MODEL_WORDS = ['модел', 'верси', 'вариант'];
+/*NV-TCHECK-RULES · единицы и числа в тексте посетителя (не публичный текст)*/const UNIT_TOK = /^(тыс|млн|млрд|руб|тенге|долл|евро|usd|eur|кг|г|т|р)/;/*END-NV-TCHECK-RULES*/
+const UNIT_KG = { кг: 1, г: 0.001, т: 1000 };
+/*NV-TCHECK-RULES · единицы и числа в тексте посетителя (не публичный текст)*/const MULT = [['тыс', 1e3], ['млн', 1e6], ['млрд', 1e9]];/*END-NV-TCHECK-RULES*/
+const NEG = new Set(['не', 'нет', 'без', 'ни']);
+const STOP = new Set(['и', 'в', 'на', 'с', 'о', 'об', 'по', 'к', 'у', 'а', 'но', 'что', 'это', 'как', 'для', 'из', 'от', 'или', 'же', 'ли', 'бы', 'еще', 'уже', 'также']);
+function norm(s) { return String(s).toLowerCase().replace(/ё/g, 'е'); }
+function stemIn(tok, list) { for (const e of list) { const st = Array.isArray(e) ? e[0] : e; if (tok.startsWith(st)) return Array.isArray(e) ? e[1] : st; } return null; }
+function tokenize(text) {
+/*NV-TCHECK-RULES · единицы и числа в тексте посетителя (не публичный текст)*/  const t = norm(text).replace(/(\d)[  ](\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2');/*END-NV-TCHECK-RULES*/
+  return t.match(/\d+(?:\.\d+)?|\p{L}+|%/gu) || [];
+}
+function analyze(text) {
+  const toks = tokenize(text);
+  const f = { toks, num: null, metrics: new Set(), objects: new Set(), nouns: new Set(), scope: new Set(), quant: [], neg: 0, content: new Set() };
+  let hasCountWord = false;
+  f.ctx = new Set();
+  toks.forEach((tk, i) => {
+    if (/^\d/.test(tk)) {
+      if (/^(19|20)\d\d$/.test(tk)) { f.scope.add('y' + tk); return; }
+      if (i > 0 && stemIn(toks[i - 1], MODEL_WORDS)) { f.scope.add('m:' + tk); return; }
+      if (!f.num) {
+        let v = parseFloat(tk), j = i + 1, unit = '';
+        for (const [m, k] of MULT) if (toks[j] && toks[j].startsWith(m)) { v *= k; j++; break; }
+        if (toks[j] === '%') unit = '%';
+        else if (toks[j] && toks[j] in UNIT_KG) { v *= UNIT_KG[toks[j]]; unit = 'kg'; }
+/*NV-TCHECK-RULES · единицы и числа в тексте посетителя (не публичный текст)*/        else if (toks[j] && /^(руб|р$|тенге|usd|eur|долл|евро)/.test(toks[j])) unit = 'money';/*END-NV-TCHECK-RULES*/
+        f.num = { v, unit, i };
+      }
+      return;
+    }
+    if (/^(числ|количеств)/.test(tk)) hasCountWord = true;
+    const sc = stemIn(tk, SCOPE); if (sc) f.scope.add(sc);
+    if (stemIn(tk, MODEL_WORDS) && toks[i + 1] && !/^\d/.test(toks[i + 1]) && toks[i + 1].length <= 2) f.scope.add('m:' + toks[i + 1]);
+    const cn = stemIn(tk, COUNTED); if (cn) { f.nouns.add(cn); }
+    const ob = stemIn(tk, OBJECTS); if (ob) { f.objects.add(ob); f.nouns.add(ob); }
+    const mt = stemIn(tk, METRICS); if (mt) f.metrics.add(mt);
+    if (/^(один|одн)/.test(tk) || tk.startsWith('единственн')) f.quant.push({ q: 'one', at: i });
+    else if (/^нескольк/.test(tk) || tk.startsWith('многих')) f.quant.push({ q: 'many', at: i });
+    if (NEG.has(tk)) f.neg++; else if (!STOP.has(tk) && tk.length > 2 && !/^\d/.test(tk)) { f.content.add(tk.slice(0, 5)); if (!UNIT_TOK.test(tk) && !stemIn(tk, MODEL_WORDS)) f.ctx.add(tk.slice(0, 5)); }
+  });
+  if (f.num) {
+    let counted = null;
+    for (let j = f.num.i + 1; j <= f.num.i + 3 && j < toks.length; j++) { const c = stemIn(toks[j], COUNTED); if (c) { counted = c; break; } }
+    if (!counted && hasCountWord) for (const n of f.nouns) if (COUNTED.includes(n)) { counted = n; break; }
+    if (counted) { f.metrics = new Set(['count:' + counted]); f.objects = new Set(); }
+  }
+  f.quant = f.quant.map(x => { for (let j = x.at + 1; j <= x.at + 2 && j < toks.length; j++) { const c = stemIn(toks[j], COUNTED); if (c) return { q: x.q, noun: c }; } return null; }).filter(Boolean);
+  return f;
+}
+const setEq = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+const inter = (a, b) => [...a].filter(x => b.has(x));
+const res = (verdict, reason) => ({ verdict, reason });
+function cmpScope(a, b) {
+  if (a.size === 0 && b.size === 0) return 'same';
+  if (a.size === 0 || b.size === 0) return 'one';
+  return setEq(a, b) ? 'same' : 'diff';
+}
+function compareUnnamed(a, b) {
+  const sc = cmpScope(a.scope, b.scope);
+  if (sc === 'diff') return res('none', 'Разный этап/период/модель.');
+  const shared = inter(a.ctx, b.ctx).length, uni = new Set([...a.ctx, ...b.ctx]).size, mn = Math.min(a.ctx.size, b.ctx.size);
+  const ratio = sc === 'same' ? shared / (uni || 1) : shared / (mn || 1);
+  if (mn < 2 || ratio < 0.75) {
+    return inter(a.nouns, b.nouns).length ? res('clarify', 'Числа разные, но показатель не назван: уточните, что именно измеряется.') : res('none', 'Разные числа без общего показателя и объекта.');
+  }
+  if (sc === 'one') return res('clarify', 'Этап или период назван только в одном из утверждений: уточните.');
+  if (a.num.unit && b.num.unit && a.num.unit !== b.num.unit) return res('clarify', 'Разные единицы измерения: приведите к одной.');
+  if (a.num.v === b.num.v) return res('none', 'Значения совпадают.');
+  return res('contradiction', 'Одно и то же утверждение (окружение совпадает, этап не различается), но разные значения: ' + a.num.v + ' и ' + b.num.v + '.');
+}
+function compareNumeric(a, b) {
+  const ma = a.metrics, mb = b.metrics;
+  if (ma.size === 0 && mb.size === 0) return compareUnnamed(a, b);
+  if (ma.size === 0 || mb.size === 0) {
+    return inter(a.nouns, b.nouns).length ? res('clarify', 'Числа разные, но показатель не назван: уточните, что именно измеряется.') : res('none', 'Разные числа без общего показателя и объекта.');
+  }
+  if (inter(ma, mb).length === 0) {
+    if (ma.has('generic') || mb.has('generic')) return res('clarify', 'Слово «стоимость» может означать и цену, и себестоимость: уточните показатель.');
+    return res('none', 'Разные показатели (' + [...ma] + ' и ' + [...mb] + ').');
+  }
+  if (!setEq(ma, mb)) return res('clarify', 'Показатели совпадают лишь частично: уточните.');
+  if (![...ma][0].startsWith('count:')) {
+    if (a.objects.size && b.objects.size && !setEq(a.objects, b.objects)) return res('none', 'Разные объекты: ' + [...a.objects] + ' и ' + [...b.objects] + '.');
+    if (a.objects.size !== b.objects.size) return res('clarify', 'Объект назван только в одном из утверждений: уточните.');
+  }
+  const sc = cmpScope(a.scope, b.scope);
+  if (sc === 'diff') return res('none', 'Разный этап/период/порядковый номер.');
+  if (sc === 'one') return res('clarify', 'Этап или период назван только в одном из утверждений: уточните.');
+  if (a.num.unit && b.num.unit && a.num.unit !== b.num.unit) return res('clarify', 'Разные единицы измерения: приведите к одной.');
+  if (a.num.v === b.num.v) return res('none', 'Значения совпадают.');
+  return res('contradiction', 'Один показатель, один объект и этап, но разные значения: ' + a.num.v + ' и ' + b.num.v + '.');
+}
+function compareQuant(a, b) {
+  for (const qa of a.quant) for (const qb of b.quant) {
+    if (qa.noun !== qb.noun || qa.q === qb.q) continue;
+    const sc = cmpScope(a.scope, b.scope);
+    if (sc === 'diff') return res('none', 'Разные этапы: «один» и «несколько» относятся к разным стадиям.');
+    if (sc === 'one') return res('clarify', 'Этап назван только в одном из утверждений: «один» и «несколько» могут относиться к разным стадиям.');
+    return res('contradiction', 'Один и тот же объект (' + qa.noun + ') назван и единственным, и множественным на одном этапе.');
+  }
+  return null;
+}
+function comparePolarity(a, b) {
+  if (a.content.size < 2 || b.content.size < 2 || (a.neg > 0) === (b.neg > 0)) return null;
+  const i = inter(a.content, b.content).length, u = new Set([...a.content, ...b.content]).size;
+  return i / u >= 0.75 ? res('contradiction', 'Одно и то же утверждение с отрицанием и без него.') : null;
+}
+function compareFacts(a, b) {
+  if (a.num && b.num) return compareNumeric(a, b);
+  return compareQuant(a, b) || comparePolarity(a, b) || res('none', 'Явного противоречия не найдено.');
+}
+function isContradiction(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return res('none', 'Нужны два текстовых утверждения.');
+  if (a.length > MAX_FRAGMENT_CHARS || b.length > MAX_FRAGMENT_CHARS) return res('clarify', 'Фрагмент длиннее ' + MAX_FRAGMENT_CHARS + ' знаков: разбейте его на отдельные утверждения.');
+  return compareFacts(analyze(a), analyze(b));
+}
+function splitSentences(text) { return String(text).split(/(?<=[.!?;])\s+|\n+/).map(s => s.trim()).filter(s => s.length > 3); }
+function findContradictions(text) {
+  if (String(text).length > MAX_TEXT_CHARS) return { error: TOO_LONG_TEXT, pairs: [] };
+  const s = splitSentences(text), facts = s.map(analyze), pairs = [];
+  for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) {
+    const r = compareFacts(facts[i], facts[j]);
+    if (r.verdict !== 'none') pairs.push({ a: s[i], b: s[j], verdict: r.verdict, reason: r.reason });
+  }
+  return { error: null, pairs };
+}
+function classifyOldWhy(oldWhy) {
+  const w = norm(oldWhy == null ? '' : (typeof oldWhy === 'object' ? (oldWhy.kind || oldWhy.why || '') : oldWhy));
+  if (/нескольк|one.?many|several|множествен|единственн/.test(w)) return 'one_many';
+  if (/числ|number|numeric/.test(w)) return 'numeric';
+  return null;
+}
+function refine(a, b, oldWhy) {
+  const pass = (why) => res('contradiction', why);
+  const kind = classifyOldWhy(oldWhy);
+  if (!kind) return pass('Смысловое правило прежнего разбора: оставлено без изменений.');
+  if (typeof a !== 'string' || typeof b !== 'string') return pass('Нет двух текстовых утверждений: оставлено решение прежнего правила.');
+  if (a.length > MAX_FRAGMENT_CHARS || b.length > MAX_FRAGMENT_CHARS) return res('clarify', 'Фрагмент длиннее ' + MAX_FRAGMENT_CHARS + ' знаков: разбейте его на отдельные утверждения.');
+  const fa = analyze(a), fb = analyze(b);
+  if (kind === 'numeric') {
+    if (!fa.num || !fb.num) return pass('Числа не удалось разобрать: оставлено решение прежнего правила.');
+    return compareNumeric(fa, fb);
+  }
+  return compareQuant(fa, fb) || pass('«Один/несколько»: объект не распознан, оставлено решение прежнего правила.');
+}
+module.exports = { refine, classifyOldWhy, isContradiction, findContradictions, MAX_TEXT_CHARS, MAX_FRAGMENT_CHARS, TOO_LONG_TEXT };
+var _an=analyze,_m=new Map();analyze=function(t){var k=String(t);if(_m.has(k))return _m.get(k);var r=_an(t);if(_m.size>4000)_m.clear();_m.set(k,r);return r;};
+return module.exports;})();/*NV-REFINE-END*/
+function E(s){return T(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function sentences(t){return T(t).replace(/\r/g,'').replace(/(\d{4})\s*г\./g,function(m,y){return y+' г․';}).split(/(?<=[.!?…])\s+|\n+/).map(function(x){return x.replace(/․/g,'.').trim();}).filter(function(x){return x.length>=12;});}
+function has(s,re){return re.test(s.toLowerCase());}
+function cut(s,n){s=T(s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s;}
+/* словарь: корни русских слов; границы слов не используем (в JS \b и \w не видят кириллицу) */
+/*NV-TCHECK-RULES · словарь разбора (корни слов для поиска в тексте заявки; не публичный текст сайта)*/
+var R={
+ num:/\d/, cmp:/(лучше|выше|ниже|быстрее|точнее|превосход|первый в|единственн|уникальн|не имеет аналог|рекорд)/,
+ perf:/(точност|чувствительност|специфичност|эффективност|безопасност|снижени|повышени|увеличени|сокращени)/,
+ market:/(рынок|рынка|млрд|млн|выручк|оборот|объем рынка|объём рынка|потенциал)/,
+ payer:/(платящ|платит|покупател|заказчик|закупк|контракт|договор поставк|выручк|первые продаж)/,
+ docw:/(договор|письм[оа] о намерен|протокол|заключени|акт |отчет|отчёт|сертификат|удостоверени|выписк)/,
+ pilot:/(пилот|апробаци|внедрен|клиник[аиу]? готов)/,
+ patent:/(патент|заявк[аи] на патент|ноу-хау|изобретени)/, code:/(исходн|репозитор|код |программн[а-яё]* код|алгоритм)/, dat:/(датасет|набор данных|выборк|снимк|база данных|реестр пациентов|данные)/,
+ owner_uni:/(вуз|университет|институт|академи|нии)/, owner_pers:/(лично|физическ[а-яё]* лиц|сотрудник[а-яё]* принадлеж|автор принадлеж|основател[а-яё]* принадлеж)/, owner_co:/(ооо|оао|ао |юрлиц|принадлежит компани|принадлежат компани|компани[а-яё]* владеет)/,
+ reg:/(регистрац|регистрационн|росздравнадзор|класс риска|медицинск[а-яё]* издели|медизделие|сертификац|ce mark|fda|ру )/,
+ sw:/(программ|алгоритм|нейросет|искусственн[а-яё]* интеллект|\bии\b|приложени|облачн|по для)/, pd:/(пациент|персональн|медицинск[а-яё]* данн|анамнез|снимк|экг|истори[яи] болезн)/,
+ abroad:/(за рубеж|вне рф|aws|amazon|google cloud|облако google|сервер[а-яё]* в (сша|европ|германи|китае)|иностранн[а-яё]* сервер)/, inrf:/(в рф|российск[а-яё]* сервер|на территории россии|отечественн[а-яё]* облак)/,
+ train:/(обуч|тренир)/, test:/(провер|тест|валидац|внешн[а-яё]* выборк)/, consent:/(согласи|договор на данные|право на использован|разрешени[ея] на использован)/,
+ clin:/(клиническ[а-яё]* исследован|клиническ[а-яё]* испытан|доклиник|пациентов включ)/, drug:/(лекарствен|препарат|молекул|терапевтическ|антител|вакцин)/,
+ mfg:/(производств|завод|gmp|сборк[аи]|контрактн[а-яё]* производ)/, lic:/(лицензи|лицензиат|white-label)/, grant:/(грант|фси|сколково|рнф|минпромторг|субсиди)/, clinic:/(клиник|больниц|центр[а-яё]* [а-яё]* медицин|площадк)/,
+ body:/(имплант|вживл)/, short:/(кратковременн|накожн|прикладн)/, pain:/(боль|проблем[аы]|задач[аи]|не хватает|нужн[оа] врач)/
+};
+/*END-NV-TCHECK-RULES*/
+var DIRS={dx:'диагностика'};
+
+/* Возможные противоречия между утверждениями из РАЗНЫХ абзацев (документов): единственное ↔ множественное число, отрицание ↔ утверждение, два разных числа при одном существительном. Это гипотеза: проверяет человек по первичным документам. */
+var ONE=/(один|одна|одно|одном|одного|одной|единственн|штатн|внутренн)/, MANY=/(нескольк|многоцентров|многие|множеств|\d{2,}\s+(клиент|центр|пациент|сотрудник))/;
+var NONMED=/(не (является )?(медицинск|медизделие)|просто помощник|информационн|справочн|вспомогательн|не медизделие)/, MEDF=/(став[ия]т диагноз|диагностическ|назначает терапи|лечит|(проводит|подбира[а-яё]*|назнача[а-яё]*|предназначен[а-яё]* для) лечени)/, EXT=/(внешн[а-яё]* советник|совместител|консультант|частичн[а-яё]* занятост|по контракту)/;
+var NEGW=/(^|[^а-яё])(не|нет|без|отсутству[а-яё]*|ни)([^а-яё]|$)/;
+function stems(s){var m=s.toLowerCase().match(/[а-яё]{5,}/g)||[];return m.map(function(w){return w.slice(0,5);}).filter(function(w){return STOP.indexOf(w)<0;});}
+var STOP=['котор','работ','компа','проек','готов','провод','имеет','были ','будет','можно','после'];
+function nums(s){return (s.match(/\d+(?:[.,]\d+)?\s*[а-яё]{0,8}/g)||[]).map(function(x){var m=x.match(/^(\d+(?:[.,]\d+)?)\s*([а-яё]{0,8})/);return [m[1].replace(',','.'),m[2].slice(0,5)];});}
+/*NV-TCHECK-RULES · слова-признаки для поиска противоречий (не публичный текст)*/var FINAL=/(закрыт|привлеч[её]н|получен[ыо]? полностью|подписан)/,COND=/(привязан|зависит|при условии|заблокирован|после прохождения|только после)/,MONEY=/(раунд|транш|инвест|финансир|\$|руб|млн)/;
+var SCALE=/(масштаб|серийн|промышленн|партии? )/,SPROB=/(деградац|снижени|брак|не удал|проблем|выявил[аио]?)/,PILOTOK=/(пилотн|лаборатор|опытн)[а-яё]* [а-яё ]*(\d+\s*%|выход|стабильн|работает)/;
+var RUNW=/(хватит до|хватает до|покроет|покрывает|до первых)\s+([а-яё ]{3,40})/,BUDG=/(стать[иья] бюджет|бюджет[а-яё]* раунда|бюджет:|расходы:)/;
+/*END-NV-TCHECK-RULES*/
+/* признак «финально» учитывает отрицание в 3 словах перед ним («не был закрыт» — не финально) */
+function isFinal(l){var m=FINAL.exec(l);if(!m)return false;var pre=l.slice(Math.max(0,m.index-30),m.index);return !/(^|[^а-яё])(не|нет|без|ни)\s+([а-яё]+\s+){0,2}$/.test(pre);}
+/* периоды (годы) предложения; числа сравниваются, только если периоды не заведомо разные */
+function years(l){return (l.match(/(?:^|[^0-9])((?:19|20)\d\d)(?=\s*(?:год|г(?![а-яё])))/g)||[]).map(function(x){return x.replace(/\D/g,'');});}
+function diffPeriod(la,lb){var ya=years(la),yb=years(lb);return ya.length>0&&yb.length>0&&!ya.some(function(y){return yb.indexOf(y)>=0;});}
+function numsNoYear(s){return nums(s).filter(function(x){return !/^(?:19|20)\d\d$/.test(x[0])||!/^г/.test(x[1]);});}
+/* тождество объекта: пара сравнивается, только если утверждения об одном и том же (общие слова, без служебных глаголов) */
+var VERBG=['отвеч','указа','являе','содер','состо','имеет','входи','назна'];
+function allStems(s){return (T(s).toLowerCase().match(/[а-яё]{4,}/g)||[]).map(function(w){return w.slice(0,5);});}
+function sharedNG(la,lb){var a=allStems(la),b=allStems(lb);return a.filter(function(x,k){return b.indexOf(x)>=0&&a.indexOf(x)===k&&VERBG.indexOf(x)<0;});}
+function topicStems(l){return (l.match(/[а-яё]{4,}/g)||[]).filter(function(w){return !ONE.test(w)&&!MANY.test(w);}).map(function(w){return w.slice(0,5);}).filter(function(x,k,a){return a.indexOf(x)===k;});}
+function sameTopic(la,lb){var a=topicStems(la),b=topicStems(lb),d=a.filter(function(x){return b.indexOf(x)<0;}).length+b.filter(function(x){return a.indexOf(x)<0;}).length;return d<=1;}
+var NONMEDS=/(не (является )?(медицинск|медизделие)|не медизделие)/,QUAL=/(перв|втор|трет|четвёрт|четверт|пят|нов|стар|друг|ин(ой|ая|ые|ое)|отдельн|прежн)[а-яё]*/g;
+function qualDiff(la,lb){var a=(la.match(QUAL)||[]).map(function(w){return w.slice(0,4);}),b=(lb.match(QUAL)||[]).map(function(w){return w.slice(0,4);});return a.length>0&&b.length>0&&!a.some(function(x){return b.indexOf(x)>=0;});}
+function qn(l){var w=l.match(/[а-яё]+/g)||[],o=[];w.forEach(function(x,i){if(ONE.test(x)||/^(нескольк|множеств|многи)/.test(x)){for(var k=1;k<=2;k++)if(w[i+k]&&w[i+k].length>=4)o.push(w[i+k].slice(0,5));}if(/^многоцентров/.test(x))o.push('центр');});return o;}
+function qnShared(la,lb){var a=qn(la),b=qn(lb);return a.some(function(x){return b.indexOf(x)>=0;});}
+function ownerOf(l){var m=l.match(/^(.*?)\s*принадлеж\S*\s+(.+?)[.!?…]*\s*$/);return m?[m[1].trim(),m[2].trim()]:null;}
+function ownDiff(la,lb){var x=ownerOf(la),y=ownerOf(lb);return !!(x&&y&&x[0]&&x[0]===y[0]&&x[1]!==y[1]);}
+/* медицинская функция: совпадение без отрицания в 3 словах перед ним */
+function medF(l){var re=new RegExp(MEDF.source,'g'),m;while((m=re.exec(l))){var pre=l.slice(Math.max(0,m.index-30),m.index);if(!/(^|[^а-яё])(не|нет|без|ни)\s+([а-яё]+\s+){0,2}$/.test(pre))return true;}return false;}
+function pairWhy(la,lb){
+ if((NONMEDS.test(la)||sharedNG(la,lb).length)&&NONMED.test(la)&&medF(lb))return 'назначение: «не медицинское» ↔ медицинская функция';
+ if(/штатн/.test(la)&&((sharedNG(la,lb).length&&(EXT.test(lb)||/внешн[а-яё]* советник/.test(lb)))||/(частичн[а-яё]* занятост|работает в другой)/.test(lb)))return 'штатный ↔ внешний или с частичной занятостью';
+ if(isFinal(la)&&COND.test(lb)&&MONEY.test(la)&&MONEY.test(lb))return 'деньги «закрыты» ↔ поступление зависит от условия';
+ if(PILOTOK.test(la)&&SCALE.test(lb)&&SPROB.test(lb))return 'результат на пилоте ↔ проблема при масштабе';
+ var m=la.match(RUNW);if(m&&BUDG.test(lb)){var k=stems(m[2]).filter(function(x){return x.length>=5;});if(k.length&&!k.some(function(x){return new RegExp('(^|[^а-яё])'+x).test(lb);}))return 'срок денег «до '+m[2].trim()+'» ↔ в статьях бюджета этого нет';}
+ return '';}
+/* скорость: результаты чистых функций по одной строке запоминаются на время одного разбора (поведение то же) */
+var _MC=[];function M(f){var c=new Map();_MC.push(c);return function(x){if(c.has(x))return c.get(x);var r=f(x);c.set(x,r);return r;};}
+function kvm(l){return l.match(/([а-яё_]+\.[а-яё_]+):\s*([^.]*)/);}
+stems=M(stems);allStems=M(allStems);topicStems=M(topicStems);years=M(years);nums=M(nums);numsNoYear=M(numsNoYear);qn=M(qn);medF=M(medF);ownerOf=M(ownerOf);kvm=M(kvm);var RFC=new Map();
+function qualList(l){return (l.match(QUAL)||[]).map(function(w){return w.slice(0,4);});}
+qualList=M(qualList);
+function qualDiffF(a,b){return a.length>0&&b.length>0&&!a.some(function(x){return b.indexOf(x)>=0;});}
+/* признаки предложения считаются один раз; пара проверяет только то, что может сработать (результат тот же, что при полном переборе) */
+function feat(l){return {nonmed:NONMED.test(l),nonmeds:NONMEDS.test(l),medf:medF(l),shtat:/штатн/.test(l),ext:EXT.test(l),vnesh:/внешн[а-яё]* советник/.test(l),part:/(частичн[а-яё]* занятост|работает в другой)/.test(l),
+ fin:isFinal(l),cond:COND.test(l),money:MONEY.test(l),pilot:PILOTOK.test(l),scale:SCALE.test(l),sprob:SPROB.test(l),runw:RUNW.test(l),budg:BUDG.test(l),
+ one:ONE.test(l),many:MANY.test(l),neg:NEGW.test(l),kv:/([а-яё_]+\.[а-яё_]+):/.test(l),yr:years(l).length>0};}
+function semMay(x,y){return (x.nonmed&&y.medf)||(x.shtat&&(y.ext||y.vnesh||y.part))||(x.fin&&y.cond&&x.money&&y.money)||(x.pilot&&y.scale&&y.sprob)||(x.runw&&y.budg);}
+/* правило «по умолчанию уточните»: слова пары без единиц, чисел, календарных и количественных слов */
+var SKIPW=['тысяч','рубле','рубль','рубля','долла','евро','году','года','годов','месяц','недел','дней','часов','проце','штук','грамм','килог','литр','минут','секун','милли','милл'];
+function coreStems(l){return (l.match(/[а-яё]{4,}/g)||[]).filter(function(w){return !ONE.test(w)&&!MANY.test(w);}).map(function(w){return w.slice(0,5);}).filter(function(x,k,a){return a.indexOf(x)===k&&SKIPW.indexOf(x)<0;});}
+coreStems=M(coreStems);
+function sameWords(la,lb){var a=coreStems(la),b=coreStems(lb),sh=a.filter(function(x){return b.indexOf(x)>=0;}).length,d=a.length+b.length-2*sh;return sh>=1&&d<=1;}
+function decide(la,lb,rf,code){var r=rf.reason||'';
+ if(rf.verdict==='none')return code==='numeric'&&/^(Разные показатели|Разные объекты|Разный этап|Значения совпадают|Разные этапы)/.test(r)?'drop':'clarify';
+ if(rf.verdict==='contradiction')return sameWords(la,lb)?'keep':'clarify';
+ return 'clarify';}
+function clarWhy(rf){var r=rf.reason||'';if(rf.verdict==='contradiction'||/без общего показателя|оставлено решение/.test(r))return 'Числа или количество различаются, но показатель, объект или этап названы не одними словами: уточните, об одном ли и том же речь.';return r;}
+function contradictions(text){
+ _MC.forEach(function(c){c.clear();});RFC.clear();
+ var S=sentences(text),n=S.length,out=[],clar=[];
+ var L=S.map(function(x){return x.toLowerCase();}),ST=S.map(stems),SS=ST.map(function(a){var o={};a.forEach(function(x){o[x]=1;});return o;}),F=L.map(feat);
+ outer: for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){
+  if(out.length>=8&&clar.length>=8)break outer;
+  var a=S[i],b=S[j],la=L[i],lb=L[j],fa_=F[i],fb_=F[j],why='',code='';
+  /* правила по смыслу без общих слов (обычный текст без ключей; результат — гипотеза для проверки человеком) */
+  if(semMay(fa_,fb_)||semMay(fb_,fa_)){var sem=pairWhy(la,lb)||pairWhy(lb,la);if(sem){if(out.length<8&&!out.some(function(o){return o.why===sem;}))out.push({a:cut(a,140),b:cut(b,140),why:sem});continue;}}
+  var sa=ST[i],sbs=SS[j],shn=0,seen={};for(var k=0;k<sa.length;k++){var x=sa[k];if(sbs[x]&&!seen[x]){seen[x]=1;shn++;}}
+  if(shn<1&&!(fa_.kv&&fb_.kv))continue;
+  var fa=fa_.kv?kvm(la):null,fb=fb_.kv?kvm(lb):null;
+  if(fa&&fb&&fa[1]===fb[1]&&fa[2].trim()!==fb[2].trim()){why='одно поле «'+fa[1]+'», разные значения';}
+  else if(((fa_.nonmed&&fb_.medf)||(fa_.medf&&fb_.nonmed))&&((fa_.nonmeds||fb_.nonmeds)||sharedNG(la,lb).length))why='назначение: «не медицинское» ↔ медицинская функция';
+  else if(((fa_.shtat&&fb_.ext)||(fa_.ext&&fb_.shtat))&&sharedNG(la,lb).length)why='штатный ↔ внешний или по совместительству';
+  else if(((fa_.one&&fb_.many)||(fa_.many&&fb_.one))&&(sameTopic(la,lb)||qnShared(la,lb))){why='один ↔ несколько';code='one_many';}
+  else if(ownDiff(la,lb))why='принадлежность: один и тот же объект у разных владельцев';
+  else if(fa_.neg!==fb_.neg&&shn>=2)why='есть ↔ нет';
+  else if(!diffPeriod(la,lb)&&!qualDiffF(qualList(la),qualList(lb))){var na=numsNoYear(la),nb=numsNoYear(lb);na.forEach(function(x){nb.forEach(function(y){if(x[1]&&x[1]===y[1]&&x[0]!==y[0])why='разные числа при «'+x[1]+'…»: '+x[0]+' ↔ '+y[0];});});if(why)code='numeric';}
+  if(!why){if(((fa_.one&&fb_.many)||(fa_.many&&fb_.one))&&shn>=2&&clar.length<8&&!clar.some(function(o){return o.a===cut(a,140)&&o.b===cut(b,140);}))clar.push({a:cut(a,140),b:cut(b,140),why:'Одно и несколько названы в близких по теме фразах: уточните, об одном ли и том же речь.'});continue;}
+  if(!code&&out.length>=8)continue;
+  /* фильтр только после срабатывания ветки «числа» или «один ↔ несколько»: none — снять, clarify — «уточните», contradiction — оставить.
+     Снимаем только при явном различии (другой показатель, объект, этап, равные значения); нет данных для сравнения или год назван лишь в одном утверждении о числе (без порядковых слов) — остаётся прежнее решение. */
+  if(code){var rk=a+'\u0001'+b+'\u0001'+code,rf=RFC.has(rk)?RFC.get(rk):NVREF.refine(a,b,code);RFC.set(rk,rf);
+   var dv=decide(la,lb,rf,code);
+   if(dv==='drop')continue;
+   if(dv==='clarify'){if(clar.length<8&&!clar.some(function(o){return o.a===cut(a,140)&&o.b===cut(b,140);}))clar.push({a:cut(a,140),b:cut(b,140),why:clarWhy(rf)});continue;}}
+  if(out.length<8)out.push({a:cut(a,140),b:cut(b,140),why:why});}
+ out.clar=clar;return out;}
+
+/* ГЛАВНАЯ ФУНКЦИЯ: текст → предложения для паспорта + «не найдено» */
+function analyze(text){
+ var S=sentences(text),out={contra:[],clarify:[],claims:[],rights:[],exp:[],actors:[],fin:[],data:[],reg:{},grant:{},kill:{},missing:[],notes:[]};
+ var seen={};
+ function addClaim(s){var k=s.toLowerCase();if(seen[k])return;seen[k]=1;out.claims.push({t:cut(s,220),src:'только слова',doc:'',ind:'нет',who:''});}
+ S.forEach(function(s){var L=s.toLowerCase();
+  var assertive=R.num.test(L)||R.cmp.test(L)||R.perf.test(L)||R.market.test(L)||R.payer.test(L)||R.pilot.test(L)||R.patent.test(L)||R.reg.test(L)||R.docw.test(L);
+  if(assertive){if(out.claims.length<14)addClaim(s);else out._over=(out._over||0)+1;}
+  if(R.patent.test(L)||R.code.test(L)||R.dat.test(L)&&/(прав|принадлеж|владе|передан)/.test(L)||/регистрационн[а-яё]* удостоверени/.test(L)||/товарн[а-яё]* знак/.test(L)){
+   var a=R.patent.test(L)?(/ноу-хау/.test(L)?'ноу-хау':'патент или заявка'):/регистрационн[а-яё]* удостоверени/.test(L)?'регистрационное удостоверение':/товарн[а-яё]* знак/.test(L)?'товарный знак':R.code.test(L)?'код ПО':'данные';
+   var o=R.owner_uni.test(L)?'вуз или институт':R.owner_pers.test(L)?'сотрудник лично':R.owner_co.test(L)?'юрлицо проекта':'неизвестно';
+   if(!out.rights.some(function(r){return r.a===a&&r.o===o;}))out.rights.push({a:a,o:o,d:'нет'});}
+  if(R.dat.test(L)&&(R.pd.test(L)||R.train.test(L)||R.test.test(L)||R.abroad.test(L)||R.inrf.test(L))&&out.data.length<5){
+   var u=R.train.test(L)&&R.test.test(L)?'обучение и проверка':R.train.test(L)?'обучение':R.test.test(L)?'проверка':'обучение';
+   out.data.push({n:cut(s,90),src:'',r:R.consent.test(L)?'согласие или договор есть':'нет документа',pd:R.pd.test(L)?'да':'нет',st:R.abroad.test(L)?'вне РФ':R.inrf.test(L)?'в РФ':'неизвестно',dp:/обезличен/.test(L)?'да':'нет',u:u});}
+  var kinds=[];if(R.clinic.test(L)||R.pilot.test(L))kinds.push('клиника-площадка');if(R.payer.test(L))kinds.push('покупатель');if(R.mfg.test(L))kinds.push('производитель');if(R.lic.test(L))kinds.push('лицензиат');if(R.grant.test(L))kinds.push('грантовый оператор');
+  kinds.forEach(function(k){if(!out.actors.some(function(a){return a.k===k;}))out.actors.push({k:k,n:'',why:cut(s,120),s:'',due:'',ans:'нет ответа'});});
+  if(R.market.test(L)&&R.num.test(L)&&out.fin.length<3)out.fin.push({p:cut(s,120),b:'',w:'',src:'НЕТ ДАННЫХ'});
+  if(!out.kill.pain&&R.pain.test(L))out.kill.pain=cut(s,160);
+ });
+ /* не обрезать молча */
+ if(out._over)out.notes.push('Найдено больше утверждений, чем помещается в разбор: предложены первые 14, ещё '+out._over+' — внесите вручную в раздел 1.');
+ if(T(text).length>NVREF.MAX_TEXT_CHARS){out.contra=[];out.clarify=[];out.too_long=1;out.notes.push(NVREF.TOO_LONG_TEXT);}
+ else{var cr=contradictions(text);out.clarify=cr.clar||[];out.contra=cr.slice();}
+ var all=T(text).toLowerCase();
+ // регуляторика: поля заполняем только тем, что названо в тексте
+ if(/(диагностик)/.test(all))out.reg.p='диагностика';else if(/(лечени|терапи)/.test(all))out.reg.p='лечение';else if(/(мониторинг)/.test(all))out.reg.p='мониторинг';else if(/(профилактик|реабилитац)/.test(all))out.reg.p='профилактика или реабилитация';
+ if(R.sw.test(all))out.reg.sw='да';if(R.body.test(all))out.reg.body='имплантируемый';else if(R.short.test(all))out.reg.body='кратковременный';if(R.drug.test(all)&&!R.sw.test(all))out.reg.drug='да';if(R.pd.test(all))out.reg.pd='да';
+ var stg=[['продаж','Есть продажи'],['клиническ[а-яё]* (исследован|испытан|стад)','Клиническая стадия'],['доклиник','Доклиника'],['прототип','Прототип'],['(исследован|лаборатор)','Исследование'],['(идея|концепц)','Идея']];
+ for(var i=0;i<stg.length;i++){if(new RegExp(stg[i][0]).test(all)){out.grant.stage=stg[i][1];break;}}
+ if(/(гипотез|не имеет аналог|нужна проверка)/.test(all)===false&&out.claims.length)out.kill.q='';
+ // ПРОБЕЛЫ: что в тексте не найдено (это и есть главный результат разбора)
+ if(!R.payer.test(all)||!R.docw.test(all))out.missing.push('Платящий не назван или нет письма, договора, оплаты — путь к первому покупателю не подтверждён.');
+ if(!R.reg.test(all))out.missing.push('Нет регуляторной позиции: не сказано, медицинское ли это изделие и кто это подтвердил.');
+ if(!(R.patent.test(all)||R.owner_co.test(all)||R.owner_uni.test(all)))out.missing.push('Не сказано, кому принадлежат права на код, данные и патент.');
+ if(!(R.test.test(all)&&/(независим|внешн|другой клиник|сторонн)/.test(all)))out.missing.push('Нет проверки на независимых данных: не сказано, чем проверка отличается от обучения.');
+ if(!/(контрольн[а-яё]* точк|веха|через \d+ месяц|за \d+ месяц|к \d{1,2}\.\d{1,2}\.\d{4})/.test(all))out.missing.push('Не названа контрольная точка: что измеримо докажете за следующие 12 месяцев.');
+ if(R.market.test(all)&&!/(снизу|покупател[а-яё]* [а-яё]* единиц|на одного покупател)/.test(all))out.notes.push('Рынок назван, но расчёта «снизу вверх» нет — цифра остаётся заявлением.');
+ if(R.pd.test(all)&&!R.consent.test(all))out.notes.push('Есть данные пациентов, а права на их использование не названы.');
+ if(R.abroad.test(all))out.notes.push('Упомянуто хранение вне РФ: для персональных медицинских данных нужна проверка специалистом.');
+ if(R.train.test(all)&&R.test.test(all)&&!/(другой|независим|внешн)/.test(all))out.notes.push('Обучение и проверка упомянуты рядом без указания, что данные разные.');
+ if(R.clin.test(all)&&R.sw.test(all)&&!R.reg.test(all))out.notes.push('Программа с клиническим применением без слов о регистрации: вопрос о статусе медицинского изделия остаётся открытым.');
+ return out;}
+function merge(st,a){var add=0;
+ function dup(arr,key,v){return arr.some(function(r){return T(r[key]).toLowerCase()===T(v).toLowerCase();});}
+ a.claims.forEach(function(c){if(!dup(st.claims,'t',c.t)){st.claims.push(c);add++;}});
+ a.rights.forEach(function(r){if(!st.rights.some(function(x){return x.a===r.a&&x.o===r.o;})){st.rights.push(r);add++;}});
+ a.data.forEach(function(r){if(!dup(st.data,'n',r.n)){st.data.push(r);add++;}});
+ a.actors.forEach(function(r){if(!st.actors.some(function(x){return x.k===r.k&&!x.n&&!x.s;})&&!st.actors.some(function(x){return x.k===r.k&&x.why===r.why;})){st.actors.push(r);add++;}});
+ a.fin.forEach(function(r){if(!dup(st.fin,'p',r.p)){st.fin.push(r);add++;}});
+ // для первых утверждений с числом или сравнением — заготовка эксперимента: критерий человек пишет сам
+ a.claims.filter(function(c){return R.num.test(c.t.toLowerCase())||R.cmp.test(c.t.toLowerCase());}).slice(0,3).forEach(function(c){if(!dup(st.exp,'h',c.t)){st.exp.push({h:c.t,x:'',c:'',np:'',cost:'НЕТ ДАННЫХ',due:'',ind:'нет',r:'нет результата'});add++;}});
+ a.contra.forEach(function(c){var h='Возможное противоречие ('+c.why+'): «'+c.a+'» ↔ «'+c.b+'»';if(!dup(st.exp,'h',h)){st.exp.push({h:h,x:'Запросить первичный документ по каждому из двух утверждений',c:'',np:'',cost:'НЕТ ДАННЫХ',due:'',ind:'нет',r:'нет результата'});add++;}});
+ (a.clarify||[]).forEach(function(c){var h='Уточнить ('+c.why+'): «'+c.a+'» ↔ «'+c.b+'»';if(!dup(st.exp,'h',h)){st.exp.push({h:h,x:'Уточнить формулировку в тексте или приложить документ',c:'',np:'',cost:'НЕТ ДАННЫХ',due:'',ind:'нет',r:'нет результата'});add++;}});
+ Object.keys(a.reg).forEach(function(k){if(!st.reg[k]){st.reg[k]=a.reg[k];add++;}});
+ if(a.grant.stage&&!st.grant.stage){st.grant.stage=a.grant.stage;add++;}
+ if(a.kill.pain&&!st.kill.pain){st.kill.pain=a.kill.pain;add++;}
+ // состояние проекта: ограничение и следующий шаг — из самого главного пробела
+ if(a.missing[0]&&!st.rul.lim){st.rul.lim=cut(a.missing[0].replace(/\s*\(FN\d+\)\.?$/,''),140);add++;}
+ return add;}
+/* самопроверка LSM → паспорт: зона «только слова» → утверждение без документа; «есть документ» → утверждение, документ называет человек; «нет данных» → пробел в состоянии проекта */
+function fromLsm(st,s){var add=0,names={ip:'Права',tech:'Техника',clin:'Клиника',reg:'Регуляторика',com:'Продажи'},gaps=[];
+ Object.keys(names).forEach(function(k){var v=(s.z||{})[k];
+  var has=function(t){return st.claims.some(function(c){return T(c.t)===t;});};
+  if(v==='word'){var t1='Зона «'+names[k]+'»: заявлено без документа (из самопроверки LSM)';if(has(t1))return;st.claims.push({t:t1,src:'только слова',doc:'',ind:'нет',who:''});add++;}
+  else if(v==='doc'){var t2='Зона «'+names[k]+'»: документ по вашей отметке, без независимой проверки (из самопроверки LSM)';if(has(t2))return;st.claims.push({t:t2,src:'есть документ',doc:'',ind:'нет',who:''});add++;}
+  else if(v==='nod'){gaps.push(names[k]);}});
+ if(s.dir==='dx'&&!st.reg.p){st.reg.p='диагностика';add++;}
+ if(s.stage&&!st.grant.stage&&['Идея','Исследование','Прототип','Доклиника','Клиническая стадия'].indexOf(s.stage)>=0){st.grant.stage=s.stage;add++;}
+ else if(s.stage==='Ранние продажи'||s.stage==='Продажи'){if(!st.grant.stage){st.grant.stage='Есть продажи';add++;}}
+ if(gaps.length&&!st.rul.lim){st.rul.lim='Нет данных по зонам: '+gaps.join(', ');add++;}
+ if(s.title&&!st.rul.goal){st.rul.goal='Следующий документ по плану LSM для «'+cut(s.title,80)+'»';add++;}
+ return add;}
+function render(a){
+ var n=a.contra.length+(a.clarify?a.clarify.length:0)+a.claims.length+a.rights.length+a.data.length+a.actors.length+a.fin.length;
+ var h='<h3>Что нашёл разбор</h3><p class="small" id="nv-in-sum">Предложено строк: '+n+'. Все утверждения — «только слова» до тех пор, пока вы не назовёте документ.</p>';
+ h+='<h4>Чего в тексте нет</h4>'+(a.missing.length?'<ul class="piss" id="nv-in-miss">'+a.missing.map(function(x){return '<li>⚠️ '+E(x)+'</li>';}).join('')+'</ul>':'<p class="pnote">Основные темы в тексте названы. Это не значит, что они подтверждены документами.</p>');
+ if(a.contra.length)h+='<h4>Возможные противоречия (гипотеза: проверьте по документам)</h4><ul class="piss" id="nv-in-contra">'+a.contra.map(function(c){return '<li>⚠️ '+E(c.why)+': «'+E(c.a)+'» ↔ «'+E(c.b)+'»</li>';}).join('')+'</ul>';
+ if(a.clarify&&a.clarify.length)h+='<h4>Уточните (это вопрос к тексту, а не вывод о противоречии)</h4><ul class="piss" id="nv-in-clar">'+a.clarify.map(function(c){return '<li>❓ '+E(c.why)+' «'+E(c.a)+'» ↔ «'+E(c.b)+'»</li>';}).join('')+'</ul>';
+ if(a.notes.length)h+='<ul class="piss" id="nv-in-notes">'+a.notes.map(function(x){return '<li>⚠️ '+E(x)+'</li>';}).join('')+'</ul>';
+ h+='<p><button type="button" class="btn p" id="nv-in-add">Добавить в паспорт проекта</button></p>';return h;}
+function ui(){
+ var host=document.getElementById('nv-intake');if(!host||!P)return;var last=null;
+ host.innerHTML='<h2>Разобрать текст заявки</h2><p class="small">Вставьте текст заявки или описания проекта (только обезличенный или синтетический). Разбор работает в вашем браузере и ничего не отправляет. Он ищет в тексте утверждения, права, данные, участников и то, чего не хватает. Всё найденное — предложение: проверьте и дополните.</p>'
+ +'<label class="t" for="nv-in-text">Текст заявки</label><textarea id="nv-in-text" rows="7" maxlength="200000" aria-describedby="nv-in-lim"></textarea><p class="small" id="nv-in-lim">Противоречия проверяются в тексте до 20 000 знаков. Если текст длиннее, разбор скажет об этом и предложит разбить его на части.</p>'
+ +'<p><button type="button" class="btn s" id="nv-in-run">Разобрать</button></p><div id="nv-in-out" aria-live="polite"></div>';
+ host.addEventListener('click',function(ev){var t=ev.target;
+  if(t.id==='nv-in-run'){last=analyze(document.getElementById('nv-in-text').value);document.getElementById('nv-in-out').innerHTML=render(last);}
+  else if(t.id==='nv-in-add'&&last){var st=P.get();var n=merge(st,last);P.set(st);var o=document.getElementById('nv-in-out');o.insertAdjacentHTML('beforeend','<p class="done" id="nv-in-done">Добавлено строк: '+n+'. Проверьте разделы паспорта ниже.</p>');t.disabled=true;}});
+ // перенос из самопроверки LSM
+ var from=/[?&]from=lsm/.test(location.search),raw=null;try{raw=JSON.parse(sessionStorage.getItem('nvlsm')||'null');}catch(e){}
+ var lh=document.getElementById('nv-lsm-in');
+ if(lh){if(raw){lh.hidden=false;lh.innerHTML='<p><b>Есть результат вашей самопроверки LSM'+(raw.title?' — «'+E(cut(raw.title,80))+'»':'')+'.</b> <button type="button" class="btn p" id="nv-lsm-take">Перенести в паспорт проекта</button></p>';
+   lh.addEventListener('click',function(ev){if(ev.target.id!=='nv-lsm-take')return;var st=P.get();var n=fromLsm(st,raw);P.set(st);ev.target.disabled=true;lh.insertAdjacentHTML('beforeend','<p class="done" id="nv-lsm-done">Перенесено строк: '+n+'. Зоны с отметкой «есть документ» остаются заявлением, пока вы не назовёте сам документ.</p>');});
+   if(from){var b=document.getElementById('nv-lsm-take');if(b)b.focus();}}}
+}
+window.NVINTAKE={analyze:analyze,merge:merge,fromLsm:fromLsm};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui);else ui();
+})();

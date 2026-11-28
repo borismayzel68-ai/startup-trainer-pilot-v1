@@ -1,0 +1,66 @@
+/* b13 · боковой навигатор Nocvela */
+.nvs-open{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;margin-right:6px;background:transparent;border:1px solid #264D6D;border-radius:12px;cursor:pointer;flex:0 0 auto}
+.nvs-open svg,.nvs-rail svg{width:22px;height:22px}
+.nvs{position:fixed;top:0;left:0;bottom:0;z-index:120;width:min(340px,88vw);background:#070E24;border-right:1px solid rgba(154,166,207,.18);color:#FCF8E2;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;transform:translateX(-102%);transition:transform .22s ease;visibility:hidden;box-shadow:0 0 50px rgba(0,0,0,.5)}
+.nvs.open{transform:none;visibility:visible}
+.nvs-back{position:fixed;inset:0;z-index:110;background:rgba(4,16,41,.72)}
+.nvs-back[hidden]{display:none}
+.nvs-head{display:flex;align-items:center;gap:10px;padding:14px 14px 8px;position:sticky;top:0;background:#070E24;z-index:1}
+.nvs-brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:#FCF8E2}
+.nvs-mark{width:34px;height:34px;flex:0 0 34px}
+.nvs-logo{font-weight:700;letter-spacing:.22em;font-size:15px;color:#FCF8E2;white-space:nowrap}
+.nvs-rail{display:none;align-items:center;justify-content:center;width:40px;height:40px;background:transparent;border:1px solid #264D6D;border-radius:10px;cursor:pointer;flex:0 0 auto}
+.nvs-x{min-height:40px;padding:6px 12px;background:transparent;border:1px solid #264D6D;border-radius:999px;color:#FCF8E2;font:inherit;font-size:14px;cursor:pointer}
+.nvs-search{padding:4px 14px 10px}
+.nvs-search input{width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid #264D6D;background:#041029;color:#FCF8E2;font:inherit;font-size:15px}
+.nvs-search input::placeholder{color:#8AADC0}
+.nvs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nvs-groups,.nvs-items{list-style:none;margin:0;padding:0}
+.nvs-groups{padding:0 8px}
+.nvs-g{margin:0 0 2px}
+.nvs-gb{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 10px;background:transparent;border:0;border-radius:12px;color:#FCF8E2;font:inherit;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer}
+.nvs-gb:hover,.nvs-gb[aria-expanded="true"]{background:#0C223E;color:#F2B65A}
+.nvs-gb:hover svg,.nvs-gb[aria-expanded="true"] svg{stroke:#F2B65A}
+.nvs-ic{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;flex:0 0 28px}
+.nvs-ic svg{width:24px;height:24px}
+.nvs-gl{flex:1}
+.nvs-chev{width:8px;height:8px;border-right:1.6px solid #9AA6CF;border-bottom:1.6px solid #9AA6CF;transform:rotate(45deg);transition:transform .15s;margin-right:4px}
+.nvs-gb[aria-expanded="true"] .nvs-chev{transform:rotate(-135deg)}
+.nvs-items{padding:2px 0 8px 50px}
+.nvs-i{font-size:14.5px;line-height:1.35}
+.nvs-i a{display:block;padding:8px 8px;border-radius:8px;color:#BACECB;text-decoration:none;min-height:24px}
+.nvs-i a:hover{color:#F2B65A;background:#0C223E}
+.nvs-i a[aria-current="page"]{color:#F2B65A;box-shadow:inset 2px 0 0 #F2B65A}
+.nvs-soon{padding:8px;color:#8AADC0}
+.nvs-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid rgba(242,182,90,.55);color:#F2B65A;font-size:11.5px;letter-spacing:.04em;vertical-align:1px}
+.nvs-empty{padding:4px 22px;color:#8AADC0;font-size:14px}
+.nvs-roles{margin:10px 14px 0;padding:12px 0 0;border-top:1px solid #264D6D}
+.nvs-rl{margin:0 0 8px;font-size:12.5px;color:#9AA6CF;letter-spacing:.06em;text-transform:uppercase}
+.nvs-chip{margin:0 6px 6px 0;min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid #264D6D;background:transparent;color:#BACECB;font:inherit;font-size:13.5px;cursor:pointer}
+.nvs-chip[aria-pressed="true"]{border-color:#F2B65A;color:#F2B65A}
+.nvs-rn{margin:4px 0 0;font-size:12.5px;color:#8AADC0}
+.nvs-foot{margin:auto 0 0;padding:14px;font-size:13.5px}
+.nvs-foot a{color:#F2B65A}
+.nvs :focus-visible,.nvs-open:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
+.nvs-g.nvs-hide,.nvs-i.nvs-hide{display:none}
+@media (prefers-reduced-motion:reduce){.nvs{transition:none}}
+/* компьютер: узкая полоса иконок; при наведении/фокусе выезжает поверх страницы */
+@media (min-width:1024px){
+ .nvs-open,.nvs-x,.nvs-back{display:none}
+ body.nvs-on{padding-left:64px}
+ .nvs{transform:none;visibility:visible;width:64px;overflow-x:hidden;box-shadow:none;transition:width .2s ease .25s,box-shadow .2s ease .25s}
+ .nvs:hover,.nvs:focus-within{width:300px;box-shadow:12px 0 40px rgba(0,0,0,.55);transition-delay:0s}
+ .nvs-head{padding:14px 15px 8px}
+ .nvs-groups{padding:0 8px}
+ .nvs-gb{padding:8px 10px;white-space:nowrap}
+ .nvs-logo,.nvs-gl,.nvs-chev,.nvs-search,.nvs-roles,.nvs-foot,.nvs-empty{transition:opacity .15s ease .25s}
+ .nvs:not(:hover):not(:focus-within) .nvs-logo,.nvs:not(:hover):not(:focus-within) .nvs-gl,.nvs:not(:hover):not(:focus-within) .nvs-chev,.nvs:not(:hover):not(:focus-within) .nvs-search,.nvs:not(:hover):not(:focus-within) .nvs-roles,.nvs:not(:hover):not(:focus-within) .nvs-foot{opacity:0}
+ .nvs:hover *,.nvs:focus-within *{transition-delay:0s}
+ .nvs:not(:hover):not(:focus-within) .nvs-items,.nvs:not(:hover):not(:focus-within) .nvs-empty{display:none}
+ .nvs-search,.nvs-roles,.nvs-foot{width:268px;box-sizing:border-box}
+ .nvs-roles{margin-left:16px;width:252px}
+ body.nvs-on header.site .nav{flex-wrap:wrap;row-gap:6px}
+ body.nvs-on header.site .menu{flex-wrap:wrap;row-gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.nvs,.nvs *{transition:none!important}}
+.nvm-en{font-size:inherit;opacity:.78;letter-spacing:.02em;white-space:nowrap;font-weight:400}

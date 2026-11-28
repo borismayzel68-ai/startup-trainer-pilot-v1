@@ -1,0 +1,49 @@
+PASS rcards/for/technology-buyers/ 6 shown / 21 of 21 · /invitation/?goal=pilot&role=clinic&card=%D0%9F-01
+PASS rcards/for/licensees/ 6 shown / 10 of 10 · /invitation/?goal=license&role=pharma&card=%D0%9F-08
+PASS rcards/for/investors/ 6 shown / 9 of 9 · /invitation/?goal=investor&role=investor&card=%D0%9F-01
+PASS rcards/for/funds/ 6 shown / 59 of 59 · /invitation/?goal=investor&role=fund&card=%D0%9F-01
+PASS rcards/transfer/ 2 shown / 2 of 2 · /invitation/?goal=transfer&role=other&card=%D0%9F-21
+PASS rcards/for/experts/ 6 shown / 57 of 57 · /invitation/?goal=expert&role=expert&card=%D0%9F-01
+PASS rcards/en/for/technology-buyers/ 6 shown / 21 of 21 · /en/invitation/?goal=pilot&role=clinic&card=%D0%9F-01
+PASS rcards/en/for/licensees/ 6 shown / 10 of 10 · /en/invitation/?goal=license&role=pharma&card=%D0%9F-08
+PASS rcards/en/for/investors/ 6 shown / 9 of 9 · /en/invitation/?goal=investor&role=investor&card=%D0%9F-01
+PASS rcards/en/for/funds/ 6 shown / 59 of 59 · /en/invitation/?goal=investor&role=fund&card=%D0%9F-01
+PASS rcards/en/transfer/ 2 shown / 2 of 2 · /en/invitation/?goal=transfer&role=other&card=%D0%9F-21
+PASS rcards/en/for/experts/ 6 shown / 57 of 57 · /en/invitation/?goal=expert&role=expert&card=%D0%9F-01
+PASS rcards/de/for/technology-buyers/ 6 shown / 21 of 21 · /de/invitation/?goal=pilot&role=clinic&card=%D0%9F-01
+PASS rcards/de/for/licensees/ 6 shown / 10 of 10 · /de/invitation/?goal=license&role=pharma&card=%D0%9F-08
+PASS rcards/de/for/investors/ 6 shown / 9 of 9 · /de/invitation/?goal=investor&role=investor&card=%D0%9F-01
+PASS rcards/de/for/funds/ 6 shown / 59 of 59 · /de/invitation/?goal=investor&role=fund&card=%D0%9F-01
+PASS rcards/de/transfer/ 2 shown / 2 of 2 · /de/invitation/?goal=transfer&role=other&card=%D0%9F-21
+PASS rcards/de/for/experts/ 6 shown / 57 of 57 · /de/invitation/?goal=expert&role=expert&card=%D0%9F-01
+PASS experts_zone_ip 49
+PASS experts_more 12
+PASS experts_cta_form http://127.0.0.1:8824/invitation/?goal=expert&role=expert&card=%D0%9F-01
+PASS experts_cta_contact поле контакта в форме «Взять вопрос»
+PASS contact_label/invitation/ Как с вами связаться (почта или Telegram) *
+PASS contact_label/submit/ Как с вами связаться (почта или Telegram) *
+PASS contact_label/mvp/lsm/ Как с вами связаться (почта или Telegram) *
+PASS contact_label/en/invitation/ How to reach you (email or Telegram) *
+PASS contact_label/en/submit/ How to reach you (email or Telegram) *
+PASS contact_label/en/mvp/lsm/ How to reach you (email or Telegram) *
+PASS contact_label/de/invitation/ Wie erreichen wir Sie (E-Mail oder Telegram) *
+PASS contact_label/de/submit/ Wie erreichen wir Sie (E-Mail oder Telegram) *
+PASS contact_label/de/mvp/lsm/ Wie erreichen wir Sie (E-Mail oder Telegram) *
+PASS experts_btn2 /for/experts/#nv-rcards
+PASS kabinet_empty Плана пока нет. Пройдите самопроверку LSM — карта пробелов и план появятся здесь
+PASS kabinet_plan Тест b15 · Прототип
+
+Права есть документ
+Техника только слова
+Клиника нет данных
+Регуляторика нет данных
+Продажи есть документ
+
+Открыть план LSM
+Добав
+PASS tbl_note_no_internal нет внутреннего правила
+PASS lsm_lead_plain Отметьте свои документы — получите карту пробелов и план: что закрыть первым и какие сделки это откр
+PASS startups_one_path 5 шагов, без второй схемы
+PASS no_js_errors []
+PASS m390_no_hscroll 16 страниц
+TOTAL 39 / 39

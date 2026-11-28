@@ -1,0 +1,127 @@
+PASS home_ru_h1 Найдите технологию для сделки — или поднимите стоимость своей
+PASS cards_59 Найдено: 59 из 59
+PASS role_block_second [604.4375, 1096.625, 1508.4375]
+PASS nav_6 ['Витрина', 'Для кого', 'Рост стоимости', 'Подать технологию', 'Методика', 'Заявка']
+PASS dropdown_roles 13
+PASS dropdown_closes клик вне меню
+PASS add_btn /submit/
+PASS search_endoskop 2
+PASS filter_dir_dx 10/10
+PASS filter_doc_com+ip 1/1
+PASS reset_59 59
+PASS pending_157 157
+PASS passport_collapsed закрыт
+PASS card_front Фарма получает анализ — данные остаются в клинике
+PASS passport_open Результат: нет данных · надёжность подтверждения: низкая
+PASS flags_3_values ['нет данных', 'только слова', 'есть документ']
+PASS why_lines_7 7
+PASS refute_P38 Результат: отрицательный · надёжность подтверждения: средняя
+PASS lens_investor /invitation/?goal=investor&card=П-01&role=investor
+PASS lens_clinic /invitation/?goal=pilot&card=%D0%9F-01&role=clinic
+PASS lens_dev_add Добавьте свою технологию — карточка с паспортом бесплатно
+Добавить свою технологию
+PASS lens_sci_add /submit/?role=researcher
+PASS lens_all общий вид
+PASS table_59_by_number ['П-01', 'П-02', 'П-03', 'П-04', 'П-05']
+PASS url_params_lens_doc 10/10
+PASS detail_page П-38 · Платформа объединяет анализы и данные носимых устройств — Nocvela
+PASS role_pages_42 все 14 адресов × 3 языка, действие первым
+PASS for_chooser Для кого витрина Nocvela
+PASS role_cta_prefill ['http://127.0.0.1:8824/invitation/?goal=investor&role=investor', 'investor', 'investor']
+PASS form_prefill_goal_card П-01
+PASS role_note Метрику и критерий успеха пилота задаёте вы. Клинический пилот — после проверки регуляторного статуса.
+PASS contact_required_lead без контакта не уходит
+PASS contact_format_lead неверный формат не уходит
+PASS pdconsent_required_lead без согласия не уходит
+PASS lead_contact_first_line Заявка NV-20261128-5196 отправлена, подтверждение после проверки: куратор ответит по контакту, который вы указали.
+PASS lead_mapping {'entry.1582373320': 'NV-20261128-5196', 'entry.1544781719': 'П-01', 'entry.783147944': 'license_or_acquisition', 'entry.2021887314': 'clinic', 'entry.870164412': '/invitation/?goal=pilot&card=%D0%9F-01', 'entry.1436982302': 'Контакт: test@example.com\nconsent_contact=yes\n[rights_terms v1] запрос у
+PASS expert_goal_map {'entry.1582373320': 'NV-20261128-3102', 'entry.1544781719': 'none', 'entry.783147944': 'expert_join', 'entry.2021887314': 'expert', 'entry.870164412': '/invitation/?goal=expert&role=expert', 'entry.1436982302': 'Контакт: @expert_test\nconsent_contact=yes', 'entry.1199467766': 'no'}
+PASS buyer_roles ['fund', 'investor', 'clinic', 'pharma', 'corporate', 'other']
+PASS status_text Карточка не публикуется сразу: аналитик смотрит материалы, затем короткая встреча, после согласования карточка выходит на витрину.
+PASS path4 ['1\nДобавить', '2\nПросмотр аналитика', '3\nВстреча', '4\nПубликация']
+PASS contact_field_no_files одно поле контакта + согласие, файлов нет
+PASS submit_validation пустая не уходит
+PASS submit_contact_first_line Контакт: test@example.com
+consent_contact=yes
+[card_draft v1]
+role=researcher
+ti
+PASS submit2_mapping Контакт: test@example.com
+consent_contact=yes
+[card_draft v1]
+role=researcher
+title=Тест маппинга
+result=Быстрее находим очаги
+for_whom=эндоскопия
+pain=долго
+benefits=b1 | b2 | b3
+stage=Прототип
+pilot=clin
+formats=pilot,license
+docs=ip=doc,tech=word,clin=nod,reg=nod,com=nod
+consent_review=yes
+publis
+PASS submit2_ok Заявка на технологию NV-20261128-1133 отправлена, подтверждение после проверки. Аналитик посмотрит материалы и напишет по указанному контакту, чтобы договориться о короткой встрече.
+PASS submit_role_prefill researcher
+PASS method_steps/ru ['1. Согласие', '2. Сбор документов', '3. Черновик ИИ', '4. Утверждение', '5. Публикация', '6. Пересмотр']
+PASS method_steps/en ['1. Consent', '2. Collecting documents', '3. AI draft', '4. Approval', '5. Publication', '6. Review']
+PASS method_steps/de ['1. Einwilligung', '2. Dokumente sammeln', '3. KI-Entwurf', '4. Freigabe', '5. Veröffentlichung', '6. Überprüfung']
+PASS home_de Technologie für einen Deal finden — oder eigene aufwerten
+PASS home_en Find a technology for a deal, or raise yours
+PASS redir_example http://127.0.0.1:8824/for/funds/
+PASS redir_licvera_vitrina http://127.0.0.1:8824/?lens=pharma&doc=ip#vitrina
+PASS home_3_entries ['🔎\nНайти технологию', '📈\nПовысить стоимость своей технологии', '💼\nИнвестировать / получить материалы']
+PASS entries_first_screen_1440 499.1875
+PASS home_one_path_5 ['1\nДобавить технологию\nКарточка и согласие на просмотр', '2\nПаспорт документов\n5 зон: права, техника, клиника, регуляторика, продажи', '3\nLSM: план закрытия пробелов\nКакой документ первым и в каком порядке', '4\nВитрина\nКарточка продаёт результат покупателю', '5\nСделка\nПилот, лицензия, инв
+PASS lsm_page/ru Повысьте стоимость технологии: закройте пробелы в документах
+PASS lsm_page/en Raise your technology’s value: close document gaps
+PASS lsm_page/de Steigern Sie den Technologiewert: Dokumentenlücken schließen
+PASS lsm_alias_catalog http://127.0.0.1:8824/catalog/brands/lsm/
+PASS lsm_gap_map ['f-doc', 'f-doc', 'f-word', 'f-nod', 'f-doc']
+PASS lsm_plan_order_rules ['САМЫЙ ДЕШЁВЫЙ СЛЕДУЮЩИЙ ШАГ\nШаг 1 · Клиника\nПротокол и отчёт клинического применения — Подтвердите заявление документом\nОткрывает разговор о: совместный проект', 'Шаг 2 · Регуляторика\nЗаключение о классе изделия или регуляторном пути\nОткрывает разговор о: пилот лицензия или white-label партнё
+PASS lsm_formats_mechanism ['Документы уже готовы для разговора о: инвестиция', 'САМЫЙ ДЕШЁВЫЙ СЛЕДУЮЩИЙ ШАГ\nШаг 1 · Клиника\nПротокол и отчёт клинического применения — Подтвердите заявление документом\nОткрывает разговор о: совместный проект', 'Шаг 2 · Регуляторика\nЗаключение о классе изделия или регуляторном пути\nОткрыва
+PASS lsm_live_update 1
+PASS lsm_consent_required без согласия не уходит
+PASS contact_required_lsm без контакта не уходит
+PASS lsm_contact_first_line Контакт: https://t.me/lsm_test
+consent_contact=yes
+[lsm_selfcheck v1]
+applicant=
+PASS lsm_to_google_form Контакт: https://t.me/lsm_test
+consent_contact=yes
+[lsm_selfcheck v1]
+applicant=startup
+title=Модуль подсветки участков при эндоскопии (пример)
+stage=Прототип
+dir=dx
+zones=ip:doc(Заявка на патент или ноу-хау, оформленное приказом) | tech:doc(Технический отчёт с методом и результатами) | clin:word | 
+PASS lsm_ok_next Отправлено: заявка NV-20261128-2451, подтверждение после проверки. Аналитик ответит по указанному контакту. Следующий шаг — добавьте карточку технологии.
+PASS lsm_to_submit_prefill {'ip': 'doc', 'tech': 'doc', 'clin': 'word', 'reg': 'nod', 'com': 'doc'}
+PASS submit_to_lsm_link /mvp/lsm/?from=submit#selfcheck
+PASS submit_to_lsm_plan Карта пробелов
+Права
+есть документ
+основание: документ по вашей отметке, без независимой проверки
+Техника
+есть документ
+основание: документ по вашей отметке, без независимой проверки
+Клиника
+только сл
+PASS card_valup_all_59 59/59 следующий документ = методике
+PASS card_valup_visible Как поднять стоимость: следующий документ
+Техника: Протокол испытания на внешней выборке — Подтвердите заявление документом
+Клиника: Протокол и отчёт клинического применения
+Открывает разговор о: совм
+PASS card_valup_en How to raise value: next document
+PASS role_lsm_first/for/startups/ /mvp/lsm/?role=startup#selfcheck
+PASS role_lsm_first/for/researchers/ /mvp/lsm/?role=researcher#selfcheck
+PASS role_lsm_first/en/for/startups/ /en/mvp/lsm/?role=startup#selfcheck
+PASS role_lsm_first/de/for/startups/ /de/mvp/lsm/?role=startup#selfcheck
+PASS role_lsm_first/for/scientific-organizations/ /invitation/?goal=demo&role=researcher
+PASS redir_market_potential_lsm http://127.0.0.1:8824/mvp/lsm/
+PASS redir_standart_lsm http://127.0.0.1:8824/mvp/lsm/
+PASS mobile_390_no_overflow 26 страниц ≤390
+PASS first_screen_390_button_and_boat [333.5, 384.6875, 394.6875, 598.3125]
+PASS mobile_dropdown видно
+PASS no_real_submissions запросов к Google Forms 5, перехвачено 5; в сеть ушло 0
+TOTAL 86 / 86

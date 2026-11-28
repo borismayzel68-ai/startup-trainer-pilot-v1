@@ -1,0 +1,50 @@
+/workspace/b15/qa/video_check.py:34: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  img=Image.open(io.BytesIO(pg.locator(s).screenshot())).convert('RGB'); mx=max(mx,max(lum(px) for px in img.getdata()))
+PASS fold_390x844/ru {'h1': [187, 267], 'lead': [273, 334], 'btn': [344, 385, 'inline-block', 'cta-hero']}
+PASS playing_muted_390/ru http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_mobile_390/ru [14, 395, 376, 598, 683]
+PASS contrast_390 худший 12.72:1 (самый светлый пиксель фона L=0.012; H1 rgb(255, 255, 255), подзаг. rgb(214, 224, 240))
+PASS fold_390x844/en {'h1': [203, 256], 'lead': [262, 323], 'btn': [333, 374, 'inline-block', 'cta-hero']}
+PASS playing_muted_390/en http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_mobile_390/en [14, 384, 376, 588, 672]
+PASS fold_390x844/de {'h1': [187, 240], 'lead': [246, 307], 'btn': [317, 358, 'inline-block', 'cta-hero']}
+PASS playing_muted_390/de http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_mobile_390/de [14, 368, 376, 572, 657]
+PASS fold_360x740/ru {'h1': [203, 282], 'lead': [288, 369], 'btn': [379, 421, 'inline-block', 'cta-hero']}
+PASS playing_muted_360/ru http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_mobile_360/ru [14, 431, 346, 617, 702]
+PASS fold_360x740/en {'h1': [203, 256], 'lead': [262, 323], 'btn': [333, 374, 'inline-block', 'cta-hero']}
+PASS playing_muted_360/en http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_mobile_360/en [14, 384, 346, 571, 655]
+PASS fold_360x740/de {'h1': [187, 240], 'lead': [246, 307], 'btn': [317, 358, 'inline-block', 'cta-hero']}
+PASS playing_muted_360/de http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_mobile_360/de [14, 368, 346, 555, 640]
+PASS fold_1440x900/ru {'h1': [136, 270], 'lead': [307, 388], 'btn': [434, 475, 'inline-block', 'cta-hero']}
+PASS playing_muted_1440/ru http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_visible_1440/ru [768, 84, 1320, 414, 499]
+PASS contrast_1440 худший 12.26:1 (самый светлый пиксель фона L=0.014; H1 rgb(255, 255, 255), подзаг. rgb(214, 224, 240))
+PASS fold_1440x900/en {'h1': [160, 249], 'lead': [310, 364], 'btn': [434, 475, 'inline-block', 'cta-hero']}
+PASS playing_muted_1440/en http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_visible_1440/en [768, 84, 1320, 414, 499]
+PASS fold_1440x900/de {'h1': [177, 266], 'lead': [327, 381], 'btn': [451, 492, 'inline-block', 'cta-hero']}
+PASS playing_muted_1440/de http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_visible_1440/de [768, 101, 1320, 431, 516]
+PASS fold_1280x800/ru {'h1': [136, 270], 'lead': [307, 388], 'btn': [434, 475, 'inline-block', 'cta-hero']}
+PASS playing_muted_1280/ru http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_visible_1280/ru [688, 84, 1240, 414, 499]
+PASS contrast_1280 худший 12.26:1 (самый светлый пиксель фона L=0.014; H1 rgb(255, 255, 255), подзаг. rgb(214, 224, 240))
+PASS fold_1280x800/en {'h1': [160, 249], 'lead': [310, 364], 'btn': [434, 475, 'inline-block', 'cta-hero']}
+PASS playing_muted_1280/en http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_visible_1280/en [688, 84, 1240, 414, 499]
+PASS fold_1280x800/de {'h1': [177, 266], 'lead': [327, 381], 'btn': [451, 492, 'inline-block', 'cta-hero']}
+PASS playing_muted_1280/de http://127.0.0.1:8824/assets/media/nv-sail-hero.mp4
+PASS boat_frame_visible_1280/de [688, 101, 1240, 431, 516]
+PASS weight_390 971516 Б медиа за 9 с: nv-sail-hero.webp=76620, nv-sail-hero.mp4=894896
+PASS weight_1440 971516 Б медиа за 9 с: nv-sail-hero.webp=76620, nv-sail-hero.mp4=894896
+PASS reduced_motion_poster ['none', 'url("http://127.0.0.1:8824/assets/media/nv-sail-hero.webp")']
+PASS no_video/for/startups/ 
+PASS no_video/mvp/lsm/ 
+PASS no_video/card/?id=%D0%9F-01 
+PASS no_video/submit/ 
+PASS no_video/en/for/funds/ 
+TOTAL 47 / 47
