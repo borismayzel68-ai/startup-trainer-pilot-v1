@@ -1,0 +1,57 @@
+name: Blind QA Gate
+
+on:
+  pull_request:
+    branches: [master, staging]
+
+permissions:
+  contents: read
+
+jobs:
+  blind-qa:
+    name: Blind QA Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout current code
+        uses: actions/checkout@v4
+
+      - name: Checkout private blind tests
+        uses: actions/checkout@v4
+        with:
+          repository: borismayzel68-ai/nocvela-qa-blind
+          token: ${{ secrets.BLIND_QA_REPO_TOKEN }}
+          path: blind-tests
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright (chromium)
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run blind E2E suite
+        env:
+          PREVIEW_URL: ${{ secrets.STAGING_PREVIEW_URL }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          mkdir -p artifacts
+          node blind-tests/runner.js --suite blind-tests/scenarios/e2e_blind_suite.json --out artifacts/
+
+      - name: AI audit (Gemini + ChatGPT)
+        if: always()
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node blind-tests/ai_auditor.js --artifacts artifacts/
+
+      - name: Upload verdict report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-verdict-report
+          path: artifacts/
+          if-no-files-found: warn
