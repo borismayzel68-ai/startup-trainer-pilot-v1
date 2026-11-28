@@ -21,6 +21,15 @@ WHOM_EN = {'клиник и хирургов':'clinics and surgeons','клини
 CFG = json.load(open(os.path.join(os.path.dirname(A), 'form_patch', 'form_config.json'), encoding='utf-8'))
 GOALMAP = {'pilot':'pilot','investor':'investment_interest','joint':'partnership','license':'license_or_acquisition','sales':'distribution','demo':'b2b_demo','request':'request_technology','submit':'submit_technology','materials':'materials_request','data':'data_methods_request','passport':'passport_gap','expert':'expert_join','lsm':'lsm_request','transfer':'transfer_request','option':'rights_option','cabinet':'cabinet_access'}
 SALES_P = os.path.join(A, 'sales_copy.json')
+# Вариант А: после отправки заявки — две понятные ссылки «куда дальше» (скрыты до успешной отправки; показывает lead.js)
+_NEXT = {'ru': ('Что дальше:', 'Вернуться на витрину', 'Открыть «Мой план»'),
+         'en': ('What next:', 'Back to the showcase', 'Open "My plan"'),
+         'de': ('Wie es weitergeht:', 'Zurück zur Vitrine', '„Mein Plan“ öffnen')}
+def NEXT_HTML(lang, pre):
+    h, a, b = _NEXT[lang]
+    return (f'<p id="nv-next" hidden><b>{h}</b> <a class="btn s" href="{pre}/#vitrina">{a}</a> '
+            f'<a class="btn s" href="{pre}/mvp/kabinet/">{b}</a></p>')
+
 def load_sales():
     if not os.path.exists(SALES_P): return {}, 'нет файла'
     raw = json.load(open(SALES_P, encoding='utf-8'))
@@ -214,7 +223,7 @@ for lang in ('ru','de','en'):
 <fieldset><label class="t" for="nv-dir">{e(s['i_dir'])}</label><select id="nv-dir" name="dir">{dopt}</select></fieldset>
 {FD.option(lang)}<fieldset><label class="t" for="nv-msg">{e(s['i_msg'])}</label><textarea id="nv-msg" name="message" maxlength="1000" placeholder="{e(s['i_msg_ph'])}"></textarea>{FD.nopd(lang)}</fieldset>
 {CTC.field(lang)}<p class="note">{e(s['i_note'])}</p><p class="warn" id="nv-need" hidden>{e(s['i_need'])}</p>
-<button class="btn b" type="submit">{e(s['i_send'])}</button><p class="ok" id="nv-ok" role="status" hidden></p></form></div>'''
+<button class="btn b" type="submit">{e(s['i_send'])}</button><p class="ok" id="nv-ok" role="status" hidden></p>{NEXT_HTML(lang, pre)}</form></div>'''
     wr(P + 'invitation/index.html', shell(lang, 'invitation/', s['inv_title'], s['inv_lead'], inv, fjs))
     # SUBMIT v2
     sopt = '<option value="">—</option>' + ''.join('<option value="%s">%s</option>' % (e(k), e(n)) for k, n in stg)
@@ -243,7 +252,7 @@ for lang in ('ru','de','en'):
 <fieldset><label class="consent"><input type="checkbox" name="consent" id="nv-consent" required> <span>{e(s['s2_consent'])}</span></label>
 </fieldset>{FD.publish(lang)}
 {FD.preview(lang)}{CTC.field(lang)}<p class="note">{e(s['s2_nocontact'])}</p><p class="warn" id="nv-need" hidden>{e(s['s2_need'])}</p>
-<button class="btn b" type="submit">{e(s['s2_send'])}</button><p class="ok" id="nv-ok" role="status" hidden></p><p id="nv-tolsm" hidden><a class="btn s" href="{pre}/mvp/lsm/?from=submit#selfcheck">{e(LX['sub_after'])}</a></p></form></div>'''
+<button class="btn b" type="submit">{e(s['s2_send'])}</button><p class="ok" id="nv-ok" role="status" hidden></p><p id="nv-tolsm" hidden><a class="btn s" href="{pre}/mvp/lsm/?from=submit#selfcheck">{e(LX['sub_after'])}</a></p>{NEXT_HTML(lang, pre)}</form></div>'''
     wr(P + 'submit/index.html', shell(lang, 'submit/', s['sub_title'], s['s2_lead'], sub, fjs))
     # ROLE PAGES
     for r in ROLES:

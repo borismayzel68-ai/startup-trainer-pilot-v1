@@ -120,10 +120,10 @@ form.addEventListener('submit',function(e){e.preventDefault();need.hidden=true;
  v.lead_id=leadId(v.technology_id,v.goal);v.source_page=location.pathname+location.search;v.is_test=isTest?'yes':'no';
  var body=new URLSearchParams();for(var k in C.entries){body.append(C.entries[k],v[k]==null?'':String(v[k]));}
  btn.disabled=true;btn.textContent=L.i_sending;
- var done=function(){if(window.NVDraft)NVDraft.clear();msgOk.textContent=(kind==='lead'?L.i_ok:L.s2_ok).replace('{id}',v.lead_id);msgOk.hidden=false;
+ var done=function(){if(window.NVDraft)NVDraft.clear();msgOk.textContent=(kind==='lead'?L.i_ok:L.s2_ok).replace('{id}',v.lead_id);msgOk.hidden=false;var nn=document.getElementById('nv-next');if(nn)nn.hidden=false;
  if(pstat)msgOk.textContent+=' '+pstat;
  if(kind!=='lead'&&L.lsm){try{var zz={};['ip','tech','clin','reg','com'].forEach(function(k){zz[k]=val('doc_'+k)||'nod';});sessionStorage.setItem('nvlsm',JSON.stringify({title:val('title'),stage:val('stage'),dir:val('dir'),z:zz}));}catch(e){}
   var nx=document.getElementById('nv-tolsm');if(nx)nx.hidden=false;}btn.textContent=kind==='lead'?L.i_send:L.s2_send;form.setAttribute('data-sent',v.lead_id);};
- fetch(C.form_action,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(done).catch(function(){btn.disabled=false;btn.textContent=kind==='lead'?L.i_send:L.s2_send;msgOk.hidden=true;if(window.NVDraft)NVDraft.fail(btn,v);});
+ fetch(C.form_action,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(done).catch(function(){btn.disabled=false;btn.textContent=kind==='lead'?L.i_send:L.s2_send;msgOk.hidden=true;var nn=document.getElementById('nv-next');if(nn)nn.hidden=true;if(window.NVDraft)NVDraft.fail(btn,v);});
 });
 })();

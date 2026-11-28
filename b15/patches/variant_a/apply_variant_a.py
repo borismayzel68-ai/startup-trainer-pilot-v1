@@ -30,15 +30,32 @@ for lang, (rel, pre) in PAGES.items():
     strip = lambda s: re.sub(r' data-est="[^"]*"', '', s)
     assert strip(m.group(0)) == strip(new), 'раздел %s отличается не только data-est' % rel
     put(p, t[:m.start()] + new + t[m.end():])
+# 2b. Вариант А, «Заявка отправлена»: ссылки «куда дальше» в формах invitation/submit (RU/EN/DE) + lead.js, который их показывает
+sys.modules.pop('build', None)
+_NEXT = {'ru': ('Что дальше:', 'Вернуться на витрину', 'Открыть «Мой план»'), 'en': ('What next:', 'Back to the showcase', 'Open "My plan"'), 'de': ('Wie es weitergeht:', 'Zurück zur Vitrine', '„Mein Plan“ öffnen')}
+import html as _h
+def next_html(lang, pre):
+    h, a, b = _NEXT[lang]
+    return ('<p id="nv-next" hidden><b>%s</b> <a class="btn s" href="%s/#vitrina">%s</a> <a class="btn s" href="%s/mvp/kabinet/">%s</a></p>' % (_h.escape(h), pre, _h.escape(a), pre, _h.escape(b)))
+put(os.path.join(B15, 'preview', 'assets', 'lead.js'), open(os.path.join(B15, 'app', 'lead.js'), encoding='utf-8').read())
+for lang, pre in (('ru', ''), ('en', '/en'), ('de', '/de')):
+    for pg in ('invitation', 'submit'):
+        p = os.path.join(B15, 'preview', (lang + '/' if lang != 'ru' else '') + pg, 'index.html'); t = open(p, encoding='utf-8').read()
+        t = re.sub(r'<p id="nv-next" hidden>.*?</p>', '', t, flags=re.S)                    # идемпотентность
+        m = re.search(r'(<p class="ok" id="nv-ok" role="status" hidden></p>(?:<p id="nv-tolsm" hidden>.*?</p>)?)(</form>)', t, re.S); assert m, p
+        put(p, t[:m.end(1)] + next_html(lang, pre) + t[m.start(2):])
 # 3. версия ассета в ссылках: sha256[:8] содержимого, как в tools/b15_fold.py
 data = open(src, 'rb').read() if CHECK else open(dst, 'rb').read()
-v = hashlib.sha256(open(src, 'rb').read()).hexdigest()[:8]
-n = 0
+V = {}
+for nm in ('rolecards', 'lead'):
+    V[nm] = hashlib.sha256(open(os.path.join(B15, 'app', nm + '.js'), 'rb').read()).hexdigest()[:8]
+v = V['rolecards']; n = 0
 for d, _, fs in os.walk(os.path.join(B15, 'preview')):
     for f in fs:
         if not f.endswith('.html'): continue
         p = os.path.join(d, f); s = open(p, encoding='utf-8').read()
-        t = re.sub(r'/assets/rolecards\.js\?v=[0-9a-f]{8}', '/assets/rolecards.js?v=' + v, s)
+        t = re.sub(r'/assets/rolecards\.js\?v=[0-9a-f]{8}', '/assets/rolecards.js?v=' + V['rolecards'], s)
+        t = re.sub(r'/assets/lead\.js\?v=[0-9a-f]{8}', '/assets/lead.js?v=' + V['lead'], t)
         if t != s:
             n += 1; put(p, t)
 print('rolecards.js sha8 =', v, '| страниц с обновлённой ссылкой:', n, '| изменено файлов:', len(set(changed)))

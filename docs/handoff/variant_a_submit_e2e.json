@@ -1,0 +1,54 @@
+{
+ "N1_ru_hidden_before": {
+  "pass": true,
+  "ev": ""
+ },
+ "N2_ru_shown_after_send": {
+  "pass": true,
+  "ev": "posts+1"
+ },
+ "N3_ru_two_links": {
+  "pass": true,
+  "ev": "[['/#vitrina', 'Вернуться на витрину'], ['/mvp/kabinet/', 'Открыть «Мой план»']]"
+ },
+ "N1_en_hidden_before": {
+  "pass": true,
+  "ev": ""
+ },
+ "N2_en_shown_after_send": {
+  "pass": true,
+  "ev": "posts+1"
+ },
+ "N3_en_two_links": {
+  "pass": true,
+  "ev": "[['/en/#vitrina', 'Back to the showcase'], ['/en/mvp/kabinet/', 'Open \"My plan\"']]"
+ },
+ "N1_de_hidden_before": {
+  "pass": true,
+  "ev": ""
+ },
+ "N2_de_shown_after_send": {
+  "pass": true,
+  "ev": "posts+1"
+ },
+ "N3_de_two_links": {
+  "pass": true,
+  "ev": "[['/de/#vitrina', 'Zurück zur Vitrine'], ['/de/mvp/kabinet/', '„Mein Plan“ öffnen']]"
+ },
+ "N4_link_to_my_plan_opens": {
+  "pass": true,
+  "ev": "http://localhost:8767/mvp/kabinet/"
+ },
+ "N5_hidden_on_network_error": {
+  "pass": true,
+  "ev": ""
+ },
+ "N6_submit_has_next_block": {
+  "pass": true,
+  "ev": ""
+ },
+ "N7_no_js_errors": {
+  "pass": true,
+  "ev": "[]"
+ }
+}
