@@ -80,7 +80,7 @@ if(kind==='lead'){
   L.push(M1);return L.join('\n');}
  var pbox=null,pmsg=form.querySelector('[name=message]'),pst0,phas,ptext,pdel=false,pstate='none',plast='';
  function pload(){pst0=pst();phas=!!(pst0&&(pst0._u||pst0._ex));ptext=phas?psum(pst0):'';}pload();
- var LP=LG==='de'?'/de':'',MK='nv-lead-msg-v1:'+location.pathname;
+ var LP=LG==='de'?'/de':LG==='en'?'/en':'',MK='nv-lead-msg-v1:'+location.pathname;
  function tpl(t,n){return t.replace('{n}',n).replace('{m}',PMAX);}
  function pdown(){var bl=new Blob([JSON.stringify(pst()||{},null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='nocvela-passport.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}
  function pstrip(){if(!pmsg)return;var v=pmsg.value,i=v.indexOf(M0),j=v.indexOf(M1);if(i>=0&&j>i){pmsg.value=(v.slice(0,i)+v.slice(j+M1.length)).replace(/^\s+|\s+$/g,'');}}

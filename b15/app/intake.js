@@ -266,8 +266,10 @@ var K1R=/(регистраци[а-яёa-z0-9_]+[^.;]{0,25}(через|в теч�
 var K3O=/((патент|прав[а-яёa-z0-9_]*|разработк[а-яёa-z0-9_]*)[^.;]{0,25}(наш[а-яёa-z0-9_]*|у нас|принадлежит нам|свободн[а-яёa-z0-9_]+)|мы (владеем|являемся (владельц|правообладател)))/i;
 var K3F=/((патент|прав[а-яёa-z0-9_]*|разработк[а-яёa-z0-9_]*)[^.;]{0,30}(принадлежит?|у|переданы?|передан[а-яёa-z0-9_]*)\s*(университет[а-яёa-z0-9_]*|вуз[а-яёa-z0-9_]*|институт[а-яёa-z0-9_]*|партн[её]р[а-яёa-z0-9_]*|третьей|фонд[а-яёa-z0-9_]*|госкорпорац[а-яёa-z0-9_]*)|эксклюзив[а-яёa-z0-9_]* (передан|предоставлен)[а-яёa-z0-9_]*|лицензии нет|лицензи[а-яёa-z0-9_]+ (отсутствует|не получен)|права (переданы|проданы))/i;
 var K3X=/(совместн|общее владени|общими правами|лицензия плюс|по лицензии|лицензиат)/i;
-var K4S=/(команда из одного человека|в команде один человек|нас один|я один|работаю один|один сотрудник|единственный сотрудник|штат[а-яёa-z0-9_]* (нет|нулев)|нулевой штат)/i;
-var K4N=/(наши\s+(\S+\s+)?(два|три|четыре|пять|шесть|семь|восемь|девять|десять|\d+)\s+(инженер|разработчик|врач|учен|учён|сотрудник|исследовател)[а-яёa-z0-9_]*|команда из\s+(двух|трёх|трех|четырёх|четырех|пяти|шести|семи|восьми|девяти|десяти|\d+)\s+\S+|в команде\s+(\d+|два|три|четыре|пять|шесть)\s+\S+|(\d+|два|три|четыре|пять|шесть|семь|восемь|девять|десять)\s+(инженер|разработчик|сотрудник)[а-яёa-z0-9_]*)/i;
+var K4P='(?:человек|сотрудник|инженер|разработчик|программист|врач|учен|учён|исследовател|специалист|аналитик|биолог|химик|дизайнер|участник|член)[а-яёa-z0-9_]*';
+var K4W='(?:дв[аеуо][а-яё]*|тр[иё][а-яё]*|трех|трёх|четыр[а-яё]*|пят[а-яё]*|шест[а-яё]*|сем[а-яё]*|восьм[а-яё]*|девят[а-яё]*|десят[а-яё]*|[2-9]|\\d{2,})';
+var K4S=new RegExp('((^|[^а-яё0-9])(один|одна|1)\\s+(?:[а-яё-]+\\s+)?'+K4P+'|(я|мы|нас)\\s+(?:[а-яё]+\\s+)?(один|одна|вдвоём)(?!\\s+раз)|(работаю|занимаюсь|делаю)\\s+(один|одна|сам|сама)|единственн[а-яё]+\\s+(?:[а-яё-]+\\s+)?'+K4P+'|(штат|команд)[а-яё]*\\s+(нулев|пуст)|нулев[а-яё]+\\s+штат)','i');
+var K4N=new RegExp('((^|[^а-яё0-9])'+K4W+'\\s+(?:[а-яё-]+\\s+)?'+K4P+'|(команд|штат)[а-яё]*\\s+(?:из\\s+|:\\s*|—\\s*)?'+K4W+'(?=[^а-яё0-9]|$))','i');
 var K4X=/(ищем|набираем|планируем нанять|вакан|совместител|по совместительству|нужен|нужны)/i;
 var K4L0=/(лаборатори[а-яёa-z0-9_]+ нет|нет (своей )?лаборатори|без (своей )?лаборатори)/i;
 var K4L1=/(в своей лаборатори|в нашей лаборатори|наша лаборатори|у нас (есть )?лаборатори|в лаборатории (компании|проекта))/i;
@@ -309,6 +311,47 @@ var DR8=/((прода[ёе]м|продаж[а-я]*|продаютс[а-я]*|ре
 var ND8=/(не\s+(прода[ёе]м|продаютс[а-я]*|реализу[а-я]+|поставля[а-я]+)|через\s+(врач|клиник|назначен)|по\s+(назначени|рецепт)|только\s+(врач|клиник)|(пациент|потребител)[а-я]*\s+не\s)/i;
 var W6='Условия и свойства: заявленное свойство не сочетается с названными условиями',W7='Способ работы: требования к работе продукта исключают друг друга',W8='Ограничение и целевая группа: названная группа попадает под ограничение применения';
 /*END-NV-TCHECK-RULES*/
+/* Тексты подсказок о противоречиях: RU — как в правилах; EN/DE — перевод по языку страницы. Цитаты пользователя не переводятся. */
+var ILG=(document.documentElement&&document.documentElement.lang||'ru').slice(0,2);
+var IT={en:{h:'Possible contradictions (hypothesis: check against documents)',said:'Here it says: “',but:'”, and here: “',ask:'”. Please clarify.',note:'This is only a hint; it does not stop you from sending the application.',ok:'All correct',ch:'Clarify (a question about the text, not a finding of contradiction)',today:'Today ',pass:'Passport: stage “'},
+de:{h:'Mögliche Widersprüche (Hypothese: anhand der Unterlagen prüfen)',said:'Hier steht: „',but:'“, und hier: „',ask:'“. Bitte klären.',note:'Das ist nur ein Hinweis; er hindert Sie nicht daran, die Bewerbung zu senden.',ok:'Alles stimmt',ch:'Bitte klären (eine Frage zum Text, keine Feststellung eines Widerspruchs)',today:'Heute ',pass:'Projektpass: Stufe „'}};
+var IW=[
+['^Стадия: проект назван и ранним, и поздним','Stage: the project is described as both early and late','Stufe: Das Projekt wird als früh und als spät beschrieben'],
+['^Деньги и сроки: сумма не сходится','Money and timing: the amount does not match the monthly spending','Geld und Fristen: Die Summe passt nicht zu den Monatsausgaben'],
+['^Деньги и сроки: срок уже в прошлом','Money and timing: the date is already in the past but is stated as future','Geld und Fristen: Der Termin liegt in der Vergangenheit, wird aber als Zukunft genannt'],
+['^Права: сказано по-разному','Rights: it is stated differently who owns the result','Rechte: Es wird unterschiedlich angegeben, wem das Ergebnis gehört'],
+['^Команда: числа не сходятся','Team: the numbers do not match','Team: Die Zahlen passen nicht zusammen'],
+['^Ресурсы: лаборатория','Resources: the laboratory is stated both as absent and as present','Ressourcen: Das Labor wird als nicht vorhanden und als vorhanden genannt'],
+['^Заявка и паспорт: стадия','Application and passport: the stage does not match','Bewerbung und Projektpass: Die Stufe stimmt nicht überein'],
+['^Условия и свойства','Conditions and properties: the stated property is not compatible with the stated conditions','Bedingungen und Eigenschaften: Die genannte Eigenschaft passt nicht zu den genannten Bedingungen'],
+['^Способ работы','Mode of operation: the requirements for how the product works exclude each other','Funktionsweise: Die Anforderungen an den Betrieb des Produkts schließen sich aus'],
+['^Ограничение и целевая группа','Restriction and target group: the named group falls under a stated restriction on use','Einschränkung und Zielgruppe: Die genannte Gruppe fällt unter eine genannte Anwendungseinschränkung'],
+['^назначение: «не медицинское»','purpose: “non-medical” vs. a medical function','Zweck: „nicht medizinisch“ vs. medizinische Funktion'],
+['^штатный ↔ внешний','permanent staff vs. external or part-time','festangestellt vs. extern oder in Teilzeit'],
+['^деньги «закрыты»','money “secured” vs. receipt depends on a condition','Geld „gesichert“ vs. Eingang hängt von einer Bedingung ab'],
+['^результат на пилоте','pilot result vs. problem at scale','Pilotergebnis vs. Problem bei Skalierung'],
+['^один ↔ несколько','one vs. several','eins vs. mehrere'],
+['^принадлежность:','ownership: the same object belongs to different owners','Zugehörigkeit: dasselbe Objekt gehört verschiedenen Eigentümern'],
+['^есть ↔ нет','present vs. absent','vorhanden vs. nicht vorhanden'],
+['^одно поле «(.*)», разные значения','one field “$1”, different values','ein Feld „$1“, verschiedene Werte'],
+['^разные числа при «(.*)»: (.*)','different numbers for “$1”: $2','verschiedene Zahlen bei „$1“: $2'],
+['^срок денег «до (.*)» ↔','money runway “until $1” vs. this is not in the budget lines','Geldreichweite „bis $1“ vs. im Budget nicht enthalten'],
+['^Числа или количество различаются','The numbers or counts differ, but the indicator, object or stage are not named in the same words: please clarify whether it is the same thing.','Die Zahlen oder Mengen unterscheiden sich, aber Kennzahl, Objekt oder Stufe sind nicht mit denselben Worten genannt: Bitte klären Sie, ob es um dasselbe geht.'],
+['^Числа разные, но показатель не назван','The numbers differ but the indicator is not named: say what exactly is measured.','Die Zahlen unterscheiden sich, aber die Kennzahl ist nicht genannt: Bitte angeben, was gemessen wird.'],
+['^Этап или период назван только в одном','The stage or period is named in only one of the statements: please clarify.','Stufe oder Zeitraum ist nur in einer der Aussagen genannt: Bitte klären.'],
+['^Этап назван только в одном','The stage is named in only one statement: “one” and “several” may refer to different stages.','Die Stufe ist nur in einer Aussage genannt: „eins“ und „mehrere“ können sich auf verschiedene Stufen beziehen.'],
+['^Разные единицы измерения','Different units of measurement: convert to one.','Unterschiedliche Maßeinheiten: bitte auf eine vereinheitlichen.'],
+['^Слово «стоимость»','“Cost” can mean price or cost of production: specify the indicator.','„Kosten“ kann Preis oder Selbstkosten bedeuten: Bitte die Kennzahl angeben.'],
+['^Показатели совпадают лишь частично','The indicators only partly match: please clarify.','Die Kennzahlen stimmen nur teilweise überein: Bitte klären.'],
+['^Объект назван только в одном','The object is named in only one statement: please clarify.','Das Objekt ist nur in einer Aussage genannt: Bitte klären.'],
+['^Фрагмент длиннее','The fragment is too long: split it into separate statements.','Das Fragment ist zu lang: Bitte in einzelne Aussagen aufteilen.'],
+['^Одно и несколько названы','“One” and “several” are used in closely related statements: please clarify whether it is the same thing.','„Eins“ und „mehrere“ stehen in thematisch nahen Aussagen: Bitte klären, ob es um dasselbe geht.'],
+['^Одно и то же утверждение \\(окружение','The same statement (same context and stage) but different values: $v','Dieselbe Aussage (gleicher Kontext und gleiche Stufe), aber verschiedene Werte: $v'],
+['^Один показатель, один объект и этап, но разные значения','One indicator, one object and stage, but different values: $v','Eine Kennzahl, ein Objekt und eine Stufe, aber verschiedene Werte: $v'],
+['^Один и тот же объект \\((.*)\\) назван','The same object ($1) is called both single and multiple at one stage.','Dasselbe Objekt ($1) wird auf derselben Stufe als einzeln und als mehrfach bezeichnet.'],
+['^Одно и то же утверждение с отрицанием','The same statement with and without negation.','Dieselbe Aussage mit und ohne Verneinung.']];
+function tw(w){if(ILG!=='en'&&ILG!=='de')return w;var i=ILG==='en'?1:2;for(var k=0;k<IW.length;k++){var re=new RegExp(IW[k][0]);if(re.test(w)){var o=IW[k][i];if(o.indexOf('$v')>=0){var m=w.match(/:\s*(.*?)\.?$/);return o.replace('$v',m?m[1].replace(/\sи\s/,ILG==='en'?' and ':' und '):'');}return w.replace(new RegExp(IW[k][0]+'[\\s\\S]*'),o);}}return w;}
+function tq(q){if(ILG!=='en'&&ILG!=='de')return q;var d=IT[ILG];if(q.indexOf('Сегодня ')===0)return d.today+q.slice(8);if(q.indexOf('Паспорт: стадия «')===0)return d.pass+q.slice(17).replace(/»\s*$/,ILG==='en'?'”':'“');return q;}
 function ageYears(n,u){var x=parseFloat(n);return /^мес/i.test(u||'')?x/12:x;}
 function multiUse(t){var re=/(использу|применя|эксплуатир)[а-я]*[^.;]{0,30}?(^|\s)(в\s+)?(\d+)\s*раз/gi,m;while((m=re.exec(t))){if(!m[3]&&parseInt(m[4],10)>=2)return true;}return false;}
 function clausesOf(s){return s.replace(/(\d),(\d)/g,'$1.$2').split(/\s*[,;:]\s*|\s+(?:и|но|а|однако|хотя|при этом|причём|причем)\s+/i).map(function(x){return x.replace(/^\s+|\s+$/g,'');}).filter(function(x){return x.length>=6;});}
@@ -462,8 +505,9 @@ function render(a){
  var n=a.contra.length+(a.clarify?a.clarify.length:0)+a.claims.length+a.rights.length+a.data.length+a.actors.length+a.fin.length;
  var h='<h3>Что нашёл разбор</h3><p class="small" id="nv-in-sum">Предложено строк: '+n+'. Все утверждения — «только слова» до тех пор, пока вы не назовёте документ.</p>';
  h+='<h4>Чего в тексте нет</h4>'+(a.missing.length?'<ul class="piss" id="nv-in-miss">'+a.missing.map(function(x){return '<li>⚠️ '+E(x)+'</li>';}).join('')+'</ul>':'<p class="pnote">Основные темы в тексте названы. Это не значит, что они подтверждены документами.</p>');
- if(a.contra.length)h+='<h4>Возможные противоречия (гипотеза: проверьте по документам)</h4><ul class="piss" id="nv-in-contra">'+a.contra.map(function(c){return '<li>⚠️ '+E(c.why)+'. Здесь сказано: «'+E(c.a)+'», а здесь: «'+E(c.b)+'». Уточните.</li>';}).join('')+'</ul><p class="small" id="nv-in-contra-ok-row">Это подсказка, она не мешает отправить заявку. <button type="button" class="btn o" id="nv-in-contra-ok">Всё верно</button></p>';
- if(a.clarify&&a.clarify.length)h+='<h4>Уточните (это вопрос к тексту, а не вывод о противоречии)</h4><ul class="piss" id="nv-in-clar">'+a.clarify.map(function(c){return '<li>❓ '+E(c.why)+' «'+E(c.a)+'» ↔ «'+E(c.b)+'»</li>';}).join('')+'</ul>';
+ if(a.contra.length){var D=IT[ILG]||{h:'Возможные противоречия (гипотеза: проверьте по документам)',said:'Здесь сказано: «',but:'», а здесь: «',ask:'». Уточните.',note:'Это подсказка, она не мешает отправить заявку.',ok:'Всё верно'};
+  h+='<h4>'+D.h+'</h4><ul class="piss" id="nv-in-contra">'+a.contra.map(function(c){return '<li>⚠️ '+E(tw(c.why))+'. '+D.said+E(tq(c.a))+D.but+E(tq(c.b))+D.ask+'</li>';}).join('')+'</ul><p class="small" id="nv-in-contra-ok-row">'+D.note+' <button type="button" class="btn o" id="nv-in-contra-ok">'+D.ok+'</button></p>';}
+ if(a.clarify&&a.clarify.length)h+='<h4>'+((IT[ILG]||{ch:'Уточните (это вопрос к тексту, а не вывод о противоречии)'}).ch)+'</h4><ul class="piss" id="nv-in-clar">'+a.clarify.map(function(c){return '<li>❓ '+E(tw(c.why))+' «'+E(c.a)+'» ↔ «'+E(c.b)+'»</li>';}).join('')+'</ul>';
  if(a.notes.length)h+='<ul class="piss" id="nv-in-notes">'+a.notes.map(function(x){return '<li>⚠️ '+E(x)+'</li>';}).join('')+'</ul>';
  h+='<p><button type="button" class="btn p" id="nv-in-add">Добавить в паспорт проекта</button></p>';return h;}
 function ui(){
@@ -482,6 +526,6 @@ function ui(){
    lh.addEventListener('click',function(ev){if(ev.target.id!=='nv-lsm-take')return;var st=P.get();var n=fromLsm(st,raw);P.set(st);ev.target.disabled=true;lh.insertAdjacentHTML('beforeend','<p class="done" id="nv-lsm-done">Перенесено строк: '+n+'. Зоны с отметкой «есть документ» остаются заявлением, пока вы не назовёте сам документ.</p>');});
    if(from){var b=document.getElementById('nv-lsm-take');if(b)b.focus();}}}
 }
-window.NVINTAKE={analyze:analyze,merge:merge,fromLsm:fromLsm};
+window.NVINTAKE={analyze:analyze,merge:merge,fromLsm:fromLsm,tw:tw,tq:tq};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ui);else ui();
 })();
