@@ -11,7 +11,7 @@ function est(ls){var E=null;try{E=JSON.parse(sec.getAttribute('data-est')||'null
  if(!z)return '<div class="npbox" id="nv-est"><h3>'+esc(E.h)+'</h3><p>'+esc(E.nostep)+'</p></div>';
  var doc=(z==='reg'&&M.reg_dir&&M.reg_dir[ls.dir])||(L.cheap||{})[z]||((M.docs||{})[z]||[])[0]||'';
  var P=null;try{P=JSON.parse(localStorage.getItem('nv-proj-v1')||'null');}catch(e){}
- var UN=/(руб[а-яё]*|млн|млрд|тыс[а-яё]*|мес[а-яё]*|дн[а-яё]*|недел[а-яё]*|год[а-яё]*|лет|час[а-яё]*|eur|usd|rub)/gi;
+ /*NV-TCHECK-RULES · единицы для проверки «цифра без источника» (не публичный текст)*/var UN=/(руб[а-яё]*|млн|млрд|тыс[а-яё]*|мес[а-яё]*|дн[а-яё]*|недел[а-яё]*|год[а-яё]*|лет|час[а-яё]*|eur|usd|rub)/gi;/*END-NV-TCHECK-RULES*/
  var due=(P&&P.rul&&/^\d{4}-\d{2}-\d{2}$/.test(String(P.rul.due||'')))?String(P.rul.due):'';
  var cost='',costFor='',nosrc=false,r,v;
  if(P&&Array.isArray(P.exp)){for(i=0;i<P.exp.length;i++){r=P.exp[i]||{};v=String(r.cost==null?'':r.cost).trim();

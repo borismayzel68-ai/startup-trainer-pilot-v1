@@ -364,3 +364,8 @@
 - В формах `invitation` и `submit` (RU/EN/DE) после успешной отправки показываются две ссылки: «Вернуться на витрину» (`/#vitrina`) и «Открыть «Мой план»» (`/mvp/kabinet/`). При ошибке сети ссылки скрыты. Исходники: `b15/app/build.py` (`NEXT_HTML`), `b15/app/lead.js`; к собранному `preview/` — `apply_variant_a.py`.
 - Проверено: `e2e_variant_a_submit.py` → 13/13 (форма `submit` проверена только на наличие блока, полная отправка длинной формы не прогонялась); `e2e_variant_a.py` → 25/25; Grok `e2e_fix2811.py` → 56 PASS, 0 FAIL (дальше падает на отсутствующем `qa/redirects_b15.json`); pytest → 1088 passed, 36 skipped. Отпечаток `preview`: `58e2cea3d38891d1`, 190 файлов.
 - Решение по телефону: оставлено Y7 (только почта и Telegram), владелец подтвердил 28.11.
+
+## Вариант А (29.11): правка по независимой проверке Grok (головa 26454603) — маркеры правил в rolecards.js (Claude)
+- `b15/app/rolecards.js`: регулярка единиц `UN` (руб/млн/…/eur/usd/rub) обёрнута в `/*NV-TCHECK-RULES … END-NV-TCHECK-RULES*/` так же, как `UNITS` в `rul.js`; применено к `preview/assets/rolecards.js` через `apply_variant_a.py` (новый `?v=0470954e` в 24 страницах). Других правок нет.
+- `qa/forbid_b15.py` и `app_qa.py` в этом репозитории отсутствуют — не запускались, правка счётчика цен в `app_qa.py` не делалась (файла нет в репо). Проверка forbid=0 — за приёмкой Grok.
+- `python -m pytest -q` → 1116 passed, 8 skipped (`docs/handoff/variant_a_pytest.log`). Выкладки и merge нет.
