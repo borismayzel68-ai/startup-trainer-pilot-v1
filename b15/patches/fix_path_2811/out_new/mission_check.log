@@ -1,0 +1,55 @@
+PASS 390x844/ru first screen H1/lead/CTA [266.609375, 333.5, 384.6875]
+PASS 390x844/ru caption under frame ([14, 394.6875, 376, 598.3125, 'block'], [14, 606.3125, 376, 665, 'block'])
+PASS 390x844/ru link text/href ('Что означает парусник →', '/mission/')
+PASS 390x844/ru no hscroll 390
+PASS 390x844/en first screen H1/lead/CTA [255.8125, 322.703125, 373.890625]
+PASS 390x844/en caption under frame ([14, 383.890625, 376, 587.515625, 'block'], [14, 595.515625, 376, 654.203125, 'block'])
+PASS 390x844/en link text/href ('What the sailboat means →', '/en/mission/')
+PASS 390x844/en no hscroll 390
+PASS 390x844/de first screen H1/lead/CTA [240.21875, 307.109375, 358.296875]
+PASS 390x844/de caption under frame ([14, 368.296875, 376, 571.921875, 'block'], [14, 579.921875, 376, 638.609375, 'block'])
+PASS 390x844/de link text/href ('Was das Segelboot bedeutet →', '/de/mission/')
+PASS 390x844/de no hscroll 390
+PASS 360x740/ru first screen H1/lead/CTA [282.203125, 369.390625, 420.578125]
+PASS 360x740/ru caption under frame ([14, 430.578125, 346, 617.328125, 'block'], [14, 625.328125, 346, 684.015625, 'block'])
+PASS 360x740/ru link text/href ('Что означает парусник →', '/mission/')
+PASS 360x740/ru no hscroll 360
+PASS 360x740/en first screen H1/lead/CTA [255.8125, 322.703125, 373.890625]
+PASS 360x740/en caption under frame ([14, 383.890625, 346, 570.640625, 'block'], [14, 578.640625, 346, 637.328125, 'block'])
+PASS 360x740/en link text/href ('What the sailboat means →', '/en/mission/')
+PASS 360x740/en no hscroll 360
+PASS 360x740/de first screen H1/lead/CTA [240.21875, 307.109375, 358.296875]
+PASS 360x740/de caption under frame ([14, 368.296875, 346, 555.046875, 'block'], [14, 563.046875, 346, 621.734375, 'block'])
+PASS 360x740/de link text/href ('Was das Segelboot bedeutet →', '/de/mission/')
+PASS 360x740/de no hscroll 360
+PASS 1280x800/ru first screen H1/lead/CTA [270.25, 387.625, 475.1875]
+PASS 1280x800/ru caption under frame ([687.609375, 84, 1240, 414, 'block'], [687.609375, 430, 1240, 469.125, 'block'])
+PASS 1280x800/ru link text/href ('Что означает парусник →', '/mission/')
+PASS 1280x800/ru no hscroll 1280
+PASS 1280x800/en first screen H1/lead/CTA [249.390625, 363.6875, 475.1875]
+PASS 1280x800/en caption under frame ([687.609375, 84, 1240, 414, 'block'], [687.609375, 430, 1240, 469.125, 'block'])
+PASS 1280x800/en link text/href ('What the sailboat means →', '/en/mission/')
+PASS 1280x800/en no hscroll 1280
+PASS 1280x800/de first screen H1/lead/CTA [266.390625, 380.6875, 492.1875]
+PASS 1280x800/de caption under frame ([687.609375, 101, 1240, 431, 'block'], [687.609375, 447, 1240, 486.125, 'block'])
+PASS 1280x800/de link text/href ('Was das Segelboot bedeutet →', '/de/mission/')
+PASS 1280x800/de no hscroll 1280
+PASS 1440x900/ru first screen H1/lead/CTA [270.25, 387.625, 475.1875]
+PASS 1440x900/ru caption under frame ([767.609375, 84, 1320, 414, 'block'], [767.609375, 430, 1320, 469.125, 'block'])
+PASS 1440x900/ru link text/href ('Что означает парусник →', '/mission/')
+PASS 1440x900/ru no hscroll 1440
+PASS 1440x900/en first screen H1/lead/CTA [249.390625, 363.6875, 475.1875]
+PASS 1440x900/en caption under frame ([767.609375, 84, 1320, 414, 'block'], [767.609375, 430, 1320, 469.125, 'block'])
+PASS 1440x900/en link text/href ('What the sailboat means →', '/en/mission/')
+PASS 1440x900/en no hscroll 1440
+PASS 1440x900/de first screen H1/lead/CTA [266.390625, 380.6875, 492.1875]
+PASS 1440x900/de caption under frame ([767.609375, 101, 1320, 431, 'block'], [767.609375, 447, 1320, 486.125, 'block'])
+PASS 1440x900/de link text/href ('Was das Segelboot bedeutet →', '/de/mission/')
+PASS 1440x900/de no hscroll 1440
+PASS tap opens mission/ru http://127.0.0.1:8824/mission/ | Путеводный парус для ваших сделок
+PASS mission blocks/ru 8
+PASS tap opens mission/en http://127.0.0.1:8824/en/mission/ | Your guiding sail through every deal
+PASS mission blocks/en 8
+PASS tap opens mission/de http://127.0.0.1:8824/de/mission/ | Ihr Leitsegel für jeden Deal
+PASS mission blocks/de 8
+TOTAL 54 / 54

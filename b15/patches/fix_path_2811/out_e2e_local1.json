@@ -1,0 +1,250 @@
+{
+ "R1_message_has_passport": {
+  "pass": true,
+  "ev": "2024 знаков"
+ },
+ "R1_role_prefilled": {
+  "pass": true,
+  "ev": "developer"
+ },
+ "R1_note_visible": {
+  "pass": true,
+  "ev": "Сводка вашего паспорта (2024 знаков) вставлена в поле сообщения выше и уйдёт кур"
+ },
+ "R1_download_btn": {
+  "pass": true,
+  "ev": ""
+ },
+ "R1_download_json": {
+  "pass": true,
+  "ev": "['claims', 'rights', 'exp', 'actors']"
+ },
+ "R1_post_contains_passport": {
+  "pass": true,
+  "ev": "8880"
+ },
+ "R1_success_says_attached": {
+  "pass": true,
+  "ev": "Заявка NV-20261128-9938 отправлена, подтверждение после проверки: куратор ответит по контакту, который вы указали. Сводка паспорта приложена к заявке (2024 знак"
+ },
+ "R1b_big_not_attached": {
+  "pass": true,
+  "ev": "Паспорт слишком большой для формы (12049 знаков, предел 6000). В заявку он НЕ приложен. Скачайте фай"
+ },
+ "R1b_success_honest": {
+  "pass": true,
+  "ev": "Заявка NV-20261128-9938 отправлена, подтверждение после проверки: куратор ответит по контакту, который вы указали. Паспорт к заявке НЕ приложен (слишком большой"
+ },
+ "R1c_empty_says_so": {
+  "pass": true,
+  "ev": "В этом браузере паспорт пуст, передавать нечего. Заполните паспорт или откройте пример и вернитесь с"
+ },
+ "R1c_success_honest": {
+  "pass": true,
+  "ev": "Заявка NV-20261128-9938 отправлена, подтверждение после проверки: куратор ответит по контакту, который вы указали. Паспо"
+ },
+ "R1d_deleted_honest": {
+  "pass": true,
+  "ev": "Заявка NV-20261128-9938 отправлена, подтверждение после проверки: куратор ответит по контакту, который вы указали. Паспо"
+ },
+ "R1e_other_goal_no_box": {
+  "pass": true,
+  "ev": ""
+ },
+ "Y3_none_link": {
+  "pass": true,
+  "ev": "По этим фильтрам карточек нет. Сбросьте фильтры или опишите задачу. Описать задачу"
+ },
+ "Y4_card_/card/?id=XXX": {
+  "pass": true,
+  "ev": "← Вернуться к витрине  Карточка не найдена.  Описать задачу Вернуться к витрине"
+ },
+ "Y4_card_/card/": {
+  "pass": true,
+  "ev": "← Вернуться к витрине  Карточка не найдена.  Описать задачу Вернуться к витрине"
+ },
+ "Y4_card/en": {
+  "pass": true,
+  "ev": "Card not found.  Describe your task Back to the showcase"
+ },
+ "Y4_card/de": {
+  "pass": true,
+  "ev": "Karte nicht gefunden.  Aufgabe beschreiben Zurück zum Schaufenster"
+ },
+ "Y6_role_starred": {
+  "pass": true,
+  "ev": "Кто вы *"
+ },
+ "Y6_role_highlighted": {
+  "pass": true,
+  "ev": "Заполните роль, название, результат для покупателя, направление и отметьте согла"
+ },
+ "Y6_no_post": {
+  "pass": true,
+  "ev": ""
+ },
+ "Y6_only_role_marked": {
+  "pass": true,
+  "ev": "1"
+ },
+ "Y6_highlight_clears": {
+  "pass": true,
+  "ev": ""
+ },
+ "Y6_submit_ok_after_role": {
+  "pass": true,
+  "ev": ""
+ },
+ "Y6b_invitation_role": {
+  "pass": true,
+  "ev": "Ваша роль *"
+ },
+ "Y7_phone +49 151 12345678": {
+  "pass": true,
+  "ev": "Телефон мы не принимаем: куратор отвечает только по почте или в Telegram. Укажите адрес по"
+ },
+ "Y7_phone +7 999 123-45-67": {
+  "pass": true,
+  "ev": "Телефон мы не принимаем: куратор отвечает только по почте или в Telegram. Укажите адрес по"
+ },
+ "Y7_phone 8 (999) 123-45-67": {
+  "pass": true,
+  "ev": "Телефон мы не принимаем: куратор отвечает только по почте или в Telegram. Укажите адрес по"
+ },
+ "Y7_bad_email_generic": {
+  "pass": true,
+  "ev": "Укажите почту или Telegram и отметьте согласие на обработку контактных данных."
+ },
+ "Y7_short_generic": {
+  "pass": true,
+  "ev": "Укажите почту или Telegram и отметьте согласие на обработку "
+ },
+ "Y7_telegram_ok": {
+  "pass": true,
+  "ev": ""
+ },
+ "Y7_phone/en": {
+  "pass": true,
+  "ev": "We do not accept phone numbers: the curator replies by email or Telegram only. E"
+ },
+ "Y7_phone/de": {
+  "pass": true,
+  "ev": "Telefonnummern nehmen wir nicht an: der Kurator antwortet nur per E-Mail oder Te"
+ },
+ "Y1_stub/en": {
+  "pass": true,
+  "ev": "Project passport: 11 checks in one place  Claims and evidence, regulatory route, rights, experiments, counterparties, financials, data, gran"
+ },
+ "Y1_not_in_menu/en": {
+  "pass": true,
+  "ev": "0"
+ },
+ "Y1_stub/de": {
+  "pass": true,
+  "ev": "Projektpass: 11 Prüfungen an einem Ort  Aussagen und Belege, regulatorischer Weg, Rechte, Experimente, Partner, Finanzen, Daten, Fördermitte"
+ },
+ "Y1_not_in_menu/de": {
+  "pass": true,
+  "ev": "0"
+ },
+ "Y1_home_menu_no_passport/en": {
+  "pass": true,
+  "ev": ""
+ },
+ "Y1_home_menu_no_passport/de": {
+  "pass": true,
+  "ev": ""
+ },
+ "plan_h1": {
+  "pass": true,
+  "ev": "Мой план: ваш план LSM, подача и следующий шаг"
+ },
+ "plan_menu": {
+  "pass": true,
+  "ev": "🚀 Основателям и разработчикам 🔬 Исследователям и аспирантам 🏛 Научным организациям 🏦 Фондам и акселераторам 📈 Инвесторам 🏥 Клиникам и покупателям 💊 Фарме и лицензиатам 🧑‍⚕️ Экспертам 🌍 Международный т"
+ },
+ "plan_url_kept": {
+  "pass": true,
+  "ev": ""
+ },
+ "plan_page_no_kabinet": {
+  "pass": true,
+  "ev": "[]"
+ },
+ "plan_h1/en": {
+  "pass": true,
+  "ev": "My plan: your LSM plan, submission and next step"
+ },
+ "plan_menu/en": {
+  "pass": true,
+  "ev": "🚀 Founders and developers 🔬 Researchers and PhD students 🏛 Research organisations 🏦 Funds and accelerators 📈 Investors 🏥 Clinics and buyers 💊 Pharma and licensees 🧑‍⚕️ Experts 🌍 International transfer"
+ },
+ "plan_url_kept/en": {
+  "pass": true,
+  "ev": ""
+ },
+ "plan_page_no_kabinet/en": {
+  "pass": true,
+  "ev": "[]"
+ },
+ "plan_h1/de": {
+  "pass": true,
+  "ev": "Mein Plan: Ihr LSM-Plan, Einreichung und nächster Schritt"
+ },
+ "plan_menu/de": {
+  "pass": true,
+  "ev": "🚀 Gründern und Entwicklern 🔬 Forschenden und Promovierenden 🏛 Forschungseinrichtungen 🏦 Fonds und Akzeleratoren 📈 Investoren 🏥 Kliniken und Käufern 💊 Pharma und Lizenznehmern 🧑‍⚕️ Experten 🌍 Internati"
+ },
+ "plan_url_kept/de": {
+  "pass": true,
+  "ev": ""
+ },
+ "plan_page_no_kabinet/de": {
+  "pass": true,
+  "ev": "[]"
+ },
+ "G1_desktop": {
+  "pass": true,
+  "ev": "submit=True lsm=True passport_has_title=False"
+ },
+ "G1_mobile390": {
+  "pass": true,
+  "ev": "submit=True lsm=True passport_has_title=True"
+ },
+ "G1_no_js_errors": {
+  "pass": true,
+  "ev": "[]"
+ },
+ "G2_18_variants": {
+  "pass": true,
+  "ev": "18/18 []"
+ },
+ "G3_cards_59": {
+  "pass": true,
+  "ev": "59/59 []"
+ },
+ "G4_redirects_94": {
+  "pass": true,
+  "ev": "94/94 []"
+ },
+ "G5_390_no_hscroll": {
+  "pass": true,
+  "ev": "37 страниц/состояний; переполнение: []"
+ },
+ "G6_forbidden_clean": {
+  "pass": true,
+  "ev": "[]"
+ },
+ "Y9_404_page": {
+  "pass": true,
+  "ev": "status=404 'Перейти к содержанию\\nNOCVELA\\nВитрина\\nДля кого\\nРост стоимости\\nПодать технологию\\nМ'"
+ },
+ "Y9_404_file": {
+  "pass": true,
+  "ev": "200"
+ },
+ "no_js_errors_total": {
+  "pass": true,
+  "ev": "[]"
+ }
+}

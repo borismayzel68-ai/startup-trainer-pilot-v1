@@ -1,0 +1,76 @@
+PASS П1 submit/ru_no_false_success | ту. /  / Добавить технологию /  / Не отправлено: нет связи с сервером заявок, заявка не принята. Проверьте сеть и нажмите кнопку ещё раз — или скачайте черновик и отпра
+PASS П1 submit/ru_draft_download | NV-20261128-3980-draft.txt | Черновик заявки Nocvela — НЕ ОТПРАВЛЕН / 2026-11-28T18:42:39.961Z /  / lead_id: NV-20261128-3980 / goal: submit_technology / role:
+PASS П1 invitation/ru_no_false_success | []
+PASS П1 invitation/ru_draft_offered | 1
+PASS П2 lsm/ru_vet_no_device_class | Шаг 3 · Регуляторика / Письменная позиция специалиста по ветеринарному регулированию: нужна ли регистрация и в каком порядке / Открывает разговор о: пилот
+PASS П2 lsm/ru_care_no_device_class | Шаг 3 · Регуляторика / Письменная позиция специалиста: относится ли сервис к медицинской деятельности или к медизделиям и какие документы нужны / Открывает разговор
+PASS П2 lsm/ru_dev_keeps_class | Шаг 3 · Регуляторика / Заключение о классе изделия или регуляторном пути / Открывает разговор о: пилот
+PASS П3 lsm/ru_E_per_zone | Права / нет данных / основание: нет данных / Техника / нет данных / основание: нет данных / Клиника / нет данных / основание: нет данных / Регуляторика / нет данных / основание: нет 
+PASS П3 lsm/ru_E2_max_selfreport | Права / есть документ / основание: документ по вашей отметке, без независимой проверки
+PASS П3 lsm/ru_not_proven_block | ание документа здесь никто не смотрел. / Карта не показывает, что технология работает, безопасна или нужна покупателю. / Регуляторный и правовой вывод делает специа
+PASS П3 lsm/ru_copy_plan | План LSM · Синт-ЛСМ / Стадия: Исследование · Направление: Медицинские изделия /  / Карта пробелов: / · Права: есть документ (основание: документ по вашей отметке, без н
+PASS П3 lsm/ru_E_not_badge | проверка слов-оценок в карте
+PASS П1 lsm/ru_no_false_success | []
+PASS П1 lsm/ru_draft_offered | 1
+PASS П4 /submit//ru_flags_phrasing | ['Проверьте формулировку:\n«гарантируем» — обещание результата\n«уникальный» — сравнение без источника\n«аналогов нет» — сравнение без источника\n«100%» — абсол
+PASS П4 /submit//ru_clean_text_no_warning | []
+PASS П4 /invitation//ru_flags_phrasing | ['Проверьте формулировку:\n«гарантируем» — обещание результата\n«уникальный» — сравнение без источника\n«аналогов нет» — сравнение без источника\n«100%» — абсол
+PASS П4 /invitation//ru_clean_text_no_warning | []
+PASS П4 /mvp/lsm//ru_flags_phrasing | ['Проверьте формулировку:\n«гарантируем» — обещание результата\n«уникальный» — сравнение без источника\n«аналогов нет» — сравнение без источника\n«100%» — абсол
+PASS П4 /mvp/lsm//ru_clean_text_no_warning | []
+PASS O-G1 submit/ru_honest_success | ['Заявка на технологию NV-20261128-4668 отправлена, подтверждение после проверки. Аналитик посмотрит материалы и напишет по указанному контакту, чтобы договорит
+PASS O-G1 inv/ru_honest_success | ['Заявка NV-20261128-4316 отправлена, подтверждение после проверки: куратор ответит по контакту, который вы указали.']
+PASS O-G1 lsm/ru_honest_success | ['Отправлено: заявка NV-20261128-4300, подтверждение после проверки. Аналитик ответит по указанному контакту. Следующий шаг — добавьте карточку технологии.']
+PASS O-G2 lsm/ru_contact_text_true | ['\nКак с вами связаться (почта или Telegram) *\nСогласен(на) на обработку указанных контактных данных для ответа на заявку\nОтправить на просмотр аналитику\n\n
+PASS LSM→паспорт lsm/ru_transfer_link | 1
+PASS П1 submit/en_no_false_success | chnology /  / Not sent: no connection to the request server, the request was not received. Check your connection and press the button again — or download a draft an
+PASS П1 submit/en_draft_download | NV-20261128-6042-draft.txt | Nocvela request draft — NOT SENT / 2026-11-28T18:43:01.760Z /  / lead_id: NV-20261128-6042 / goal: submit_technology / role: devel
+PASS П1 invitation/en_no_false_success | []
+PASS П1 invitation/en_draft_offered | 1
+PASS П2 lsm/en_vet_no_device_class | Step 3 · Regulatory / Written opinion of a veterinary regulatory specialist: is registration needed and by which procedure / Opens a conversation about: pilot
+PASS П2 lsm/en_care_no_device_class | Step 3 · Regulatory / Written specialist opinion: is the service a medical activity or a medical device, and which documents it needs / Opens a conversation about: 
+PASS П2 lsm/en_dev_keeps_class | Step 3 · Regulatory / Opinion on device class or regulatory pathway / Opens a conversation about: pilot
+PASS П3 lsm/en_E_per_zone | Rights / no data / support: no data / Technology / no data / support: no data / Clinical / no data / support: no data / Regulatory / no data / support: no data / Sales / no data / support:
+PASS П3 lsm/en_E2_max_selfreport | Rights / document on file / support: a document as you marked it, no independent check
+PASS П3 lsm/en_not_proven_block | p does not show that the technology works, is safe or is needed by a buyer. / Regulatory and legal conclusions are made by a specialist; here you only get the ord
+PASS П3 lsm/en_copy_plan | LSM plan · Синт-ЛСМ / Stage: Исследование · Field: Medical devices /  / Gap map: / · Rights: document on file (support: a document as you marked it, no independent chec
+PASS П3 lsm/en_E_not_badge | проверка слов-оценок в карте
+PASS П1 lsm/en_no_false_success | []
+PASS П1 lsm/en_draft_offered | 1
+PASS П4 /submit//en_flags_phrasing | ['Check the wording:\n«гарантируем» — promise of a result\n«уникальный» — comparison without a source\n«аналогов нет» — comparison without a source\n«100%» — ab
+PASS П4 /submit//en_clean_text_no_warning | []
+PASS П4 /invitation//en_flags_phrasing | ['Check the wording:\n«гарантируем» — promise of a result\n«уникальный» — comparison without a source\n«аналогов нет» — comparison without a source\n«100%» — ab
+PASS П4 /invitation//en_clean_text_no_warning | []
+PASS П4 /mvp/lsm//en_flags_phrasing | ['Check the wording:\n«гарантируем» — promise of a result\n«уникальный» — comparison without a source\n«аналогов нет» — comparison without a source\n«100%» — ab
+PASS П4 /mvp/lsm//en_clean_text_no_warning | []
+PASS O-G1 submit/en_honest_success | ['Technology request NV-20261128-0174 sent, confirmation after review. An analyst will review the materials and write to the contact you provided to arrange a s
+PASS O-G1 inv/en_honest_success | ['Request NV-20261128-5857 sent, confirmation after review: the curator will reply to the contact you provided.']
+PASS O-G1 lsm/en_honest_success | ['Sent: request NV-20261128-9924, confirmation after review. An analyst will reply to the contact you provided. Next step — add your technology card.']
+PASS O-G2 lsm/en_contact_text_true | ['\nHow to reach you (email or Telegram) *\nI agree to the processing of the contact details provided in order to reply to my request\nSend to an analyst for re
+PASS LSM→паспорт lsm/en_transfer_link | 1
+PASS П1 submit/de_no_false_success | icht gesendet: keine Verbindung zum Anfrageserver, die Anfrage ist nicht eingegangen. Verbindung prüfen und erneut senden — oder Entwurf herunterladen und späte
+PASS П1 submit/de_draft_download | NV-20261128-4928-draft.txt | Nocvela-Anfrageentwurf — NICHT GESENDET / 2026-11-28T18:43:21.943Z /  / lead_id: NV-20261128-4928 / goal: submit_technology / role
+PASS П1 invitation/de_no_false_success | []
+PASS П1 invitation/de_draft_offered | 1
+PASS П2 lsm/de_vet_no_device_class | Schritt 3 · Regulatorik / Schriftliche Stellungnahme einer Fachperson für Veterinärrecht: Ist eine Zulassung nötig und nach welchem Verfahren? / Öffnet das Gespräch
+PASS П2 lsm/de_care_no_device_class | Schritt 3 · Regulatorik / Schriftliche Stellungnahme einer Fachperson: Ist der Dienst eine medizinische Tätigkeit oder ein Medizinprodukt, und welche Unterlagen b
+PASS П2 lsm/de_dev_keeps_class | Schritt 3 · Regulatorik / Gutachten zu Produktklasse oder regulatorischem Weg / Öffnet das Gespräch über: Pilot
+PASS П3 lsm/de_E_per_zone | Rechte / keine Daten / Beleg: keine Daten / Technik / keine Daten / Beleg: keine Daten / Klinik / keine Daten / Beleg: keine Daten / Regulatorik / keine Daten / Beleg: keine Daten / Ve
+PASS П3 lsm/de_E2_max_selfreport | Rechte / Dokument liegt vor / Beleg: Dokument laut Ihrer Angabe, ohne unabhängige Prüfung
+PASS П3 lsm/de_not_proven_block | ie funktioniert, sicher ist oder von Käufern gebraucht wird. / Regulatorische und rechtliche Schlüsse zieht eine Fachperson; hier steht nur die Reihenfolge der Sc
+PASS П3 lsm/de_copy_plan | LSM-Plan · Синт-ЛСМ / Phase: Исследование · Bereich: Medizinprodukte /  / Lückenkarte: / · Rechte: Dokument liegt vor (Beleg: Dokument laut Ihrer Angabe, ohne unabhängi
+PASS П3 lsm/de_E_not_badge | проверка слов-оценок в карте
+PASS П1 lsm/de_no_false_success | []
+PASS П1 lsm/de_draft_offered | 1
+PASS П4 /submit//de_flags_phrasing | ['Formulierung prüfen:\n«гарантируем» — Ergebnisversprechen\n«уникальный» — Vergleich ohne Quelle\n«аналогов нет» — Vergleich ohne Quelle\n«100%» — absolute Zah
+PASS П4 /submit//de_clean_text_no_warning | []
+PASS П4 /invitation//de_flags_phrasing | ['Formulierung prüfen:\n«гарантируем» — Ergebnisversprechen\n«уникальный» — Vergleich ohne Quelle\n«аналогов нет» — Vergleich ohne Quelle\n«100%» — absolute Zah
+PASS П4 /invitation//de_clean_text_no_warning | []
+PASS П4 /mvp/lsm//de_flags_phrasing | ['Formulierung prüfen:\n«гарантируем» — Ergebnisversprechen\n«уникальный» — Vergleich ohne Quelle\n«аналогов нет» — Vergleich ohne Quelle\n«100%» — absolute Zah
+PASS П4 /mvp/lsm//de_clean_text_no_warning | []
+PASS O-G1 submit/de_honest_success | ['Technologie-Anfrage NV-20261128-5551 gesendet, Bestätigung nach Prüfung. Ein Analyst sichtet die Unterlagen und schreibt Ihnen über den angegebenen Kontakt, u
+PASS O-G1 inv/de_honest_success | ['Anfrage NV-20261128-4882 gesendet, Bestätigung nach Prüfung: Der Kurator antwortet über den angegebenen Kontakt.']
+PASS O-G1 lsm/de_honest_success | ['Gesendet: Anfrage NV-20261128-6703, Bestätigung nach Prüfung. Ein Analyst antwortet über den angegebenen Kontakt. Nächster Schritt — fügen Sie Ihre Technologi
+PASS O-G2 lsm/de_contact_text_true | ['\nWie erreichen wir Sie (E-Mail oder Telegram) *\nIch bin mit der Verarbeitung der angegebenen Kontaktdaten zur Beantwortung meiner Anfrage einverstanden\nZur
+PASS LSM→паспорт lsm/de_transfer_link | 1
+passed 75 / 75

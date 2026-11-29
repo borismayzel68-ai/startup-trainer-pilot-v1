@@ -1,0 +1,35 @@
+=== indep
+exit 1
+FAIL FN8 topic_affects_list | сверить условия Фонд содействия инновациям · «Старт» — малая компания, от прототипа к продукту · официальный сайт
+FAIL FN9 decision_date_moved_later | Пар «прогноз ↔ факт»: 0
+=== p1p4
+exit 0
+passed 75 / 75
+=== b15_browser
+exit 0
+TOTAL 39 / 39
+=== app_browser5
+exit 0
+TOTAL 86 / 86
+=== video_check
+exit 0
+TOTAL 47 / 47
+=== project_qa
+exit 0
+=== mission_check
+exit 0
+TOTAL 54 / 54
+=== fs_all
+exit 0
+=== forbid
+exit 0
+FORBIDDEN TOTAL 0
+=== static_qa
+exit 0
+=== app_qa
+exit 0
+FORBIDDEN TOTAL 43
+=== scan_terms
+exit 0
+TOTAL 12
+ALLDONE

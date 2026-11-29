@@ -1,0 +1,3 @@
+# Nocvela — превью сборки b15. Индексацию закрывает meta robots noindex.
+User-agent: *
+Allow: /

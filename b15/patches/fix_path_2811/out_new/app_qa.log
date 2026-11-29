@@ -1,0 +1,43 @@
+гарант: 4
+     assets/contact.js |  (не публичный текст сайта)*/ var RX=[[/гарант\S*|guarant\S*|garantier\S*|Ga
+     assets/contact.js | чный текст сайта)*/ var RX=[[/гарант\S*|guarant\S*|garantier\S*|Garantie\S*/g
+     assets/contact.js | сайта)*/ var RX=[[/гарант\S*|guarant\S*|garantier\S*|Garantie\S*/gi,'a'],[/у
+     assets/contact.js | RX=[[/гарант\S*|guarant\S*|garantier\S*|Garantie\S*/gi,'a'],[/уникальн\S*|\b
+уникальн: 3
+     assets/contact.js | t\S*|garantier\S*|Garantie\S*/gi,'a'],[/уникальн\S*|\bunique\b|einzigartig\S*|
+     assets/contact.js | tie\S*/gi,'a'],[/уникальн\S*|\bunique\b|einzigartig\S*|нет аналогов|аналогов нет|
+     assets/intake.js | ее|точнее|превосход|первый в|единственн|уникальн|не имеет аналог|рекорд)/,  pe
+нет аналогов: 1
+     assets/contact.js | [/уникальн\S*|\bunique\b|einzigartig\S*|нет аналогов|аналогов нет|не имеет аналого
+учебн: 0
+вымышленн: 0
+проверено/проверенн: 2
+     assets/contact.js | исцел\S*|\bcures?\b|\bheilt\b/gi,'e'],[/проверено|проверенн\S*|протестировано|c
+     assets/contact.js | bcures?\b|\bheilt\b/gi,'e'],[/проверено|проверенн\S*|протестировано|clinically 
+протестировано: 1
+     assets/contact.js | eilt\b/gi,'e'],[/проверено|проверенн\S*|протестировано|clinically proven|klinisch b
+уже доступно: 0
+заменяет эксперта: 0
+пилот за 14 дней: 0
+Artgen/Rounds/Inpart: 0
+цены: 19
+     assets/intake.js | бличный текст)*/const UNIT_TOK = /^(тыс|млн|млрд|руб|тенге|долл|евро|usd|
+     assets/intake.js | екст)*/const UNIT_TOK = /^(тыс|млн|млрд|руб|тенге|долл|евро|usd|eur|кг|г|
+     assets/intake.js | K = /^(тыс|млн|млрд|руб|тенге|долл|евро|usd|eur|кг|г|т|р)/;/*END-NV-TCHEC
+     assets/intake.js | /^(тыс|млн|млрд|руб|тенге|долл|евро|usd|eur|кг|г|т|р)/;/*END-NV-TCHECK-RU
+     assets/intake.js | й текст)*/const MULT = [['тыс', 1e3], ['млн', 1e6], ['млрд', 1e9]];/*END-
+     assets/intake.js | ext).replace(/(\d)[  ](\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1
+буквы/баллы/ТОП/бейдж: 0
+Dozator: 0
+голубой океан: 0
+ИИ-рентген/пустышк/отсеива: 0
+контакты: 13
+     catalog/brands/lsm/index.html | ="email" inputmode="email" placeholder="name@example.com или @telegram" required aria-
+     assets/app.js | pan>'+esc(X.share)+'</span>'+a('https://t.me/share/url?url='+U+'&amp;text='
+     de/catalog/brands/lsm/index.html | ="email" inputmode="email" placeholder="name@example.com oder @telegram" required aria
+     de/invitation/index.html | ="email" inputmode="email" placeholder="name@example.com oder @telegram" required aria
+     de/mvp/lsm/index.html | ="email" inputmode="email" placeholder="name@example.com oder @telegram" required aria
+     de/submit/index.html | ="email" inputmode="email" placeholder="name@example.com oder @telegram" required aria
+время (минут/часов): 0
+FORBIDDEN TOTAL 43
+LINKS checked 3689 broken 0

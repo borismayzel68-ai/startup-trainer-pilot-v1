@@ -1,0 +1,142 @@
+/* b13 · смысловая переделка главной (17.11.2026): роли → создать/развить/реализовать → LSM → коммерциализация → рынки → действие */
+.hero.nvm-hero[data-b11]{display:block;padding:clamp(18px,3.2vw,40px)!important}
+.hero.nvm-hero[data-b11] .status{font-size:.85rem;padding:6px 14px;margin:0}
+.hero.nvm-hero[data-b11]>.nvm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hero.nvm-hero[data-b11] h1{font-size:clamp(1.85rem,3.4vw,3.05rem);line-height:1.08;margin:0 0 16px;max-width:19ch;overflow-wrap:normal;word-break:normal;hyphens:manual}
+.nvm-hero .lead{max-width:56ch}
+.hero.nvm-hero[data-b11] .actions{margin:18px 0 12px}
+.nvm-slogan{margin:0;font-family:var(--ff-h,inherit);font-weight:600;letter-spacing:.04em;color:#F2B65A;font-size:clamp(.95rem,1.5vw,1.15rem)}
+.nvm-roles{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nvm-role{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 16px;border:1px solid #264D6D;border-radius:16px;background:rgba(7,14,36,.82);color:#FCF8E2;text-decoration:none;transition:border-color .2s}
+.nvm-role:hover,.nvm-role:focus-visible{border-color:#F2B65A}
+.nvm-rk{font:700 .78rem/1.2 var(--ff,inherit);letter-spacing:.12em;text-transform:uppercase;color:#F2B65A}
+.nvm-rq{font-size:1.02rem;line-height:1.4}
+@media (min-width:900px){
+ .hero.nvm-hero[data-b11]>.nvm-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:0}
+ .hero.nvm-hero[data-b11]>.nvm-hero-grid>.nvm-hero-txt{grid-column:1;grid-row:1}
+ .hero.nvm-hero[data-b11]>.nvm-hero-grid>.nvm-hero-side{grid-column:2;grid-row:1;align-self:end;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:360px}
+ .hero.nvm-hero .nvm-slogan{white-space:nowrap;font-size:1rem;margin:0;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(4,16,41,.6)}
+}
+@media (max-width:899px){
+ .nvm-roles{grid-template-columns:minmax(0,1fr)}
+ /* телефон: парусник виден — небо отдельным кадром над текстом, без обрезки до звёзд */
+ .nv-skyhero .nv-sky{position:relative;inset:auto;z-index:0;aspect-ratio:16/10;margin:0 0 4px;border-radius:16px;overflow:hidden}
+ .nv-skyhero .nv-sky img,.nv-skyhero .nv-sky video{height:100%;object-position:44% 62%}
+ .nv-skyhero .nv-sky::after{background:linear-gradient(180deg,rgba(4,16,41,0) 60%,rgba(4,16,41,.7) 100%)}
+ .hero.nvm-hero[data-b11]>.nvm-hero-grid{display:flex;flex-direction:column}
+ .hero.nvm-hero .nvm-hero-side{order:-1}
+ .hero.nvm-hero .nvm-slogan{text-align:center;margin:0 0 14px}
+ .nvm-mini{display:none!important}
+}
+/* общие блоки */
+.nvm .nvm-sub{max-width:70ch;color:var(--muted,#9AA6CF)}
+.nvm-grid3,.nvm-grid4,.nvm-col{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
+.nvm-grid3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.nvm-grid4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+@media (min-width:1100px){.nvm-grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nvm-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.nvm-card{border:1px solid #264D6D;border-radius:16px;background:#070E24;padding:16px 18px}
+.nvm-card h3{margin:0 0 8px;font-size:1.08rem}
+.nvm-card h3 a{color:#FCF8E2}
+.nvm-card p{margin:0 0 8px}
+.nvm-l{font:700 .72rem/1.2 var(--ff,inherit);letter-spacing:.12em;text-transform:uppercase;color:#F2B65A;margin-top:10px!important}
+.nvm-q{font-size:1.05rem}
+.nvm-go{color:#F2B65A;font-weight:700}
+.nvm-small{font-size:.92rem;color:var(--muted,#9AA6CF)}
+.nvm-small a{color:#FCF8E2}
+.nvm-n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:2px solid #F2B65A;color:#F2B65A;font-weight:700;margin-bottom:8px}
+.nvm-loopwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;margin-top:18px}
+.nvm-loop{width:100%;max-width:340px;height:auto;justify-self:center}
+.nvm-loopwrap .nvm-col{margin:0}
+@media (min-width:900px){.nvm-loopwrap{grid-template-columns:340px minmax(0,1fr)}}
+.nvm-callout{border-left:3px solid #F2B65A;background:rgba(12,34,62,.55);border-radius:0 14px 14px 0;padding:12px 16px;max-width:80ch;margin:18px 0 0}
+.nvm-cycle{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nvm-cycle li{display:inline-flex;align-items:center;gap:8px;border:1px solid #264D6D;border-radius:999px;padding:8px 14px;background:#070E24}
+.nvm-cycle li:not(.nvm-back)::after{content:"→";color:#F2B65A;margin-left:4px}
+.nvm-cycle li:nth-last-child(2)::after{content:""}
+.nvm-cycle .nvm-back{border-color:#F2B65A;color:#F2B65A}
+.nvm-sn{font-weight:700;color:#F2B65A}
+.nvm-route h3{color:#FCF8E2}
+.nvm-tagline{margin:6px 0 0}
+.nvm-was{border:1px solid #264D6D;border-radius:16px;padding:14px 18px;margin:16px 0;background:#070E24}
+.nvm-was h3{margin:0 0 6px;color:#F2B65A;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.nvm-now{border-color:#F2B65A}
+.nvm-tablewrap{overflow-x:auto}
+.nvm-bs{width:100%;font-size:.95rem}
+.nvm-bs th,.nvm-bs td{text-align:left;vertical-align:top;padding:10px 12px}
+.nvm-bs thead th{color:#F2B65A;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.nvm-bs td.ok{border-left:3px solid var(--ok,#4FD18B)}.nvm-bs td.bad{border-left:3px solid var(--bad,#F07A6A)}.nvm-bs td.warn{border-left:3px solid var(--warn,#F2B65A)}
+@media (max-width:760px){
+ .nvm-bs thead{display:none}.nvm-bs,.nvm-bs tbody,.nvm-bs tr,.nvm-bs th,.nvm-bs td{display:block;width:auto}
+ .nvm-bs tr{border:1px solid #264D6D;border-radius:14px;margin:0 0 12px;padding:6px 0}
+ .nvm-bs th{color:#FCF8E2;font-size:1.02rem}
+ .nvm-bs td::before{content:attr(data-l);display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#F2B65A}
+}
+.nvm-ex{max-width:560px;overflow:hidden;padding:4px}
+.nvm-ex .pcard{position:relative;margin:16px 0 0;max-width:none}
+.nvm-fp{margin-top:28px}
+.nvm-sub-i a::before,.nvs-i.nvm-sub a::before{content:"↳ ";color:#F2B65A}
+/* раунд 2 (17.11): строка непрерывности, статус под ролями, компактный первый экран телефона */
+.nvm-cont{margin:12px 0 0;max-width:60ch;padding:8px 12px;border-left:3px solid #F2B65A;background:rgba(12,34,62,.55);border-radius:0 12px 12px 0;font-size:.95rem;color:#FCF8E2}
+.nvm-status{margin:12px 0 0;font-size:.85rem;color:var(--muted,#9AA6CF)}
+.nvm-xf{margin-top:22px}
+@media (max-width:899px){
+ .nv-skyhero .nv-sky{aspect-ratio:16/9;max-height:170px;margin:0 auto 2px;width:min(100%,302px)}
+ .nv-skyhero .nv-sky img,.nv-skyhero .nv-sky video{object-position:46% 60%}
+ .hero.nvm-hero .nvm-slogan{font-size:.86rem;margin:0 0 6px;letter-spacing:.02em}
+ .hero.nvm-hero[data-b11]{padding:12px 16px 18px!important}
+ .hero.nvm-hero .eyebrow{margin:0 0 8px;font-size:.8rem;letter-spacing:.08em}
+ .hero.nvm-hero[data-b11] h1{font-size:1.62rem;margin:0 0 8px}
+ .hero.nvm-hero .lead{font-size:.95rem;line-height:1.42;margin:0}
+ .nvm-cont{font-size:.85rem;margin-top:8px;padding:6px 10px;line-height:1.35}
+ .hero.nvm-hero[data-b11] .actions{margin:10px 0 0;gap:4px 12px}
+ .hero.nvm-hero[data-b11] .actions .btn{width:auto;min-height:44px;padding:10px 16px}
+ .hero.nvm-hero[data-b11] .actions .btn-quiet{padding:10px 4px}
+ .nvm-roles{margin-top:12px;gap:8px}
+ .nvm-role{padding:10px 12px}
+}
+@media (max-width:899px){
+ .nv-skyhero.nvm-hero{margin-top:0}
+ .nvm-hero .nv-sky{max-height:150px;width:min(100%,267px)}
+ .hero.nvm-hero .nvm-slogan{font-size:.8rem;white-space:nowrap;margin:0 0 4px}
+ .hero.nvm-hero[data-b11]{padding-top:8px!important}
+}
+@media (min-width:900px){.hero.nvm-hero[data-b11] h1{font-size:clamp(2rem,3.1vw,2.8rem);margin-bottom:12px}.hero.nvm-hero[data-b11]{padding-top:28px!important}.nvm-roles{margin-top:16px}}
+/* Раунд 3: компактные точки входа ролей на телефоне (К12), строка примера */
+.nvm-chips{display:none}
+.nvm-exline{margin:6px 0 18px;max-width:72ch;padding:10px 14px;border:1px solid #264D6D;border-radius:12px;background:rgba(7,14,36,.6);color:#FCF8E2;font-size:.95rem}
+.nvm-exline a{color:#F2B65A}
+@media (max-width:899px){
+ .nvm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+ .nvm-chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid #F2B65A;border-radius:999px;background:rgba(7,14,36,.85);color:#FCF8E2;text-decoration:none;font-size:.86rem;font-weight:600;line-height:1.2}
+ .nvm-chip:hover,.nvm-chip:focus-visible{background:#F2B65A;color:#041029}
+ .hero.nvm-hero .nvm-roles{display:none}
+}
+
+/* раунд 4: мини-кадр LSM (только компьютер), «Вы здесь, если…», фильтр инструментов */
+.nvm-mini{display:none}
+@media (min-width:900px){
+ .nvm-mini{display:block;width:100%;border:1px solid #264D6D;border-radius:16px;background:rgba(7,14,36,.9);padding:12px 14px 14px;color:#FCF8E2;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+ .nvm-mini-tag{margin:0 0 10px}
+ .nvm-mini-tag .pc-fict{display:inline-block;font:700 .68rem/1.2 var(--ff,inherit);letter-spacing:.12em;text-transform:uppercase;color:#041029;background:#F2B65A;border-radius:999px;padding:3px 9px}
+ .nvm-mini-dl{margin:0;display:grid;gap:8px}
+ .nvm-mini-row{display:grid;gap:2px;padding:8px 0;border-top:1px solid #264D6D}
+ .nvm-mini-row:first-child{border-top:0;padding-top:0}
+ .nvm-mini-row dt{font:700 .68rem/1.2 var(--ff,inherit);letter-spacing:.1em;text-transform:uppercase;color:#F2B65A}
+ .nvm-mini-row dd{margin:0;font-size:.95rem;line-height:1.35;color:#FCF8E2}
+}
+.nvm-here{font-size:.95rem;color:#FCF8E2;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid #264D6D}
+.nvm-step{margin:10px 0 0!important}
+.nvm-step a{color:#F2B65A;font-weight:700;text-decoration:none}
+.nvm-step a:hover,.nvm-step a:focus-visible{text-decoration:underline}
+.nvm-here-line{margin:14px 0 0;max-width:72ch;padding:10px 14px;border-left:3px solid #F2B65A;background:rgba(12,34,62,.55);border-radius:0 12px 12px 0;color:#FCF8E2}
+.nvm-here-line a{color:#F2B65A;font-weight:700}
+.nvm-filters{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 6px;align-items:flex-start}
+.nvm-fg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nvm-flab{font:700 .72rem/1.2 var(--ff,inherit);letter-spacing:.1em;text-transform:uppercase;color:#F2B65A;margin-right:2px}
+.nvm-filters button{min-height:36px;padding:6px 12px;border:1px solid #264D6D;border-radius:999px;background:#070E24;color:#FCF8E2;cursor:pointer;font:inherit;font-size:.9rem}
+.nvm-filters button[aria-pressed="true"]{border-color:#F2B65A;color:#041029;background:#F2B65A}
+.nvm-domain-note{margin:0;font-size:.88rem;color:#9AA6CF;width:100%}
+.skbtns a.nvm-tool{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px}
+.nvm-stagetag{display:block;font:700 .68rem/1.3 var(--ff,inherit);letter-spacing:.06em;text-transform:uppercase;color:#F2B65A}
+.nvm-tools-de{margin-top:28px}
