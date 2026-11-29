@@ -333,9 +333,9 @@ var IW=[
 ['^один ↔ несколько','one vs. several','eins vs. mehrere'],
 ['^принадлежность:','ownership: the same object belongs to different owners','Zugehörigkeit: dasselbe Objekt gehört verschiedenen Eigentümern'],
 ['^есть ↔ нет','present vs. absent','vorhanden vs. nicht vorhanden'],
-['^одно поле «(.*)», разные значения','one field “$1”, different values','ein Feld „$1“, verschiedene Werte'],
-['^разные числа при «(.*)»: (.*)','different numbers for “$1”: $2','verschiedene Zahlen bei „$1“: $2'],
-['^срок денег «до (.*)» ↔','money runway “until $1” vs. this is not in the budget lines','Geldreichweite „bis $1“ vs. im Budget nicht enthalten'],
+['^одно поле «(.*)», разные значения','one field “%1”, different values','ein Feld „%1“, verschiedene Werte'],
+['^разные числа при «(.*)»: (.*)','different numbers for “%1”: %2','verschiedene Zahlen bei „%1“: %2'],
+['^срок денег «до (.*)» ↔','money runway “until %1” vs. this is not in the budget lines','Geldreichweite „bis %1“ vs. im Budget nicht enthalten'],
 ['^Числа или количество различаются','The numbers or counts differ, but the indicator, object or stage are not named in the same words: please clarify whether it is the same thing.','Die Zahlen oder Mengen unterscheiden sich, aber Kennzahl, Objekt oder Stufe sind nicht mit denselben Worten genannt: Bitte klären Sie, ob es um dasselbe geht.'],
 ['^Числа разные, но показатель не назван','The numbers differ but the indicator is not named: say what exactly is measured.','Die Zahlen unterscheiden sich, aber die Kennzahl ist nicht genannt: Bitte angeben, was gemessen wird.'],
 ['^Этап или период назван только в одном','The stage or period is named in only one of the statements: please clarify.','Stufe oder Zeitraum ist nur in einer der Aussagen genannt: Bitte klären.'],
@@ -348,13 +348,13 @@ var IW=[
 ['^Одно и несколько названы','“One” and “several” are used in closely related statements: please clarify whether it is the same thing.','„Eins“ und „mehrere“ stehen in thematisch nahen Aussagen: Bitte klären, ob es um dasselbe geht.'],
 ['^Одно и то же утверждение \\(окружение','The same statement (same context and stage) but different values: $v','Dieselbe Aussage (gleicher Kontext und gleiche Stufe), aber verschiedene Werte: $v'],
 ['^Один показатель, один объект и этап, но разные значения','One indicator, one object and stage, but different values: $v','Eine Kennzahl, ein Objekt und eine Stufe, aber verschiedene Werte: $v'],
-['^Один и тот же объект \\((.*)\\) назван','The same object ($1) is called both single and multiple at one stage.','Dasselbe Objekt ($1) wird auf derselben Stufe als einzeln und als mehrfach bezeichnet.'],
+['^Один и тот же объект \\((.*)\\) назван','The same object (%1) is called both single and multiple at one stage.','Dasselbe Objekt (%1) wird auf derselben Stufe als einzeln und als mehrfach bezeichnet.'],
 ['^Одно и то же утверждение с отрицанием','The same statement with and without negation.','Dieselbe Aussage mit und ohne Verneinung.']];
-function tw(w){if(ILG!=='en'&&ILG!=='de')return w;var i=ILG==='en'?1:2;for(var k=0;k<IW.length;k++){var re=new RegExp(IW[k][0]);if(re.test(w)){var o=IW[k][i];if(o.indexOf('$v')>=0){var m=w.match(/:\s*(.*?)\.?$/);return o.replace('$v',m?m[1].replace(/\sи\s/,ILG==='en'?' and ':' und '):'');}return w.replace(new RegExp(IW[k][0]+'[\\s\\S]*'),o);}}return w;}
+function tw(w){if(ILG!=='en'&&ILG!=='de')return w;var i=ILG==='en'?1:2;for(var k=0;k<IW.length;k++){var re=new RegExp(IW[k][0]);if(re.test(w)){var o=IW[k][i];if(o.indexOf('$v')>=0){var m=w.match(/:\s*(.*?)\.?$/);return o.replace('$v',m?m[1].replace(/\sи\s/,ILG==='en'?' and ':' und '):'');}return w.replace(new RegExp(IW[k][0]+'[\\s\\S]*'),function(){var g=arguments;return o.replace(/%(\d)/g,function(q,n){return g[n]||'';});});}}return w;}
 function tq(q){if(ILG!=='en'&&ILG!=='de')return q;var d=IT[ILG];if(q.indexOf('Сегодня ')===0)return d.today+q.slice(8);if(q.indexOf('Паспорт: стадия «')===0)return d.pass+q.slice(17).replace(/»\s*$/,ILG==='en'?'”':'“');return q;}
 function ageYears(n,u){var x=parseFloat(n);return /^мес/i.test(u||'')?x/12:x;}
 function multiUse(t){var re=/(использу|применя|эксплуатир)[а-я]*[^.;]{0,30}?(^|\s)(в\s+)?(\d+)\s*раз/gi,m;while((m=re.exec(t))){if(!m[3]&&parseInt(m[4],10)>=2)return true;}return false;}
-function clausesOf(s){return s.replace(/(\d),(\d)/g,'$1.$2').split(/\s*[,;:]\s*|\s+(?:и|но|а|однако|хотя|при этом|причём|причем)\s+/i).map(function(x){return x.replace(/^\s+|\s+$/g,'');}).filter(function(x){return x.length>=6;});}
+function clausesOf(s){return s.replace(/(\d),(\d)/g,function(m,a,b){return a+'.'+b;}).split(/\s*[,;:]\s*|\s+(?:и|но|а|однако|хотя|при этом|причём|причем)\s+/i).map(function(x){return x.replace(/^\s+|\s+$/g,'');}).filter(function(x){return x.length>=6;});}
 function sem678(S,add){
  var U=[],all=S.join(' ');S.forEach(function(s){clausesOf(s).forEach(function(c){if(U.length<80)U.push(c);});});
  var fired={},hyb=HY7.test(all),ver=V8.test(all);
