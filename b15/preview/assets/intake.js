@@ -256,6 +256,54 @@ function decide(la,lb,rf,code){var r=rf.reason||'';
  if(rf.verdict==='contradiction')return sameWords(la,lb)?'keep':'clarify';
  return 'clarify';}
 function clarWhy(rf){var r=rf.reason||'';if(rf.verdict==='contradiction'||/без общего показателя|оставлено решение/.test(r))return 'Числа или количество различаются, но показатель, объект или этап названы не одними словами: уточните, об одном ли и том же речь.';return r;}
+/* ТЗ PM 29.11, классы К1–К5: проверка по смыслу (понятия, знаки, числа), а не список готовых фраз. Результат — гипотеза для человека; отправку заявки не блокирует. */
+/*NV-TCHECK-RULES: лексика правил противоречий К1–К5 (не публичный текст сайта)*/
+var SEMF=/(планиру|будем(\s|$)|будет(\s|$)|после(\s|$)|собира|в планах|намерен|ожидаем|хотим|позже|в будущем|запланир|через\s+\S+\s+(месяц|год|недел))/i;
+var SEMO=/(втор[а-яёa-z0-9_]+ продукт|друг[а-яёa-z0-9_]+ (продукт|разработк|проект)|следующ[а-яёa-z0-9_]+ (продукт|разработк)|отдельн[а-яёa-z0-9_]+ (продукт|разработк|проект)|нов[а-яёa-z0-9_]+ продукт)/i;
+var K1E=/((^|[^а-яё])иде[яиюей]([^а-яё]|$)|на бумаге|концепц|прототипа нет|нет прототипа|без прототипа|не начинал|не начали|только начина|ранн[а-яёa-z0-9_]+ стади|пока нет (изделия|образца|продукта|прототипа))/i;
+var K1L=/((закончил|завершил|прошли|провели)[а-яёa-z0-9_]*[^.;]{0,40}(клиническ|испытан)|клиническ[а-яёa-z0-9_]+ исследован[а-яёa-z0-9_]+[^.;]{0,20}(завершен|завершён|закончен|прошл)|зарегистрирован|серийн[а-яёa-z0-9_]+ (производств|выпуск)|выведен[а-яёa-z0-9_]* на рынок|продается|продаётся|продаем|продаём|(стоит|установлен[а-яёa-z0-9_]*|используется|работает)\s+в\s+\S+\s+клиник|внедр[её]н|коммерческ[а-яёa-z0-9_]+ (продаж|эксплуатац))/i;
+var K1R=/(регистраци[а-яёa-z0-9_]+[^.;]{0,25}(через|в течение)\s+\S*\s*(месяц|недел)|выход[а-яёa-z0-9_]* на рынок[^.;]{0,25}(через|в течение)\s+\S*\s*(месяц|недел))/i;
+var K3O=/((патент|прав[а-яёa-z0-9_]*|разработк[а-яёa-z0-9_]*)[^.;]{0,25}(наш[а-яёa-z0-9_]*|у нас|принадлежит нам|свободн[а-яёa-z0-9_]+)|мы (владеем|являемся (владельц|правообладател)))/i;
+var K3F=/((патент|прав[а-яёa-z0-9_]*|разработк[а-яёa-z0-9_]*)[^.;]{0,30}(принадлежит?|у|переданы?|передан[а-яёa-z0-9_]*)\s*(университет[а-яёa-z0-9_]*|вуз[а-яёa-z0-9_]*|институт[а-яёa-z0-9_]*|партн[её]р[а-яёa-z0-9_]*|третьей|фонд[а-яёa-z0-9_]*|госкорпорац[а-яёa-z0-9_]*)|эксклюзив[а-яёa-z0-9_]* (передан|предоставлен)[а-яёa-z0-9_]*|лицензии нет|лицензи[а-яёa-z0-9_]+ (отсутствует|не получен)|права (переданы|проданы))/i;
+var K3X=/(совместн|общее владени|общими правами|лицензия плюс|по лицензии|лицензиат)/i;
+var K4S=/(команда из одного человека|в команде один человек|нас один|я один|работаю один|один сотрудник|единственный сотрудник|штат[а-яёa-z0-9_]* (нет|нулев)|нулевой штат)/i;
+var K4N=/(наши\s+(\S+\s+)?(два|три|четыре|пять|шесть|семь|восемь|девять|десять|\d+)\s+(инженер|разработчик|врач|учен|учён|сотрудник|исследовател)[а-яёa-z0-9_]*|команда из\s+(двух|трёх|трех|четырёх|четырех|пяти|шести|семи|восьми|девяти|десяти|\d+)\s+\S+|в команде\s+(\d+|два|три|четыре|пять|шесть)\s+\S+|(\d+|два|три|четыре|пять|шесть|семь|восемь|девять|десять)\s+(инженер|разработчик|сотрудник)[а-яёa-z0-9_]*)/i;
+var K4X=/(ищем|набираем|планируем нанять|вакан|совместител|по совместительству|нужен|нужны)/i;
+var K4L0=/(лаборатори[а-яёa-z0-9_]+ нет|нет (своей )?лаборатори|без (своей )?лаборатори)/i;
+var K4L1=/(в своей лаборатори|в нашей лаборатори|наша лаборатори|у нас (есть )?лаборатори|в лаборатории (компании|проекта))/i;
+var SMU='(млн|миллион[а-яёa-z0-9_]*|млрд|миллиард[а-яёa-z0-9_]*|тыс[а-яёa-z0-9_]*|к|k)\\.?';
+var SMN=new RegExp('(\\d[\\d\\s]*(?:[.,]\\d+)?)\\s*'+SMU+'[^.;\\d]{0,25}?\\s+на\\s+(?:(\\d+)\\s*(месяц[а-яёa-z0-9_]*|мес\\.?|год[а-яёa-z0-9_]*|лет)|(год|полгода|квартал))','i');
+var SMM=new RegExp('(\\d[\\d\\s]*(?:[.,]\\d+)?)\\s*'+SMU+'[^.;\\d]{0,25}?\\s+в\\s+месяц','i');
+var SMD=/(запуск|выпуск|старт|релиз|выход на рынок|регистраци[а-яёa-z0-9_]+|первые продаж[а-яёa-z0-9_]+)([^.;]{0,40}?)\s(?:в|к|до|на)\s+(январ|феврал|март|апрел|ма[йяе]|июн|июл|август|сентябр|октябр|ноябр|декабр)[а-яёa-z0-9_]*\s+(20\d\d)/i;
+var SMP=/(состоял|был[аио]?(\s|$)|прошёл|прошел|запустил|выпустил|уже(\s|$)|произошл|завершил)/i;
+var SMON=['январ','феврал','март','апрел','ма','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+function mval(n,u){var x=parseFloat(String(n).replace(/\s/g,'').replace(',','.'));if(isNaN(x))return null;u=(u||'').toLowerCase();if(/^(млн|миллион)/.test(u))x*=1e6;else if(/^(млрд|миллиард)/.test(u))x*=1e9;else if(/^(тыс|к|k)/.test(u))x*=1e3;return x;}
+function curr(t){return /(\$|долл|usd)/i.test(t)?'usd':/(евро|€|eur)/i.test(t)?'eur':/(руб|₽|rub)/i.test(t)?'rub':'';}
+/*END-NV-TCHECK-RULES*/
+function inRange(t,m){return /[–—-]\s*$/.test(t.slice(0,m.index))||/^\s*[–—-]\s*\d/.test(t.slice(m.index+m[0].length));}
+var STG={'Идея':'e','Исследование':'e','Прототип':'m','Доклиника':'m','Клиническая стадия':'l','Есть продажи':'l'};
+function semantic(text,out,pass){
+ var S=sentences(text),n=S.length,seen={};
+ function add(why,a,b){if(out.contra.length>=8)return;var k=why+'\u0001'+a+'\u0001'+b;if(seen[k])return;seen[k]=1;
+  if(out.contra.some(function(o){return (o.a===cut(a,140)&&o.b===cut(b,140))||(o.a===cut(b,140)&&o.b===cut(a,140));}))return;out.contra.push({a:cut(a,140),b:cut(b,140),why:why});}
+ var W1='Стадия: проект назван и ранним, и поздним',W2a='Деньги и сроки: сумма не сходится с расходом по месяцам',W2b='Деньги и сроки: срок уже в прошлом, а сказано как о будущем',W3='Права: сказано по-разному, кому принадлежит результат',W4a='Команда: числа не сходятся',W4b='Ресурсы: лаборатория названа и нет, и есть',W5='Заявка и паспорт: стадия не совпадает';
+ for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var a=S[i],b=S[j];
+  var ea=K1E.test(a)&&!SEMF.test(a)&&!SEMO.test(a),eb=K1E.test(b)&&!SEMF.test(b)&&!SEMO.test(b),la=K1L.test(a)&&!SEMF.test(a)&&!SEMO.test(a),lb=K1L.test(b)&&!SEMF.test(b)&&!SEMO.test(b);
+  if((ea&&lb&&!(K1E.test(b)&&!la))||(eb&&la))add(W1,ea&&lb?a:b,ea&&lb?b:a);
+  if(!K3X.test(a)&&!K3X.test(b)&&((K3O.test(a)&&K3F.test(b))||(K3F.test(a)&&K3O.test(b))))add(W3,a,b);
+  if(!K4X.test(a)&&!K4X.test(b)&&((K4S.test(a)&&K4N.test(b))||(K4N.test(a)&&K4S.test(b))))add(W4a,a,b);
+  if(!SEMF.test(a)&&!SEMF.test(b)&&((K4L0.test(a)&&K4L1.test(b))||(K4L1.test(a)&&K4L0.test(b))))add(W4b,a,b);}
+ var mn=SMN.exec(text),mm=SMM.exec(text);
+ if(mn&&/в\s+месяц/i.test(mn[0]))mn=null;
+ if(mn&&mm&&!inRange(text,mn)&&!inRange(text,mm)){var c1=curr(mn[0]),c2=curr(mm[0]);
+  if(!(c1&&c2&&c1!==c2)){var need=mval(mn[1],mn[2]),mon=mval(mm[1],mm[2]),k=mn[4]&&/^(год|лет)/.test(mn[4].toLowerCase())?12:1,mths=mn[3]?parseFloat(mn[3])*k:({'год':12,'полгода':6,'квартал':3})[mn[5].toLowerCase()];
+   if(need&&mon&&mths){var tot=mon*mths;if(Math.abs(need-tot)/Math.max(need,tot)>0.25)add(W2a,mn[0],mm[0]);}}}
+ for(var q=0;q<n;q++){var md=SMD.exec(S[q]);if(md&&!SMP.test(S[q])){var mi=-1;SMON.forEach(function(x,ix){if(md[3].toLowerCase().indexOf(x)===0)mi=ix;});var now=new Date(),yr=parseInt(md[4],10);
+   if(mi>=0&&(yr<now.getFullYear()||(yr===now.getFullYear()&&mi<now.getMonth())))add(W2b,S[q],'Сегодня '+('0'+now.getDate()).slice(-2)+'.'+('0'+(now.getMonth()+1)).slice(-2)+'.'+now.getFullYear());}}
+ var ps=pass&&pass.grant&&pass.grant.stage,pc=STG[ps];
+ if(pc){for(var r=0;r<n;r++){var s2=S[r],early=K1E.test(s2)&&!SEMF.test(s2)&&!SEMO.test(s2),late=(K1L.test(s2)&&!SEMF.test(s2)&&!SEMO.test(s2))||K1R.test(s2);
+   if((pc==='e'&&late)||(pc==='l'&&early)||(pc==='m'&&K1R.test(s2)))add(W5,s2,'Паспорт: стадия «'+ps+'»');}}
+}
 function contradictions(text){
  _MC.forEach(function(c){c.clear();});RFC.clear();
  var S=sentences(text),n=S.length,out=[],clar=[];
@@ -309,7 +357,7 @@ function analyze(text){
  /* не обрезать молча */
  if(out._over)out.notes.push('Найдено больше утверждений, чем помещается в разбор: предложены первые 14, ещё '+out._over+' — внесите вручную в раздел 1.');
  if(T(text).length>NVREF.MAX_TEXT_CHARS){out.contra=[];out.clarify=[];out.too_long=1;out.notes.push(NVREF.TOO_LONG_TEXT);}
- else{var cr=contradictions(text);out.clarify=cr.clar||[];out.contra=cr.slice();}
+ else{var cr=contradictions(text);out.clarify=cr.clar||[];out.contra=cr.slice();try{semantic(text,out,P&&P.get?P.get():null);}catch(e){}}
  var all=T(text).toLowerCase();
  // регуляторика: поля заполняем только тем, что названо в тексте
  if(/(диагностик)/.test(all))out.reg.p='диагностика';else if(/(лечени|терапи)/.test(all))out.reg.p='лечение';else if(/(мониторинг)/.test(all))out.reg.p='мониторинг';else if(/(профилактик|реабилитац)/.test(all))out.reg.p='профилактика или реабилитация';
@@ -363,7 +411,7 @@ function render(a){
  var n=a.contra.length+(a.clarify?a.clarify.length:0)+a.claims.length+a.rights.length+a.data.length+a.actors.length+a.fin.length;
  var h='<h3>Что нашёл разбор</h3><p class="small" id="nv-in-sum">Предложено строк: '+n+'. Все утверждения — «только слова» до тех пор, пока вы не назовёте документ.</p>';
  h+='<h4>Чего в тексте нет</h4>'+(a.missing.length?'<ul class="piss" id="nv-in-miss">'+a.missing.map(function(x){return '<li>⚠️ '+E(x)+'</li>';}).join('')+'</ul>':'<p class="pnote">Основные темы в тексте названы. Это не значит, что они подтверждены документами.</p>');
- if(a.contra.length)h+='<h4>Возможные противоречия (гипотеза: проверьте по документам)</h4><ul class="piss" id="nv-in-contra">'+a.contra.map(function(c){return '<li>⚠️ '+E(c.why)+': «'+E(c.a)+'» ↔ «'+E(c.b)+'»</li>';}).join('')+'</ul>';
+ if(a.contra.length)h+='<h4>Возможные противоречия (гипотеза: проверьте по документам)</h4><ul class="piss" id="nv-in-contra">'+a.contra.map(function(c){return '<li>⚠️ '+E(c.why)+'. Здесь сказано: «'+E(c.a)+'», а здесь: «'+E(c.b)+'». Уточните.</li>';}).join('')+'</ul><p class="small" id="nv-in-contra-ok-row">Это подсказка, она не мешает отправить заявку. <button type="button" class="btn o" id="nv-in-contra-ok">Всё верно</button></p>';
  if(a.clarify&&a.clarify.length)h+='<h4>Уточните (это вопрос к тексту, а не вывод о противоречии)</h4><ul class="piss" id="nv-in-clar">'+a.clarify.map(function(c){return '<li>❓ '+E(c.why)+' «'+E(c.a)+'» ↔ «'+E(c.b)+'»</li>';}).join('')+'</ul>';
  if(a.notes.length)h+='<ul class="piss" id="nv-in-notes">'+a.notes.map(function(x){return '<li>⚠️ '+E(x)+'</li>';}).join('')+'</ul>';
  h+='<p><button type="button" class="btn p" id="nv-in-add">Добавить в паспорт проекта</button></p>';return h;}
@@ -374,6 +422,7 @@ function ui(){
  +'<p><button type="button" class="btn s" id="nv-in-run">Разобрать</button></p><div id="nv-in-out" aria-live="polite"></div>';
  host.addEventListener('click',function(ev){var t=ev.target;
   if(t.id==='nv-in-run'){last=analyze(document.getElementById('nv-in-text').value);document.getElementById('nv-in-out').innerHTML=render(last);}
+  else if(t.id==='nv-in-contra-ok'){var cu=document.getElementById('nv-in-contra'),cr2=document.getElementById('nv-in-contra-ok-row');if(cu)cu.hidden=true;if(cr2)cr2.hidden=true;var ch=cu&&cu.previousElementSibling;if(ch&&ch.tagName==='H4')ch.hidden=true;}
   else if(t.id==='nv-in-add'&&last){var st=P.get();var n=merge(st,last);P.set(st);var o=document.getElementById('nv-in-out');o.insertAdjacentHTML('beforeend','<p class="done" id="nv-in-done">Добавлено строк: '+n+'. Проверьте разделы паспорта ниже.</p>');t.disabled=true;}});
  // перенос из самопроверки LSM
  var from=/[?&]from=lsm/.test(location.search),raw=null;try{raw=JSON.parse(sessionStorage.getItem('nvlsm')||'null');}catch(e){}
