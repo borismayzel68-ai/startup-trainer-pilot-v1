@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/startup-trainer-pilot-v1/startup-trainer-pilot-v1
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+docs/factory/e2e_0312/test_checksum.py::test_valid_11_digits PASSED      [ 16%]
+docs/factory/e2e_0312/test_checksum.py::test_invalid_11_digits PASSED    [ 33%]
+docs/factory/e2e_0312/test_checksum.py::test_empty PASSED                [ 50%]
+docs/factory/e2e_0312/test_checksum.py::test_spaces_ignored PASSED       [ 66%]
+docs/factory/e2e_0312/test_checksum.py::test_non_digit PASSED            [ 83%]
+docs/factory/e2e_0312/test_checksum.py::test_single_zero PASSED          [100%]
+
+============================== 6 passed in 0.02s ===============================
