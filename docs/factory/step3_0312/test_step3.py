@@ -11,9 +11,11 @@ def test_every_footer_has_impressum_stub():
     bad = [str(p) for p in PAGES if 'id="nv-impressum"' not in p.read_text(encoding="utf-8")]
     assert not bad, bad
 
-def test_stub_is_placeholder_in_each_language():
-    for rel, word in (("index.html", "ожидаются от владельца"), ("en/index.html", "pending from the owner"), ("de/index.html", "stehen noch vom Inhaber aus")):
-        assert word in (PREVIEW / rel).read_text(encoding="utf-8"), rel
+def test_stub_replaced_by_impressum_link_in_each_language():
+    # заглушка из a2a007c заменена ссылкой на страницу Impressum (шаг 3b)
+    for rel, href in (("index.html", "/impressum/"), ("en/index.html", "/en/impressum/"), ("de/index.html", "/de/impressum/")):
+        t = (PREVIEW / rel).read_text(encoding="utf-8")
+        assert 'href="%s"' % href in t and "ожидаются от владельца" not in t, rel
 
 def test_no_invented_privacy_page():
     # страницы политики в дереве нет, ссылка на неё не добавлялась (открытый блокер)
