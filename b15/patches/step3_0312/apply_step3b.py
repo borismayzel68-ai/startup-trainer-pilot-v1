@@ -48,7 +48,7 @@ for L, base in (('ru', 'mvp/lsm/project/index.html'), ('de', 'de/mvp/lsm/project
     p = os.path.join(ROOT, u := IMP[L][0].strip('/'), 'index.html')
     new = pre + main + suf
     old = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
-    if new != old:
+    if new != re.sub(r'\n?<!--nv-hinweis-->.*?<!--/nv-hinweis-->\n?', '', old, flags=re.S):  # блок Hinweis добавляет шаг 3c
         changed.append(os.path.relpath(p, ROOT))
         if not CHECK:
             os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(new)
