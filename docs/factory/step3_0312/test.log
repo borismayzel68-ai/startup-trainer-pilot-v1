@@ -1,0 +1,26 @@
+# python -m pytest docs/factory/step3_0312 -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/startup-trainer-pilot-v1/startup-trainer-pilot-v1
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+docs/factory/step3_0312/test_step3.py::test_pages_found PASSED           [ 16%]
+docs/factory/step3_0312/test_step3.py::test_every_footer_has_impressum_stub PASSED [ 33%]
+docs/factory/step3_0312/test_step3.py::test_stub_is_placeholder_in_each_language PASSED [ 50%]
+docs/factory/step3_0312/test_step3.py::test_no_invented_privacy_page PASSED [ 66%]
+docs/factory/step3_0312/test_step3.py::test_demo_mark_and_empty_state_ru_en_de PASSED [ 83%]
+docs/factory/step3_0312/test_step3.py::test_patch_is_idempotent PASSED   [100%]
+
+============================== 6 passed in 0.08s ===============================
+
+# e2e_variant_a.py (b15/patches/variant_a): запуск невозможен в этой среде
+ModuleNotFoundError: No module named 'playwright'
+/usr/bin/google-chrome
+
+# python -m pytest -q (весь набор)
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1122 passed, 8 skipped, 1 warning, 35 subtests passed in 43.48s
