@@ -1,0 +1,151 @@
+.path4 i{font-style:normal;background:#F2B65A;color:#0f1b2d;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.page .path4 li{background:#eef3fb;color:#0f1b2d}
+.status{background:#fff6e6;border:1px solid #F2B65A;border-radius:10px;padding:10px 12px;font-weight:600}
+.rhero{background:#0f1b2d;color:#fff;padding:30px 0}.rhero h1{color:#fff;font-size:32px;line-height:1.2;margin:6px 0 10px}.rhero .lead{color:#dbe4f3}
+.rhero .kicker{color:#F2B65A;font-weight:700}
+ul.gets{padding-left:20px}ul.gets li{margin:6px 0}
+.docs{display:grid;gap:6px}.docrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.docrow select{min-width:160px}
+.ben3{display:grid;gap:6px;margin-top:6px}.ben3 input{width:100%}
+table.st6{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}table.st6 th,table.st6 td{border:1px solid #e3e8f1;padding:8px;text-align:left;vertical-align:top}table.st6 th{background:#f4f7fb}
+.steps6{margin-bottom:20px}
+@media (max-width:560px){.rhero h1{font-size:25px}.btn.add{order:2;padding:6px 10px;font-size:13px}.ddp{position:fixed;left:10px;right:10px;top:auto;min-width:0}
+ table.st6{display:block;overflow-x:auto}.rc{grid-template-columns:1fr}.viewbar .cnt{margin:4px 0 0;flex:0 0 100%}}
+/* b14 · LSM: три входа, единый путь, самопроверка, «Как поднять стоимость» */
+.hero3 h1{max-width:22em}.entries{list-style:none;padding:0;margin:6px 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ent{background:#fff;color:var(--ink);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;border-top:4px solid #F2B65A}
+.ent h2{font-size:19px;margin:0;display:flex;gap:8px;align-items:flex-start;line-height:1.25}.ent h2 i{font-style:normal}
+.ent p{margin:0;font-size:14.5px;color:#334155;flex:1}.ent .hsearch{margin:2px 0}.ent .eb{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ent .lnk{font-weight:700;font-size:14px;color:#1d4ed8;text-decoration:none}.ent .lnk:hover{text-decoration:underline}
+.ent-dev{border-top-color:#16a34a}.ent-inv{border-top-color:#1d4ed8}
+.vpath{margin:8px 0 18px}.vpath h2{font-size:18px;margin:0 0 8px}.vpath ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:v}
+.vpath li a{display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box;background:#eef3fb;color:#0f1b2d;border-radius:12px;padding:10px 12px;text-decoration:none;position:relative}
+.vpath li a:hover{background:#e0e9f8}.vpath i{font-style:normal;background:#F2B65A;color:#0f1b2d;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.vpath b{font-size:14.5px}.vpath span{font-size:13px;color:#475569}.vpath .mech{margin:8px 0 0;font-weight:700;font-size:14.5px}
+.vpath.dark h2,.vpath.dark .mech{color:#fff}.vpath.dark li a{background:#22324d;color:#fff}.vpath.dark li a:hover{background:#2b3f60}.vpath.dark span{color:#cbd5e1}
+.mech3,.tri{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mech3 li,.tri li{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.mech3 b,.tri b{font-size:15.5px}.mech3 span,.tri span{font-size:14.5px;color:#334155}
+.selfcheck{background:#fff;border:2px solid #16a34a;border-radius:16px;padding:18px;margin:10px 0 22px}.selfcheck h2{margin-top:0}
+.selfcheck .row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.selfcheck .row3 input,.selfcheck .row3 select{width:100%;box-sizing:border-box}
+.selfcheck .zones{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.selfcheck .zone{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}.selfcheck .zone legend{font-weight:800;padding:0 4px}
+.selfcheck .zq{margin:0 0 6px;font-size:13.5px;color:#475569}.selfcheck .zone .opts{display:flex;flex-direction:column;gap:4px}.selfcheck .zone label{font-size:14.5px}
+.selfcheck .zone .cl{color:#9a3412;border-top:1px dashed var(--line);padding-top:4px;margin-top:2px}
+.lout{background:#f8fafc;border-radius:12px;padding:12px 14px;margin:12px 0}.lout h3{margin:6px 0 8px;font-size:17px}
+.gmap{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gmap li{border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;font-size:14px;border:1px solid var(--line);background:#fff}.gmap li b{font-size:13px}
+.gmap .f-doc{border-color:#16a34a;background:#f0fdf4}.gmap .f-word{border-color:#d97706;background:#fffbeb}.gmap .f-nod{border-color:#94a3b8;background:#f1f5f9}
+.plan{padding-left:0;list-style:none;margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
+.plan li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;font-size:14.5px}
+.plan li.first{border:2px solid #16a34a}.plan em{font-style:normal;font-size:12px;font-weight:800;text-transform:uppercase;color:#15803d;letter-spacing:.03em}
+.plan .op,.valup .op{color:#334155;font-size:13.5px}.fc{display:inline-block;background:#e0e9f8;color:#0f1b2d;border-radius:999px;padding:1px 9px;margin:1px 2px;font-size:13px;font-weight:700}
+.lout .now,.lout .after,.lout .done{margin:6px 0;font-size:14.5px}.lsend{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}.lsend textarea{width:100%;box-sizing:border-box;min-height:70px}
+.lsend h3{margin:4px 0}.small{font-size:12.5px;color:#64748b;margin-top:22px}
+.cyc{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}.cyc li{display:flex;gap:6px;align-items:center;background:#eef3fb;border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:14px}
+.cyc i{font-style:normal;background:#0f1b2d;color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.valup{background:#f0fdf4;border:1px solid #16a34a;border-radius:10px;padding:8px 12px;margin:8px 0}.valup h4{margin:0 0 4px;font-size:15px;color:#14532d}
+.valup ol{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:3px}.valup li.first{font-weight:600}.valup .op{display:block;font-weight:400}
+.tolsm{background:#f0fdf4;border:1px solid #16a34a;border-radius:10px;padding:8px 12px;font-weight:600}
+.launch .btns .btn.s{background:#fff}
+@media (max-width:900px){.entries{grid-template-columns:1fr}.vpath ol{grid-template-columns:1fr 1fr}.mech3,.tri{grid-template-columns:1fr}.gmap{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.vpath ol{grid-template-columns:1fr}.selfcheck{padding:12px}.selfcheck .row3,.selfcheck .zones{grid-template-columns:1fr}.gmap{grid-template-columns:1fr 1fr}.ent h2{font-size:18px}}
+.selfcheck .form{max-width:none;border:0;padding:0}.selfcheck .zones{grid-template-columns:repeat(3,1fr)}.selfcheck .zone .opts label{border-radius:10px}
+@media (max-width:900px){.selfcheck .zones{grid-template-columns:1fr 1fr}}@media (max-width:560px){.selfcheck .zones{grid-template-columns:1fr}}
+.selfcheck .row3 input{padding:9px 10px;font:inherit;font-size:15px;border:1px solid #c5d0dc;border-radius:8px}
+@media (max-width:560px){.hero3 .lead{display:none}.ent p,.ent .hsearch{display:none}.ent{padding:12px 14px;gap:6px}.entries{gap:10px;margin-bottom:12px}.hero3 h1{font-size:25px}.ent .eb{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px}.ent .btn{width:auto!important}}
+/* b15 П3/П4: основание E по зоне — обычный текст, не значок; блок «Чего карта не доказывает»; подсказка о формулировках */
+.gmap li small.ev{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.evnote{font-size:13px;color:var(--mut);margin:.3rem 0 .8rem}
+.npbox{border-left:3px solid #c9a227;background:#fffaf0;padding:.5rem .9rem;margin:1rem 0;border-radius:6px}.npbox h3{font-size:1rem;margin:.2rem 0}.npbox ul{margin:.3rem 0;padding-left:1.1rem;font-size:14px}
+.nv-tcheck{font-size:13.5px;margin:.3rem 0 .6rem;padding:.4rem .6rem;background:#fff7ed;border-radius:6px}.nv-tcheck ul{margin:.2rem 0;padding-left:1.1rem}.nv-tcheck small{display:block;font-weight:400}
+/* fix_path_2811: обязательные поля, подсветка ошибок, паспорт в заявке, пустые состояния, 404 */
+.form .req{color:#c2410c;font-weight:700}
+.form .req-note{margin:0 0 8px}
+.form fieldset.nv-bad{outline:2px solid #c2410c;outline-offset:3px;border-radius:10px;background:#fff7ed}
+.form fieldset.nv-bad>legend,.form fieldset.nv-bad>label.t{color:#9a3412}
+.form input[aria-invalid="true"],.form select[aria-invalid="true"],.form textarea[aria-invalid="true"]{border-color:#c2410c}
+.form .nv-ferr{margin:6px 0 0;font-size:14px}
+.form .passbox{border:1px dashed #94a3b8;border-radius:10px;padding:10px 12px;background:#f8fafc}
+.form .passbox .btns{margin:6px 0 0}
+#nv-none .btn{margin-left:8px;vertical-align:middle}
+.cardnone{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:640px}
+.rhero .note{color:#dbe4f3;margin:0 0 14px;font-size:15px}.rhero .note a{color:#F2B65A}
+.form fieldset>input[name=title],.form fieldset>input[name=whom]{width:100%;box-sizing:border-box;font:inherit;padding:9px 11px;border:1px solid #c5d0dc;border-radius:9px;background:#fff;margin:4px 0 0}
+
+/* b15 rolecards */
+.rcards{margin:8px 0 28px}.rcards h3{margin:22px 0 8px;font-size:17px}.rcards .lead2{color:#334;margin:4px 0 10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.rcard{background:#fff;border:1px solid #d6deea;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rcard .rid{font-size:12px;color:#5a6b85;font-weight:700}.rcard h4{margin:0;font-size:16px;line-height:1.3}
+.rcard p{margin:0;font-size:14px;color:#233;overflow-wrap:anywhere}.rcard .ract{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.rcard .ract .btn{padding:8px 12px;font-size:14px}.rcard .ract a.lk{font-size:14px;align-self:center}
+.rmore{margin:12px 0 0}.rmore a{font-weight:700}.rnext{margin:0;padding-left:20px}.rnext li{margin:3px 0}
+#nv-rzones{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}#nv-rzones .chip[aria-pressed=true]{background:#0f1b2d;color:#fff}
+#nv-kab .zl{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}#nv-kab .zl b{display:inline-block;min-width:120px}
+
+/* b15 contact */
+.form fieldset.contact,.lsend fieldset.contact{border:0;padding:0;margin:10px 0}
+#nv-contact{width:100%;box-sizing:border-box;font:inherit;padding:9px 11px;border:1px solid #c5d0dc;border-radius:9px;background:#fff;margin:4px 0 8px}
+#nv-contact[aria-invalid=true]{border-color:#c0392b}
+
+/* b15 first screen */
+header.top .btn.add{background:transparent;color:#F2B65A;border:1.5px solid #F2B65A}
+header.top .btn.add:hover{background:rgba(242,182,90,.12)}
+.rcard .ract .btn.s{border:1.5px solid #0f1b2d}
+.launch .btn.o{color:#fff;border-color:#fff}
+.ent .btn.s,.hsearch .btn.s{border:1.5px solid #0f1b2d}
+.topcta{margin:0 0 12px}@media(min-width:701px){.topcta{display:none!important}}
+
+/* b15 fund */
+/* b15 · первый экран главной на мобильных: H1, подзаголовок и «Открыть витрину» без прокрутки (390×844, 360×740) */
+@media (max-width:560px){.hero.hero3{padding-top:12px}.hero3 .kicker{font-size:12px;margin:0 0 4px;line-height:1.3}.hero3 h1{font-size:22px;line-height:1.2;margin:0 0 6px}
+.hero3 .lead{display:block;font-size:14.5px;line-height:1.4;margin:0 0 10px}
+.ent-buyer{display:flex;flex-direction:column}.ent-buyer>h2{order:1}.ent-buyer>.eb{order:2;margin-top:4px}.ent-buyer>p{order:3;margin-top:8px}.ent-buyer>.hsearch{order:4}.ent-buyer>*{order:5}}
+
+.asset{background:#eef3ff;border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin:14px 0}.asset p{margin:0}
+.nowait{font-size:14.5px;color:#1f3b2a;background:#eaf7ef;border-radius:8px;padding:8px 12px;margin:10px 0}
+.hero .nowait{background:rgba(255,255,255,.08);color:#dfe8f5}
+.opts.col{flex-direction:column;align-items:flex-start}.optbox select,.optbox input,#nv-link{width:100%;box-sizing:border-box;font:inherit;padding:9px 11px;border:1px solid #c5d0dc;border-radius:9px;background:#fff;margin:4px 0 8px}
+.pv{background:#f4f7fb;border:1px dashed #9fb1c9;border-radius:12px;padding:12px;margin:12px 0}.pv h3{margin:0 0 8px;font-size:16px}
+.pvcard{background:#fff;border:1px solid #d6deea;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.pvcard .pill{display:inline-block;font-size:12px;font-weight:700;background:#fff4dc;color:#7a5200;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.pvcard .pp{display:inline-block;font-size:12px;background:#eef2f8;border-radius:999px;padding:2px 8px;margin:0 4px 4px 0}
+.pvcard h4{margin:4px 0 6px;font-size:16px}.pvcard h4.ph{color:#8796ab}.pvcard p{margin:4px 0;font-size:14px}.pvcard ul{margin:4px 0;padding-left:18px;font-size:14px}
+.pvcard .z{list-style:none;padding:0;display:grid;gap:2px}.pvcard .z b{display:inline-block;min-width:110px}.pvlsm{color:#475569;font-size:13px!important;border-top:1px solid #e2e8f0;padding-top:6px}
+@media(min-width:1024px){.form.sub2{max-width:1160px;display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:24px}.form.sub2>*{grid-column:1}.form.sub2>#nv-preview{grid-column:2;grid-row:1/span 60;align-self:start;position:sticky;top:84px;margin-top:0}}
+.share{font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0}.share a,.share button{font:inherit;font-size:13.5px;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
+/* b15 mission */
+.hvcap{font-size:13.5px;line-height:1.45;color:#d6e0f0;margin:-4px 0 12px}.hvcap a{color:#F2B65A;font-weight:700;white-space:nowrap}
+.mission .mfig{margin:8px 0 16px;border-radius:16px;overflow:hidden;max-width:720px;aspect-ratio:16/9}.mission .mfig img{width:100%;height:100%;object-fit:cover;object-position:46% 58%;display:block}
+.mmap{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:8px 0 18px}
+.mmap li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.mmap li b{font-size:16px}.mmap li span{font-size:14.5px;color:#334155}
+
+/* b15 fold */.fcta{margin:6px 0 14px}#nv-detail h1.ch1{font-size:clamp(20px,2.2vw,26px);line-height:1.2;margin:4px 0 8px}
+
+/* b15 video A: фон героя главной */
+.hero3{position:relative;overflow:hidden;isolation:isolate}
+.hero3 .hv{position:absolute;left:0;right:0;top:0;height:min(100%,820px);z-index:-1;pointer-events:none}
+.hero3 .hv-v{width:100%;height:100%;object-fit:cover;object-position:60% 55%;opacity:.55;display:block}
+.hero3 .hv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,45,.80) 0,rgba(15,27,45,.55) 45%,rgba(15,27,45,.85) 80%,#0f1b2d 100%)}
+@media (prefers-reduced-motion:reduce){.hero3 .hv-v{display:none}.hero3 .hv{background:url(/assets/media/nv-sail-hero.webp) 60% 55%/cover}}
+/* <1024: видео — компактная рамка сразу под главной кнопкой героя (лодка видна), вместо тёмного фона */
+.ent-buyer .eb #cta-find{display:none}
+@media (max-width:1023px){
+.hero3>.wrap{display:flex;flex-direction:column}
+.hero3>.wrap>*{order:10}.hero3>.wrap>.kicker{order:1}.hero3>.wrap>h1{order:2}.hero3>.wrap>.lead{order:3}.hero3>.wrap>.hcta{order:4;margin:0 0 10px}.hero3>.wrap>.hv{order:5}.hero3>.wrap>.hvcap{order:6}
+.hero3 .hv{position:relative;inset:auto;height:auto;width:100%;max-width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;z-index:0;margin:0 0 12px;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.hero3 .hv-v{opacity:1;object-position:46% 58%}
+.hero3 .hv::after{background:linear-gradient(180deg,rgba(15,27,45,0) 70%,rgba(15,27,45,.3) 100%)}}
+@media (max-width:1023px) and (prefers-reduced-motion:reduce){.hero3 .hv{background:url(/assets/media/nv-sail-hero.webp) 46% 58%/cover}}
+@media (min-width:561px){.ent-buyer>p{flex:none}.ent-buyer>.eb{margin-top:auto}}
+@media (min-width:1024px){
+.hero3>.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:40px;align-items:start}
+.hero3>.wrap>*{grid-column:1/-1}
+.hero3>.wrap>.kicker,.hero3>.wrap>h1,.hero3>.wrap>.lead,.hero3>.wrap>.hcta{grid-column:1}
+.hero3>.wrap>.hvcap{grid-column:2;grid-row:4;align-self:start;margin:0 0 14px}
+.hero3>.wrap>.kicker{grid-row:1}.hero3>.wrap>h1{grid-row:2}.hero3>.wrap>.lead{grid-row:3}.hero3>.wrap>.hcta{grid-row:4;margin:4px 0 18px}
+.hero3 .hv{position:relative;inset:auto;grid-column:2;grid-row:1/span 3;align-self:center;height:auto;aspect-ratio:16/10;max-height:330px;width:100%;border-radius:18px;overflow:hidden;z-index:0;margin:0 0 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.hero3 .hv-v{opacity:1;object-position:46% 58%}
+.hero3 .hv::after{background:linear-gradient(180deg,rgba(15,27,45,0) 70%,rgba(15,27,45,.35) 100%)}
+}
+@media (min-width:1024px) and (prefers-reduced-motion:reduce){.hero3 .hv{background:url(/assets/media/nv-sail-hero.webp) 46% 58%/cover}}
