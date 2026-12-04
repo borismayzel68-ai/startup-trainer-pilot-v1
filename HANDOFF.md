@@ -398,3 +398,4 @@
 ## T-3 b22.1 канонический источник (04.12) — Claude 40, ветка claude/issue-114-20261204-0722
 - `b22/site/` = импорт b22.1 с nocvela.tech (191 файл, SHA-256 по `b22/tools/SHA256SUMS_b22_1.txt`, `fetch_b22_1.py`: ok=191 mismatch=0), коммит 1 без правок. CNAME не импортирован, robots.txt не менялся, b15 не тронут.
 - Коммит 2: `b22/patches/step3_0312/` (порядок: apply_step3_tech → step3 → 3b → 3c, все `--check` = 0): дисклеймер паспорта RU/DE, Impressum RU/DE/EN + ссылка в подвалах, Hinweis RU/DE, убрано «E0–E4» и добавлен подвал `site` на tech и de/tech; `assets/lead.js` submit2 + `comment=`. Тесты: `docs/factory/b22_0412/` (25), весь набор 1141 passed, 8 skipped. Браузер не запускался. Деплоя, PR, merge нет.
+- 04.12.2026 b22 D1: локальный стиль подвала на tech/de/tech (контраст ≥4.5:1, зазор 8px), тест; pytest 1142 passed / 8 skipped.
