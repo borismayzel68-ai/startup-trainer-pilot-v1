@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/startup-trainer-pilot-v1/startup-trainer-pilot-v1
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+docs/factory/b22_0412/test_b22_tech_hygiene.py::test_html_found PASSED   [  4%]
+docs/factory/b22_0412/test_b22_tech_hygiene.py::test_tech_pages_have_standard_footer_with_impressum PASSED [  8%]
+docs/factory/b22_0412/test_b22_tech_hygiene.py::test_no_banned_words_or_scale_labels PASSED [ 12%]
+docs/factory/b22_0412/test_b22_tech_hygiene.py::test_every_footer_page_has_copyright PASSED [ 16%]
+docs/factory/b22_0412/test_b22_tech_hygiene.py::test_tech_patch_idempotent PASSED [ 20%]
+docs/factory/b22_0412/test_b22_tech_hygiene.py::test_tech_replacement_texts PASSED [ 24%]
+docs/factory/b22_0412/test_step3.py::test_pages_found PASSED             [ 28%]
+docs/factory/b22_0412/test_step3.py::test_every_footer_has_impressum_stub PASSED [ 32%]
+docs/factory/b22_0412/test_step3.py::test_stub_replaced_by_impressum_link_in_each_language PASSED [ 36%]
+docs/factory/b22_0412/test_step3.py::test_no_invented_privacy_page PASSED [ 40%]
+docs/factory/b22_0412/test_step3.py::test_demo_mark_and_empty_state_ru_en_de PASSED [ 44%]
+docs/factory/b22_0412/test_step3.py::test_patch_is_idempotent PASSED     [ 48%]
+docs/factory/b22_0412/test_step3b.py::test_disclaimer_exact_ru_de_and_not_invented_en PASSED [ 52%]
+docs/factory/b22_0412/test_step3b.py::test_de_disclaimer_marked_draft PASSED [ 56%]
+docs/factory/b22_0412/test_step3b.py::test_impressum_pages PASSED        [ 60%]
+docs/factory/b22_0412/test_step3b.py::test_footer_link_on_all_public_pages PASSED [ 64%]
+docs/factory/b22_0412/test_step3b.py::test_no_privacy_page_created PASSED [ 68%]
+docs/factory/b22_0412/test_step3b.py::test_step3b_idempotent PASSED      [ 72%]
+docs/factory/b22_0412/test_step3c.py::test_hinweis_exact_ru_de_draft_marked PASSED [ 76%]
+docs/factory/b22_0412/test_step3c.py::test_hinweis_not_invented_in_en PASSED [ 80%]
+docs/factory/b22_0412/test_step3c.py::test_disclaimer_contrast_and_size PASSED [ 84%]
+docs/factory/b22_0412/test_step3c.py::test_idempotent PASSED             [ 88%]
+docs/factory/b22_0412/test_submit2_message.py::test_single_lead_js_has_comment_line PASSED [ 92%]
+docs/factory/b22_0412/test_submit2_message.py::test_free_text_reaches_post_body PASSED [ 96%]
+docs/factory/b22_0412/test_submit2_message.py::test_no_pdconsent_no_fetch PASSED [100%]
+
+============================== 25 passed in 0.36s ==============================
