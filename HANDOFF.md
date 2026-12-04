@@ -403,3 +403,6 @@
 
 ## Шаг 3c (03.12) — Claude 40, ветка claude/issue-114-20261203-1809
 - `b15/patches/step3_0312/apply_step3c.py`: Hinweis DE/RU дословно на /de/impressum/ и /impressum/ с пометкой «черновик»; EN не добавлен (текст не утверждён). Дисклеймер паспорта: 16px, #4a5568 (контраст к --bg ≥ 4.5:1). `apply_step3b.py` теперь игнорирует блок Hinweis при --check. Тесты step3c, pytest step3 16 passed, полный 1132 passed / 8 skipped.
+
+## Fix submit2 message (04.12) — Claude 40, ветка claude/issue-114-20261203-2359
+- `lead.js` (app и preview, побайтно равны): в ветке submit2 в `lines` добавлено `comment=`+val('message'); раньше текст textarea на /submit/ терялся. Тест `docs/factory/step3_0312/test_submit2_message.py` (Node VM, fetch подменён): на 89a6f73 текста нет в теле, теперь есть; без pdconsent fetch=0. pytest step3 20 passed, полный 1136 passed, 8 skipped. lsm, invitation, дисклеймеры, Impressum не тронуты.

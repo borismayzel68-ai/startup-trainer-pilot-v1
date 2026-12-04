@@ -1,25 +1,29 @@
 ============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
 cachedir: .pytest_cache
 rootdir: /home/runner/work/startup-trainer-pilot-v1/startup-trainer-pilot-v1
 plugins: anyio-4.16.0
-collecting ... collected 16 items
+collecting ... collected 20 items
 
-docs/factory/step3_0312/test_step3.py::test_pages_found PASSED           [  6%]
-docs/factory/step3_0312/test_step3.py::test_every_footer_has_impressum_stub PASSED [ 12%]
-docs/factory/step3_0312/test_step3.py::test_stub_replaced_by_impressum_link_in_each_language PASSED [ 18%]
-docs/factory/step3_0312/test_step3.py::test_no_invented_privacy_page PASSED [ 25%]
-docs/factory/step3_0312/test_step3.py::test_demo_mark_and_empty_state_ru_en_de PASSED [ 31%]
-docs/factory/step3_0312/test_step3.py::test_patch_is_idempotent PASSED   [ 37%]
-docs/factory/step3_0312/test_step3b.py::test_disclaimer_exact_ru_de_and_not_invented_en PASSED [ 43%]
-docs/factory/step3_0312/test_step3b.py::test_de_disclaimer_marked_draft PASSED [ 50%]
-docs/factory/step3_0312/test_step3b.py::test_impressum_pages PASSED      [ 56%]
-docs/factory/step3_0312/test_step3b.py::test_footer_link_on_all_public_pages PASSED [ 62%]
-docs/factory/step3_0312/test_step3b.py::test_no_privacy_page_created PASSED [ 68%]
-docs/factory/step3_0312/test_step3b.py::test_step3b_idempotent PASSED    [ 75%]
-docs/factory/step3_0312/test_step3c.py::test_hinweis_exact_ru_de_draft_marked PASSED [ 81%]
-docs/factory/step3_0312/test_step3c.py::test_hinweis_not_invented_in_en PASSED [ 87%]
-docs/factory/step3_0312/test_step3c.py::test_disclaimer_contrast_and_size PASSED [ 93%]
-docs/factory/step3_0312/test_step3c.py::test_idempotent PASSED           [100%]
+docs/factory/step3_0312/test_step3.py::test_pages_found PASSED           [  5%]
+docs/factory/step3_0312/test_step3.py::test_every_footer_has_impressum_stub PASSED [ 10%]
+docs/factory/step3_0312/test_step3.py::test_stub_replaced_by_impressum_link_in_each_language PASSED [ 15%]
+docs/factory/step3_0312/test_step3.py::test_no_invented_privacy_page PASSED [ 20%]
+docs/factory/step3_0312/test_step3.py::test_demo_mark_and_empty_state_ru_en_de PASSED [ 25%]
+docs/factory/step3_0312/test_step3.py::test_patch_is_idempotent PASSED   [ 30%]
+docs/factory/step3_0312/test_step3b.py::test_disclaimer_exact_ru_de_and_not_invented_en PASSED [ 35%]
+docs/factory/step3_0312/test_step3b.py::test_de_disclaimer_marked_draft PASSED [ 40%]
+docs/factory/step3_0312/test_step3b.py::test_impressum_pages PASSED      [ 45%]
+docs/factory/step3_0312/test_step3b.py::test_footer_link_on_all_public_pages PASSED [ 50%]
+docs/factory/step3_0312/test_step3b.py::test_no_privacy_page_created PASSED [ 55%]
+docs/factory/step3_0312/test_step3b.py::test_step3b_idempotent PASSED    [ 60%]
+docs/factory/step3_0312/test_step3c.py::test_hinweis_exact_ru_de_draft_marked PASSED [ 65%]
+docs/factory/step3_0312/test_step3c.py::test_hinweis_not_invented_in_en PASSED [ 70%]
+docs/factory/step3_0312/test_step3c.py::test_disclaimer_contrast_and_size PASSED [ 75%]
+docs/factory/step3_0312/test_step3c.py::test_idempotent PASSED           [ 80%]
+docs/factory/step3_0312/test_submit2_message.py::test_lead_js_copies_identical PASSED [ 85%]
+docs/factory/step3_0312/test_submit2_message.py::test_free_text_reaches_post_body[preview/assets] PASSED [ 90%]
+docs/factory/step3_0312/test_submit2_message.py::test_free_text_reaches_post_body[app] PASSED [ 95%]
+docs/factory/step3_0312/test_submit2_message.py::test_no_pdconsent_no_fetch PASSED [100%]
 
-============================== 16 passed in 0.25s ==============================
+============================== 20 passed in 0.35s ==============================
