@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Nocvela</title>
+  <rect width="64" height="64" rx="14" fill="#0a1330"/>
+  <g stroke="#9aa6cf" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M28 12 L14 51 L50 51 Z"/>
+    <path d="M28 12 L32 37 L50 51"/>
+  </g>
+  <circle cx="28" cy="12" r="6.2" fill="#f1e8d6" stroke="#c9b48c" stroke-width="1.6"/>
+  <circle cx="14" cy="51" r="4.6" fill="#f1e8d6" stroke="#c9b48c" stroke-width="1.4"/>
+  <circle cx="50" cy="51" r="4.6" fill="#f1e8d6" stroke="#c9b48c" stroke-width="1.4"/>
+  <circle cx="32" cy="37" r="4.4" fill="#f2b65a"/>
+</svg>
