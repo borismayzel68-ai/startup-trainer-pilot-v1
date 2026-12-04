@@ -128,7 +128,7 @@ form.addEventListener('submit',function(e){e.preventDefault();need.hidden=true;
   var docs=['ip','tech','clin','reg','com'].map(function(k){return k+'='+(val('doc_'+k)||'nod');}).join(',');
   var lines=['[card_draft v1]','role='+sr,'title='+ti,'result='+res,'for_whom='+val('whom'),'pain='+val('pain'),
    'benefits='+[val('ben1'),val('ben2'),val('ben3')].filter(Boolean).join(' | '),'stage='+val('stage'),'pilot='+val('trk'),
-   'formats='+checked('fmt').join(','),'docs='+docs,'consent_review=yes','publish='+((form.querySelector('[name=publish]:checked')||{}).value||'after_meeting'),'link='+val('link')];
+   'formats='+checked('fmt').join(','),'docs='+docs,'consent_review=yes','publish='+((form.querySelector('[name=publish]:checked')||{}).value||'after_meeting'),'link='+val('link'),'comment='+val('message')];
   v.goal=C.goal_map.submit;v.role=(sr==='researcher'?'researcher':'developer')+':'+sr;v.technology_id=card||'new';v.requested_category=dir;v.message=lines.join('\n');}
  var ct=window.NVContact?NVContact.get():'';if(ct===null)return;var pstat=PASS?PASS.status():'';if(ct)v.message=NVContact.prefix(ct,v.message);
  v.lead_id=leadId(v.technology_id,v.goal);v.source_page=location.pathname+location.search;v.is_test=isTest?'yes':'no';
