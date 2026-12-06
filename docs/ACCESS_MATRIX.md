@@ -36,6 +36,11 @@ owner (Владелец фонда), fund_staff (Сотрудник фонда),
 | `/auth/me`, `/auth/logout` | GET, POST | любая роль | любой грант | — |
 | `/` | GET | любая роль | любой грант | — |
 | `/cabinet` | GET | любая назначенная роль | любой действующий грант | — (области доступа по ролям; ссылки только из `shell_menu.MENU`, без JSON-адресов; целевой маршрут проверяет права повторно) |
+| `/cabinet/project/<project_id>` | GET | founder (только явный scope = `project_id`, не `*`), fund_staff, owner | `project_id` (менеджер — также `*`) | арендатор из ровно одного действующего приглашения `access_invites` (иначе 403); founder и менеджер одновременно → 403 (KABINET v0.4) |
+| `/api/cabinet/project/<project_id>/questions` | GET | founder, fund_staff, owner | как выше | как выше; выборка по `tenant_id`+`project_id` |
+| `/api/cabinet/project/<project_id>/questions` | POST | fund_staff, owner | как выше | CSRF; founder → 403 |
+| `/api/cabinet/project/<project_id>/questions/<qid>/answer` | POST | founder | только `project_id` | CSRF; `expected_version`, 409 при расхождении |
+| `/api/cabinet/project/<project_id>/questions/<qid>/clarify`, `/accept` | POST | fund_staff, owner | `project_id` или `*` | CSRF; `expected_version`; только из `review` |
 | `/api/start` | POST | founder, owner | ID кейса (`project_id`) или `*` | — |
 | `/api/session/<sid>` | GET | founder, investor, fund_staff, owner | кейс сессии или `*` | secret |
 | `/api/session/<sid>/report.md`, `/report.json` | GET | founder, investor, fund_staff, owner | кейс сессии или `*` | secret |

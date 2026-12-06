@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 MIGRATION = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "migrations", "001_roles_access.sql")
 
 MIGRATION_007 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "migrations", "007_access_invites.sql")
+MIGRATION_008 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "migrations", "008_cabinet_questions.sql")
 DEFAULT_TENANT = "pilot"
 
 ROLE_LABELS = {
@@ -39,6 +40,14 @@ CREATE TABLE IF NOT EXISTS access_invites (
     role TEXT NOT NULL REFERENCES roles(code), scope TEXT NOT NULL DEFAULT '*', invited_by TEXT,
     created_at TEXT NOT NULL, revoked_at TEXT);
 CREATE INDEX IF NOT EXISTS access_invites_email_idx ON access_invites (lower(email));
+CREATE TABLE IF NOT EXISTS cabinet_questions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, tenant_id TEXT NOT NULL, project_id TEXT NOT NULL, category TEXT NOT NULL,
+    due_date TEXT, question_text TEXT NOT NULL, created_by INTEGER,
+    status TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting', 'review', 'closed')),
+    answer_text TEXT NOT NULL DEFAULT '', evidence_url TEXT NOT NULL DEFAULT '', evidence_label TEXT NOT NULL DEFAULT '',
+    return_note TEXT NOT NULL DEFAULT '', history_json TEXT NOT NULL DEFAULT '[]', version INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS cabinet_questions_scope_idx ON cabinet_questions (tenant_id, project_id, id);
 """
 
 
@@ -92,7 +101,7 @@ class AuthStore:
     def initialize(self):
         with self._conn() as conn:
             if self.pg:
-                for path in (MIGRATION, MIGRATION_007):  # обе идемпотентны
+                for path in (MIGRATION, MIGRATION_007, MIGRATION_008):  # все идемпотентны
                     with open(path, encoding="utf-8") as f:
                         conn.execute(f.read())
             else:
@@ -173,6 +182,13 @@ class AuthStore:
         for e, role, scope in self._run(sql + " ORDER BY id", params, fetch=True):
             result.setdefault(e, []).append((role, scope))
         return result
+
+    def invites_with_tenant(self, email):
+        """Действующие приглашения email с арендатором: [(tenant_id, role, scope)]. Для подтверждения организации
+        (role_grants tenant_id не хранит, active_invites() его теряет)."""
+        rows = self._run("SELECT tenant_id, role, scope FROM access_invites WHERE revoked_at IS NULL "
+                         "AND lower(email) = ? ORDER BY id", ((email or "").strip().lower(),), fetch=True)
+        return [(r[0], r[1], r[2]) for r in rows]
 
     def block_user(self, user_id):
         self._run("UPDATE users SET blocked_at = ? WHERE id = ? AND blocked_at IS NULL", (utc_iso(), user_id))

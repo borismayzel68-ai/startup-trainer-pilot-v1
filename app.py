@@ -100,6 +100,9 @@ app.register_blueprint(portfolio_bp)
 # FEAT-001 T-003 (#114): админка пользователей и «Данные» (/admin/*), только owner; приглашения/блокировка — auth (T-002).
 from admin_users.blueprint import bp as admin_users_bp  # noqa: E402
 app.register_blueprint(admin_users_bp)
+
+from cabinet_project.blueprint import bp as cabinet_project_bp  # noqa: E402  (KABINET v0.4)
+app.register_blueprint(cabinet_project_bp)
 # HQ-031 (#16): светофор S5 по форме HQ-030, только чтение синтетики (/s5/today). Таблиц не добавляет.
 from s5_monitor.blueprint import bp as s5_bp  # noqa: E402
 app.register_blueprint(s5_bp)

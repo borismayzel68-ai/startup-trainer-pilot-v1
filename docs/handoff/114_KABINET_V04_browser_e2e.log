@@ -1,0 +1,10 @@
+PASS manager sees manager UI 
+PASS founder has no compose form / no switcher 
+PASS F5 founder sees server question 
+PASS draft survives F5 
+PASS stale submit -> 409 message 
+PASS draft kept after 409 
+PASS manager accepted 
+PASS founder sees closed after F5 
+PASS logout cleared account drafts left=0
+RESULT 9/9
