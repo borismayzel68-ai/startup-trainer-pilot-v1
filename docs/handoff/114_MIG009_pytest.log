@@ -1,0 +1,5 @@
+python scripts/migration_guard.py -> additive-only (exit 0)
+python -m pytest -q (весь набор, Postgres CI-local доступен):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1151 passed, 20 skipped, 1 warning, 35 subtests passed in 49.04s

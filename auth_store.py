@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 MIGRATION = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "migrations", "001_roles_access.sql")
 
 MIGRATION_007 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "migrations", "007_access_invites.sql")
-MIGRATION_008 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "migrations", "008_cabinet_questions.sql")
+MIGRATION_009 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "db", "migrations", "009_cabinet_questions.sql")
 DEFAULT_TENANT = "pilot"
 
 ROLE_LABELS = {
@@ -101,7 +101,7 @@ class AuthStore:
     def initialize(self):
         with self._conn() as conn:
             if self.pg:
-                for path in (MIGRATION, MIGRATION_007, MIGRATION_008):  # все идемпотентны
+                for path in (MIGRATION, MIGRATION_007, MIGRATION_009):  # все идемпотентны
                     with open(path, encoding="utf-8") as f:
                         conn.execute(f.read())
             else:

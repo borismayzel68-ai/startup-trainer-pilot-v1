@@ -241,8 +241,8 @@ def test_no_store_and_no_internal_fields(pair):
 
 # ---------------------------------------------------------------- хранилище и шаблон
 def test_migration_and_sqlite_equivalent(env):
-    sql = (ROOT / "db/migrations/008_cabinet_questions.sql").read_text(encoding="utf-8")
-    down = (ROOT / "db/migrations/down/008_cabinet_questions.down.sql").read_text(encoding="utf-8")
+    sql = (ROOT / "db/migrations/009_cabinet_questions.sql").read_text(encoding="utf-8")
+    down = (ROOT / "db/migrations/down/009_cabinet_questions.down.sql").read_text(encoding="utf-8")
     assert "CREATE TABLE IF NOT EXISTS cabinet_questions" in sql and "DROP TABLE IF EXISTS cabinet_questions" in down
     assert "DROP" not in sql and "tenant_id      TEXT NOT NULL," in sql and "project_id     TEXT NOT NULL," in sql
     cols = {r[1] for r in env._run("PRAGMA table_info(cabinet_questions)", fetch=True)}

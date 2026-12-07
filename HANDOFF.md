@@ -400,3 +400,6 @@
 
 ## KABINET v0.4 (06.12, #114, этап 6/8) — Claude, ветка claude/issue-114-20261206-1904
 - Двусторонний обмен вопрос↔ответ: `cabinet_project/`, миграция 008 (+down), шаблон из эталона v0.3.6 (SHA сверен), ACCESS_MATRIX, tenant из приглашения (HOLD по полной изоляции: role_grants без tenant). pytest 1116 → 1139 passed, 8 skipped; браузерный E2E 9/9 (локально). Postgres/стенд не проверялись. Подробности: docs/handoff/114_KABINET_V04.md.
+
+## 07.12.2026 · #114 · MIG-RENUM: 008_cabinet_questions → 009 (Refs #114)
+Кабинет v0.4: миграция и down перенумерованы в 009 (S4 PR #155 сохраняет 008_promise_ledger). Обновлены auth_store.py (MIGRATION_009), тесты. Логика, OAuth, права не тронуты. migration_guard: additive-only; pytest 1151 passed / 20 skipped; 008(S4)+009 на одноразовой схеме Postgres применены, повтор идемпотентен, down 009 снят (docs/handoff/114_MIG009_pg_apply.log). БЛОКЕР РЕЛИЗА: применение 008_cabinet_questions на стенде/боевой БД неизвестно (доступа нет); если оно применялось, нужна ручная сверка/переименование таблицы не требуется (имя таблицы то же), но реестр версий стенда проверить. После мержа обоих PR в tests/test_mig005_fund_view.py EXPECTED должен содержать обе 008_promise_ledger и 009_cabinet_questions. Не мержено, не деплоено.

@@ -1,7 +1,7 @@
 -- KABINET v0.4 (#114) · вопросы и ответы кабинета проекта. Additive-only, идемпотентно.
 -- tenant_id и project_id NOT NULL без DEFAULT: арендатор берётся только из подтверждённого приглашения.
 -- history_json — минимальное поле для истории уточнений/принятия (JSON-массив), чтобы не заводить вторую таблицу.
--- Откат: db/migrations/down/008_cabinet_questions.down.sql
+-- Откат: db/migrations/down/009_cabinet_questions.down.sql
 CREATE TABLE IF NOT EXISTS cabinet_questions (
     id             BIGSERIAL PRIMARY KEY,
     tenant_id      TEXT NOT NULL,
