@@ -66,22 +66,27 @@ def resolve(project_id, allowed_kinds):
     kind = "founder" if founder else "manager"
     if kind not in allowed_kinds:
         return None, _deny(user, "role_not_allowed")
+    # FIX-02: организация — только из приглашений, подтверждающих ДЕЙСТВУЮЩИЕ гранты пользователя (любой роли).
+    # Полномочия в >1 организации → отказ, даже если проекту соответствует одна; грант без приглашения не подтверждён.
+    bound = [(t, r, s) for t, r, s in auth.store().invites_with_tenant(user["email"]) if (r, s) in grants]
+    if len({t for t, _r, _s in bound}) > 1:
+        return None, _deny(user, "tenant_ambiguous")
     relevant = set(founder or manager)
-    tenants = {t for t, r, s in auth.store().invites_with_tenant(user["email"]) if (r, s) in relevant}
+    tenants = {t for t, r, s in bound if (r, s) in relevant}
     if not tenants:
         return None, _deny(user, "tenant_unconfirmed")
-    if len(tenants) > 1:
-        return None, _deny(user, "tenant_ambiguous")
     return {"kind": kind, "tenant": tenants.pop(), "user_id": user["id"], "email": user["email"]}, None
 
 
 # ------------------------------------------------------------------ хранилище
-def _q(sql, params=(), *, fetch=False, rowcount=False):
+def _q(sql, params=(), *, fetch=False, rowcount=False, insert_id=False):
     st = auth.store()
     if st.pg:
-        sql = sql.replace("?", "%s")
+        sql = sql.replace("?", "%s") + (" RETURNING id" if insert_id else "")
     with st._conn() as conn:
         cur = conn.execute(sql, params)
+        if insert_id:  # ID именно этой вставки (FIX-02): PG — RETURNING, SQLite — lastrowid того же курсора
+            return cur.fetchone()[0] if st.pg else cur.lastrowid
         if rowcount:
             return cur.rowcount
         return cur.fetchall() if fetch else None
@@ -226,12 +231,10 @@ def create_question(project_id):
             return _err(400, "invalid_due", "Срок: дата в формате ГГГГ-ММ-ДД.")
     now = auth_now()
     hist = json.dumps([{"event": "Вопрос добавлен", "at": now, "by": "manager"}], ensure_ascii=False)
-    _q("INSERT INTO cabinet_questions (tenant_id, project_id, category, due_date, question_text, created_by, status, "
-       "history_json, version, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 'waiting', ?, 1, ?, ?)",
-       (ctx["tenant"], project_id, category, due or None, text, ctx["user_id"], hist, now, now))
-    rows = _q("SELECT max(id) FROM cabinet_questions WHERE tenant_id = ? AND project_id = ? AND created_by = ?",
-              (ctx["tenant"], project_id, ctx["user_id"]), fetch=True)
-    card = _card(_get(ctx, project_id, rows[0][0]))
+    new_id = _q("INSERT INTO cabinet_questions (tenant_id, project_id, category, due_date, question_text, created_by, "
+                "status, history_json, version, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 'waiting', ?, 1, ?, ?)",
+                (ctx["tenant"], project_id, category, due or None, text, ctx["user_id"], hist, now, now), insert_id=True)
+    card = _card(_get(ctx, project_id, new_id))
     auth.audit("change", request.path, "allow", actor=ctx["email"], detail="cabinet:create q=%s" % card["id"])
     return _json({"question": card}, 201)
 

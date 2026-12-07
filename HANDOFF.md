@@ -395,5 +395,8 @@
 - `preview/` синхронизирован (`apply_ta_fixes.py --check` чист). selfcheck 55/55, pytest 1116 passed, 8 skipped. `forbid_b15.py` в репо нет — не запускался. Merge и deploy нет.
 - Правка К4 поверх a8db51c (Claude, 29.11): «У нас один продукт. В штате пять инженеров» давало ложную подсказку «Команда» (после «нас один» шло любое слово) — теперь «один» должен стоять в конце фразы или перед названием человека; добавлена фраза «в штате нет / нет сотрудников». Пять новых случаев в `semantic_rules_selfcheck.js` (60/60), e2e 48/48.
 
+## KABINET-V04-FIX-02 (07.12, #114) — Claude, ветка claude/issue-114-20261206-1904
+- `cabinet_project/blueprint.py`: ID созданного вопроса берётся из самой вставки (PG `RETURNING id`, SQLite `lastrowid`), а не `max(id)`; организация — только из приглашений, подтверждающих действующие гранты; полномочия в >1 организации → 403 `tenant_ambiguous`. FIX-01 сохранён. Тесты `tests/test_kabinet_v04_fix02.py` (12 × SQLite/PostgreSQL). pytest с PG: 1139 → 1163 passed, 8 skipped (`docs/handoff/114_KABINET_FIX02_pytest.log`). HOLD полной tenant-изоляции не снят.
+
 ## KABINET v0.4 (06.12, #114, этап 6/8) — Claude, ветка claude/issue-114-20261206-1904
 - Двусторонний обмен вопрос↔ответ: `cabinet_project/`, миграция 008 (+down), шаблон из эталона v0.3.6 (SHA сверен), ACCESS_MATRIX, tenant из приглашения (HOLD по полной изоляции: role_grants без tenant). pytest 1116 → 1139 passed, 8 skipped; браузерный E2E 9/9 (локально). Postgres/стенд не проверялись. Подробности: docs/handoff/114_KABINET_V04.md.
