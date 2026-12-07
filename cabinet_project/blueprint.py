@@ -59,8 +59,8 @@ def resolve(project_id, allowed_kinds):
     grants = set(user["grants"])
     founder = [("founder", s) for r, s in grants if r == "founder" and s == project_id]
     manager = [(r, s) for r, s in grants if r in MANAGER_ROLES and s in ("*", project_id)]
-    if founder and manager:
-        return None, _deny(user, "role_conflict")
+    if manager and any(r in FOUNDER_ROLES for r, _s in grants):
+        return None, _deny(user, "role_conflict")  # founder с ЛЮБЫМ scope (в т.ч. '*') + менеджер
     if not founder and not manager:
         return None, _deny(user, "no_project_grant")
     kind = "founder" if founder else "manager"
