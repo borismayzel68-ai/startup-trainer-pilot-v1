@@ -2,6 +2,9 @@
 
 Подробный handoff ведётся по задачам в `docs/handoff/<issue>.md`; здесь — только ссылки. При каждом коммите обновляется файл своей задачи (и эта таблица, если появилась новая задача).
 
+## HQ-030 каноническая ветка `feat/hq-030-s4-investor-update` (Claude, 07.12; Refs #15)
+- Ветка создана от `claude/hq030-s4-promise-ledger-v02` (`031745d`, PR #154) без изменений кода; пороги runway не менялись (красный <9, жёлтый 9–12, Д-68), значение <6 из старого issue не вводилось — нужно решение владельца. Соответствие всей S4 v0.2 НЕ заявляется: спецификация Drive недоступна. pytest: см. `docs/handoff/hq030_canonical_pytest.log`. Приёмка — не автор.
+
 ## HQ-030 / PM-01-DEV-006 · S4 v0.2 единый реестр обещаний S4/S5 (Claude, ветка `claude/hq030-s4-promise-ledger-v02`, 07.12; Refs #15) — ВЫСОКИЙ РИСК (`app.py`, `db/migrations/008`)
 - Новый пакет `promise_ledger/` (хранилище только на дописывание, правила 1–10, маршруты `/s4/*`), миграция `008_promise_ledger.sql` (+ down), регистрация в `app.py`, строки в `docs/ACCESS_MATRIX.md`. pytest SQLite: 1136 passed, 37 skipped; Postgres: 1165 passed, 8 skipped (`docs/handoff/hq030_s4_v02_pytest_*.log`). Пороги runway, #152, #15, секреты, CI не тронуты. Blind QA Gate не пройден — нужен другой ревьюер. Подробно — `docs/handoff/hq030-s4-v02.md`.
 
