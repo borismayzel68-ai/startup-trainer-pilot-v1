@@ -155,6 +155,31 @@ class LedgerStore:
             (company_id,), "all")
         return [_row(PROMISE_COLUMNS, r) for r in rows]
 
+    # ------------------------------------------------------------------- отчёт
+    def append_report(self, event: dict, promises: list[dict]) -> tuple[dict, list[dict]]:
+        """Отчёт и его обещания — одна транзакция: любой сбой откатывает всё (ни события, ни обещаний)."""
+        ev_values = tuple(_to_db(event.get(c), c) for c in EVENT_COLUMNS)
+        ev_sql = self._sql("INSERT INTO s4_events (" + ", ".join(EVENT_COLUMNS) + ") VALUES ("
+                           + ", ".join("?" for _ in EVENT_COLUMNS) + ")")
+        pr_sql = self._sql("INSERT INTO promise_ledger (" + ", ".join(PROMISE_COLUMNS) + ") VALUES ("
+                           + ", ".join("?" for _ in PROMISE_COLUMNS) + ")")
+        with self._lock:
+            conn = self._connect()
+            try:
+                try:
+                    conn.execute(ev_sql, ev_values)
+                    for row in promises:
+                        conn.execute(pr_sql, tuple(_to_db(row.get(c), c) for c in PROMISE_COLUMNS))
+                    conn.commit()
+                except Exception as exc:
+                    conn.rollback()
+                    if self._is_unique_violation(exc):
+                        raise Conflict(str(exc)) from exc
+                    raise
+            finally:
+                self._close(conn)
+        return self.event(event["event_id"]), [self.promise_latest(r["promise_id"]) for r in promises]
+
     # ------------------------------------------------------------------- события
     def append_event(self, row: dict) -> dict:
         values = tuple(_to_db(row.get(c), c) for c in EVENT_COLUMNS)

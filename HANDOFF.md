@@ -1,6 +1,17 @@
 # HANDOFF (индекс)
 
+## PM-01-DEV-006 — S5 scope (Refs #15, #55)
+- Исправление: фильтр списка и карточки по существующим грантам portfolio; синтетика. Регрессионные тесты добавлены; CI и независимое ревью обязательны.
+- B1 (ревью 7478380561): добавлены `test_pm006_s5_real_authstore_session` и `..._revoke_and_block` — реальный AuthStore (SQLite memory) + `session["uid"]`, фикстура `http` из test_mos4_portfolio, без monkeypatch `current_user`. Проверено: scoped investor видит только SYN-S5-02, SYN-S5-01 → 403, founder/expert → 403, анонимно 401; отзыв гранта и блокировка закрывают доступ (403), после разблокировки доступ возвращается. Лог: `tests/test_pm006_s5_scope.py` → 11 passed; полный `python -m pytest -q` → 1127 passed, 8 skipped, 1 warning, 35 subtests passed. На базовом blueprint (72b306a) тест scope падает, revoke/block проходит (это слой auth, не код S5). Дефектов не найдено; права и пороги не менялись. B2/B3 остаются HOLD. S4 не принят, пороги не изменены. Откат — не вливать PR.
+
+
 Подробный handoff ведётся по задачам в `docs/handoff/<issue>.md`; здесь — только ссылки. При каждом коммите обновляется файл своей задачи (и эта таблица, если появилась новая задача).
+
+## HQ-030: связка S5 с общим ledger, D68 9/12, атомарный отчёт (Claude, ветка `claude/issue-15-20261207-1033` поверх `78e7538`, 07.12; Refs #15, #155) — ВЫСОКИЙ РИСК (`promise_ledger/`, `s5_monitor/`)
+- S5 `/s5/today[/<id>]` берёт обещания из общего ledger под правами пользователя (`promises_source: ledger`; без ledger — синтетический срез, `synthetic_fixture`). Доступ #151 (SHA `06268b1`, cherry-pick `d6d6073`+`06268b1`) сохранён. Второй таблицы нет.
+- D68: движок S5 использует `portfolio/rag.py` (красный <9, жёлтый 9–12 включительно, зелёный >12); default 6/9 удалён. Ключ `runway_yellow_below` принимается как синоним `runway_yellow_upto`. Синтетические данные не менялись: цвета SYN-S5-03 и -05 теперь RED (были YELLOW), SYN-S5-06 — YELLOW (был GREEN); тесты обновлены с комментариями.
+- `thesis_bearing`/`missing_from_update` ledger не хранит: в ответе `unknown_signals` и `risk_absence_proven: false`, отсутствие риска не считается доказанным. Цвет из-за этого не меняется (решение исполнителя, обратимо).
+- Отчёт и обещания пишутся одной транзакцией (`LedgerStore.append_report`); тесты отката на SQLite и PostgreSQL. Роли owner/fund_staff, 008/009, PR #154 не тронуты. Лог: `docs/handoff/hq030_s5_link_pytest.log`. Не проверено: стенд, миграция 008 на стенде, конфликт 008 с #114 (только смотрел), правовая достаточность consent_ref. Самоприёмки нет.
 
 ## HQ-030 каноническая ветка `feat/hq-030-s4-investor-update` (Claude, 07.12; Refs #15)
 - Ветка создана от `claude/hq030-s4-promise-ledger-v02` (`031745d`, PR #154) без изменений кода; пороги runway не менялись (красный <9, жёлтый 9–12, Д-68), значение <6 из старого issue не вводилось — нужно решение владельца. Соответствие всей S4 v0.2 НЕ заявляется: спецификация Drive недоступна. pytest: см. `docs/handoff/hq030_canonical_pytest.log`. Приёмка — не автор.

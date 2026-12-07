@@ -98,13 +98,13 @@ def test_p1_s5_reads_same_ledger_no_second_store(led):
     assert rows[0]["promise_id"] == p["promise_id"]
     assert rows[0]["status"] == "OPEN" and rows[0]["status_candidate"] == "MISS"
     case = {"company_id": CO_A, "as_of": TODAY, "vertical": "medtech", "thesis": "синт.", "promises": rows,
-            "metrics": {"cash": 42, "regular_burn": 3.5, "last_update": TODAY}}
+            "metrics": {"cash": 46, "regular_burn": 3.5, "last_update": TODAY}}  # 13,1 мес > 12
     assert engine.evaluate(case)["color"] == "GREEN"  # кандидат MISS светофор не красит (п.4)
     led.propose(ANALYST_2, p["promise_id"], {"status_candidate": "MISS", "evidence": "нет договора к сроку"})
     led.confirm(ANALYST_1, p["promise_id"])
     case["promises"] = s5_rows(led.promises(ANALYST_1, CO_A))
     out = engine.evaluate(case)
-    assert out["color"] == "YELLOW" and out["thresholds"]["runway_red_below"] == "6"  # пороги не тронуты
+    assert out["color"] == "YELLOW" and out["thresholds"] == {"runway_red_below": "9", "runway_yellow_upto": "12"}  # D68
 
 
 # ------------------------------------------------------------------ п.4 просрочка = только кандидат MISS

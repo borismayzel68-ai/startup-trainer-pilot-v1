@@ -337,9 +337,14 @@ class Ledger:
             if "update_ref" in item:
                 raise LedgerError("update_ref_invalid", "update_ref обещаний отчёта ставит сервер")
             rows.append(self._build_promise(p, company_id, item, inherited=(synthetic, consent_ref)))
-        ev = self._event(p, "REPORT", company_id, body=body, period=period, synthetic=synthetic,
-                         consent_ref=consent_ref)
-        created = [self._append({**row, "update_ref": ev["event_id"]}) for row in rows]
+        event_id = "REP-" + uuid.uuid4().hex[:12]
+        event = {"event_id": event_id, "kind": "REPORT", "company_id": company_id, "ref_id": None, "body": body,
+                 "period": period, "actor": p.email, "actor_role": p.role_label(company_id), "at": _now_iso(),
+                 "synthetic": synthetic, "consent_ref": consent_ref}
+        try:  # отчёт и обещания — одна транзакция в хранилище
+            ev, created = self.store.append_report(event, [{**row, "update_ref": event_id} for row in rows])
+        except Conflict:
+            raise LedgerError("concurrent_write", "отчёт не записан: конфликт, перечитайте", 409) from None
         return {"update": ev, "promises": created, "sent": False}
 
     def _event_for(self, p: Principal, event_id, kind: str) -> dict:

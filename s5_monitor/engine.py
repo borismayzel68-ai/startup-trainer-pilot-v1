@@ -1,11 +1,11 @@
 """HQ-031 · светофор мониторинга портфеля. Считает код, не модель.
 
-Читает срез в форме HQ-030 (s5_monitor.schema) и не пишет в базу. Пороги по умолчанию —
-комментарий к #16 (CANON v1.8, Д-39 / Д-28): красный при runway < 6 мес, жёлтый при runway < 9 мес.
-Инвестор может сдвинуть каждый порог в диапазоне 6–18 мес; в ответе видно, какой порог действует.
-
-Светофор паспорта MOS-4 (portfolio/rag.py, Д-68: красный < 9, жёлтый до 12) — другой экран.
-Его пороги этот модуль не меняет.
+Читает срез в форме HQ-030 (s5_monitor.schema) и не пишет в базу. Пороги runway — единый стандарт S4/S5
+(Д-68, решение владельца 07.12.2026): красный < 9 мес, жёлтый 9–12 включительно, зелёный > 12.
+Логика цвета одна — portfolio/rag.py (runway_color); здесь второй копии порогов нет. Устаревший
+default «красный < 6, жёлтый < 9» (комментарий к #16, CANON v1.8) снят.
+Индивидуальные пороги инвестора сохраняются: ключи runway_red_below и runway_yellow_upto (прежний ключ
+runway_yellow_below принимается как синоним верхней границы жёлтого), диапазон 6–18 мес.
 
 FACT принимается только с verified_by аналитика или владельца (Д-41). Черновик действий
 не отправляется: sent всегда False (Human Gate).
@@ -16,21 +16,16 @@ from datetime import date
 from decimal import Decimal
 from typing import Any, Optional
 
+from portfolio import rag
+from portfolio.rag import InvalidThresholds
+
 from .schema import FACT_ROLES, PROMISE_STATUSES
 
 RED, YELLOW, GREEN = "RED", "YELLOW", "GREEN"
 LABELS = {RED: "красный", YELLOW: "жёлтый", GREEN: "зелёный"}
 VERTICALS = frozenset({"ls", "life_sciences", "medtech", "biotech", "healthtech"})
-THRESHOLD_MIN = Decimal("6")
-THRESHOLD_MAX = Decimal("18")
-DEFAULT_RED = Decimal("6")
-DEFAULT_YELLOW = Decimal("9")
 UPDATE_STALE_DAYS = 14
 CASH_STALE_DAYS = 60
-
-
-class InvalidThresholds(ValueError):
-    pass
 
 
 class Stop(ValueError):
@@ -41,17 +36,11 @@ def _dec(value) -> Decimal:
     return Decimal(str(value))
 
 
-def thresholds_of(raw: dict | None) -> tuple[Decimal, Decimal]:
-    """(красный ниже, жёлтый ниже). Оба в 6–18, красный строго меньше жёлтого."""
+def thresholds_of(raw: dict | None) -> rag.Thresholds:
+    """Пороги инвестора или единый default 9/12. Проверка диапазона — в portfolio.rag.Thresholds."""
     raw = raw or {}
-    red = _dec(raw.get("runway_red_below", DEFAULT_RED))
-    yellow = _dec(raw.get("runway_yellow_below", DEFAULT_YELLOW))
-    for name, value in (("runway_red_below", red), ("runway_yellow_below", yellow)):
-        if not THRESHOLD_MIN <= value <= THRESHOLD_MAX:
-            raise InvalidThresholds(f"{name}={value} вне диапазона {THRESHOLD_MIN}–{THRESHOLD_MAX} мес")
-    if red >= yellow:
-        raise InvalidThresholds("runway_red_below должен быть меньше runway_yellow_below")
-    return red, yellow
+    yellow = raw.get("runway_yellow_upto", raw.get("runway_yellow_below", rag.RUNWAY_YELLOW_UPTO))
+    return rag.Thresholds(red_below=raw.get("runway_red_below", rag.RUNWAY_RED_BELOW), yellow_upto=yellow)
 
 
 def screen_facts(claims: list | None) -> tuple[list[dict], list[dict]]:
@@ -141,19 +130,27 @@ def evaluate(case: dict) -> dict:
     if vertical not in VERTICALS:
         raise Stop("компания вне LS")
 
-    red_below, yellow_below = thresholds_of(case.get("thresholds"))
+    th = thresholds_of(case.get("thresholds"))
     accepted, rejected = screen_facts(case.get("claims"))
     promises = _promise_rows(case.get("promises"))
     thesis = case.get("thesis")
     has_thesis = isinstance(thesis, str) and bool(thesis.strip())
+    # Признаки thesis_bearing / missing_from_update ledger не хранит. Неизвестный признак не равен «нет»:
+    # он помечается явно, и отсутствие риска по нему не считается доказанным.
+    unknown = [{"promise_id": p.get("promise_id"),
+                "fields": [f for f in ("thesis_bearing", "missing_from_update") if p.get(f) is None]}
+               for p in promises if p.get("thesis_bearing") is None or p.get("missing_from_update") is None]
     base = {
         "company_id": company_id,
+        "unknown_signals": unknown,
+        "risk_absence_proven": not unknown,
         "synthetic": True,
         "thresholds": {
-            "runway_red_below": format(red_below, "f"),
-            "runway_yellow_below": format(yellow_below, "f"),
+            "runway_red_below": format(th.red_below, "f"),
+            "runway_yellow_upto": format(th.yellow_upto, "f"),
         },
-        "threshold_note": f"Порог: красный < {red_below} мес, жёлтый < {yellow_below} мес",
+        "threshold_note": (f"Порог: красный < {th.red_below} мес, жёлтый {th.red_below}–{th.yellow_upto} мес "
+                           f"включительно, зелёный > {th.yellow_upto} мес"),
         "facts_accepted": accepted,
         "facts_rejected": rejected,
         "sent": False,
@@ -187,10 +184,11 @@ def evaluate(case: dict) -> dict:
             yellow.append({"code": "conflict", "text": "конфликт не по ключевому тезису"})
 
     if runway is not None:
-        if runway < red_below:
-            red.append({"code": "runway", "text": f"runway {runway} мес < {red_below}"})
-        elif runway < yellow_below:
-            yellow.append({"code": "runway", "text": f"runway {runway} мес < {yellow_below}"})
+        rcolor, rtext = rag.runway_color(runway, th)
+        if rcolor == rag.RED:
+            red.append({"code": "runway", "text": rtext})
+        elif rcolor == rag.YELLOW:
+            yellow.append({"code": "runway", "text": rtext})
 
     last_update = metrics.get("last_update") if isinstance(metrics, dict) else None
     if last_update is None:
