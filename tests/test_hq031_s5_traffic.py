@@ -47,20 +47,21 @@ def _bare(**kw):
 
 
 def test_c_no_new_ledger_tables():
-    names = []
+    """S5 второго реестра не заводит. С HQ-030 S4 v0.2 (PM-01-DEV-006) реестр один: promise_ledger
+    из 008_promise_ledger.sql; других таблиц с ledger/promise в миграциях нет."""
+    tables = {}
     for path in (ROOT / "db" / "migrations").glob("*.sql"):
         for line in path.read_text(encoding="utf-8").splitlines():
-            if "CREATE TABLE" in line.upper():
-                names.append(line)
-    blob = "\n".join(names).lower()
-    assert "ledger" not in blob and "promise" not in blob
+            if "CREATE TABLE" in line.upper() and ("ledger" in line.lower() or "promise" in line.lower()):
+                tables.setdefault(path.name, []).append(line.strip())
+    assert tables == {"008_promise_ledger.sql": ["CREATE TABLE IF NOT EXISTS promise_ledger ("]}
     for path in (ROOT / "s5_monitor").glob("*.py"):
         text = path.read_text(encoding="utf-8")
         assert "CREATE TABLE" not in text.upper()
         assert "promise_ledger" not in text
     assert "promise_id" in PROMISE_FIELDS
     assert not list((ROOT / "s5_monitor").glob("*.sql"))
-    assert not list((ROOT / "db" / "migrations").glob("*ledger*"))
+    assert [p.name for p in (ROOT / "db" / "migrations").glob("*ledger*")] == ["008_promise_ledger.sql"]
 
 
 def test_e_fact_without_verified_by_rejected():

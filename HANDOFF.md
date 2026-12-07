@@ -2,6 +2,9 @@
 
 Подробный handoff ведётся по задачам в `docs/handoff/<issue>.md`; здесь — только ссылки. При каждом коммите обновляется файл своей задачи (и эта таблица, если появилась новая задача).
 
+## HQ-030 / PM-01-DEV-006 · S4 v0.2 единый реестр обещаний S4/S5 (Claude, ветка `claude/hq030-s4-promise-ledger-v02`, 07.12; Refs #15) — ВЫСОКИЙ РИСК (`app.py`, `db/migrations/008`)
+- Новый пакет `promise_ledger/` (хранилище только на дописывание, правила 1–10, маршруты `/s4/*`), миграция `008_promise_ledger.sql` (+ down), регистрация в `app.py`, строки в `docs/ACCESS_MATRIX.md`. pytest SQLite: 1136 passed, 37 skipped; Postgres: 1165 passed, 8 skipped (`docs/handoff/hq030_s4_v02_pytest_*.log`). Пороги runway, #152, #15, секреты, CI не тронуты. Blind QA Gate не пройден — нужен другой ревьюер. Подробно — `docs/handoff/hq030-s4-v02.md`.
+
 ## T-403 шаги 1–2 (FEAT-004, 14.11): формат `detail` журнала просмотров — на согласование Борису (Claude, Refs #114)
 - Только документ `docs/handoff/114_T403_format.md`: как пишется запись сейчас, вариант А (рекомендуется) и Б, вопрос «Принять А?». Код, тесты, схема, права не менялись. pytest: 1091 passed, 8 skipped (`docs/handoff/114_T403_pytest.log`). Шаги 3–5 — после ответа Бориса.
 
