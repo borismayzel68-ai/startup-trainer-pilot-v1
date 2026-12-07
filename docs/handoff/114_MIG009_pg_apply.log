@@ -1,0 +1,29 @@
+apply /tmp/s4_008.sql
+psql:/tmp/s4_008.sql:67: NOTICE:  trigger "promise_ledger_append_only" for relation "promise_ledger" does not exist, skipping
+psql:/tmp/s4_008.sql:70: NOTICE:  trigger "s4_events_append_only" for relation "s4_events" does not exist, skipping
+psql:/tmp/s4_008.sql:73: NOTICE:  trigger "promise_ledger_no_truncate" for relation "promise_ledger" does not exist, skipping
+psql:/tmp/s4_008.sql:76: NOTICE:  trigger "s4_events_no_truncate" for relation "s4_events" does not exist, skipping
+apply db/migrations/009_cabinet_questions.sql
+apply db/migrations/009_cabinet_questions.sql
+psql:db/migrations/009_cabinet_questions.sql:22: NOTICE:  relation "cabinet_questions" already exists, skipping
+psql:db/migrations/009_cabinet_questions.sql:23: NOTICE:  relation "cabinet_questions_scope_idx" already exists, skipping
+                  List of tables
+   Schema    |       Name        | Type  |  Owner  
+-------------+-------------------+-------+---------
+ scratch_mig | cabinet_questions | table | trainer
+ scratch_mig | promise_ledger    | table | trainer
+ scratch_mig | s4_events         | table | trainer
+(3 rows)
+
+-- down 009
+                 List of tables
+   Schema    |      Name      | Type  |  Owner  
+-------------+----------------+-------+---------
+ scratch_mig | promise_ledger | table | trainer
+ scratch_mig | s4_events      | table | trainer
+(2 rows)
+
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table scratch_mig.promise_ledger
+drop cascades to table scratch_mig.s4_events
+drop cascades to function scratch_mig.s4_append_only()
