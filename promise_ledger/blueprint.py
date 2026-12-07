@@ -15,6 +15,7 @@
   POST /s4/promises/<pid>/confirm           подтверждение: другой пользователь, owner/fund_staff, с доказательством
   POST /s4/companies/<cid>/review           проход просрочек: только кандидат MISS
   GET  /s4/companies/<cid>/s5               тот же реестр в форме S5
+HTML-интерфейс поверх этого API — promise_ledger/ui.py (/s4/ui).
 """
 from __future__ import annotations
 
@@ -186,3 +187,5 @@ def init_ledger(app, database_url: str) -> None:
     app.extensions["promise_ledger"] = Ledger(LedgerStore(database_url),
                                               consent_check=consent_check_for(app.extensions))
     app.register_blueprint(bp)
+    from .ui import bp as ui_bp
+    app.register_blueprint(ui_bp)

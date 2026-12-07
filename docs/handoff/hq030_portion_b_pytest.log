@@ -1,0 +1,19 @@
+# Порция B, PostgreSQL+SQLite (HQ018_PG_URL задан)
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/startup-trainer-pilot-v1/startup-trainer-pilot-v1
+plugins: anyio-4.16.0
+collected 20 items
+
+tests/test_hq030_s4_ui.py ......                                         [ 30%]
+tests/test_hq030_s4_s5_http_cycle.py ......                              [ 60%]
+tests/test_hq030_s5_ledger_link.py ........                              [100%]
+
+============================== 20 passed in 1.78s ==============================
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1202 passed, 8 skipped, 1 warning, 35 subtests passed in 36.49s
+# Только SQLite (HQ018_PG_URL не задан)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1170 passed, 40 skipped, 1 warning, 35 subtests passed in 27.79s

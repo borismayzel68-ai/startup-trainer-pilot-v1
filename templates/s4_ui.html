@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}S4 · обещания — Nocvela{% endblock %}
+{% block style %}
+.badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:13px;border:1px solid #bbb;background:#fff}
+.b-fact{background:#e3f5e8;border-color:#7bb88c}.b-claim{background:#fff3cd;border-color:#e0c36a}
+.b-cand{background:#ffe6e0;border-color:#d99}.b-none{color:#666}
+.gate{background:#fff3cd;border:1px solid #e0c36a;padding:10px 14px;border-radius:12px;margin:0 0 16px}
+.unknown{background:#eef;border:1px solid #99c;padding:10px 14px;border-radius:12px;margin:0 0 16px}
+.s4 table{width:100%;border-collapse:collapse}.s4 td,.s4 th{border-top:1px solid #eee;padding:6px;text-align:left;vertical-align:top}
+.s4 input,.s4 select,.s4 textarea,.s4 button{font:inherit;padding:8px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+.s4 textarea{width:100%;min-height:70px}.s4 button{cursor:pointer;background:#111;color:#fff;border:none}
+.s4 .row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.s4 .err{color:#a00;white-space:pre-wrap}
+.s4 details{margin:6px 0}
+{% endblock %}
+{% block content %}
+<main class="s4" id="s4-ui">
+{% if view == "index" %}
+<div class="card">
+<h1>Обещания и отчёты (S4)</h1>
+<p class="muted">Только синтетические данные. Наружу ничего не отправляется.</p>
+{% if companies %}
+<ul id="company-list">{% for c in companies %}<li><a href="/s4/ui/companies/{{ c|urlencode }}">{{ c }}</a></li>{% endfor %}</ul>
+{% else %}
+<p id="empty-companies">Пока нет компаний с записями. Откройте компанию по идентификатору ниже.</p>
+{% endif %}
+<form id="open-company" onsubmit="var v=this.cid.value.trim();if(v){location.href='/s4/ui/companies/'+encodeURIComponent(v);}return false;">
+<div class="row"><input name="cid" maxlength="64" placeholder="SYN-..." aria-label="Идентификатор компании"><button type="submit">Открыть</button></div>
+</form>
+</div>
+{% else %}
+<div class="card">
+<h1>Компания {{ company_id }}</h1>
+<p class="muted">Вы: {{ me }} · {% if is_fund %}аналитик/владелец фонда{% else %}основатель{% endif %}</p>
+<p class="gate" id="human-gate">Human Gate: ничего не отправляется фаундерам или инвесторам. «Открыть основателю» только показывает вопрос в кабинете основателя.</p>
+{% if is_fund %}
+<p class="unknown" id="unknown-risks">Признаки «обещание тезиса» и «пропало из апдейта» реестр не хранит: риски по ним неизвестны, их отсутствие не доказано.</p>
+{% endif %}
+<p id="msg" class="err" role="alert"></p>
+</div>
+
+{% if can_report %}
+<div class="card" id="report-card">
+<h2>Новый отчёт</h2>
+<form id="report-form" data-report="/s4/companies/{{ company_id|urlencode }}/updates">
+<div class="row"><input name="period" required maxlength="64" placeholder="Период, например 2026-Q4" aria-label="Период"></div>
+<textarea name="text" required maxlength="4000" placeholder="Текст отчёта (синтетика)" aria-label="Текст отчёта"></textarea>
+{% for i in range(3) %}
+<div class="row"><input name="p_text_{{ i }}" maxlength="500" placeholder="Обещание {{ i + 1 }}" aria-label="Обещание {{ i + 1 }}"><input name="p_due_{{ i }}" type="date" aria-label="Срок обещания {{ i + 1 }}"></div>
+{% endfor %}
+<button type="submit">Подать отчёт</button>
+</form>
+</div>
+{% endif %}
+
+<div class="card" id="promises-card">
+<h2>Обещания</h2>
+{% if not promises %}<p id="empty-promises">Обещаний пока нет.</p>{% endif %}
+{% for p in promises %}
+<section class="promise" data-promise="{{ p.promise_id }}">
+<h3>{{ p.text }}</h3>
+<p>Срок: {{ p.due }} · статус: <b>{{ p.status }}</b>
+{% if p.evidence_status == "FACT" %}<span class="badge b-fact">FACT (подтверждено {{ p.confirmed_by }})</span>
+{% elif p.evidence_status == "CLAIM" %}<span class="badge b-claim">CLAIM — заявлено, не подтверждено</span>
+{% else %}<span class="badge b-none">без доказательства</span>{% endif %}
+{% if p.status_candidate %}<span class="badge b-cand">кандидат {{ p.status_candidate }}{% if p.status_candidate_source == "overdue" %} (просрочка){% endif %} — не подтверждён</span>{% endif %}
+{% if p.synthetic %}<span class="badge">синтетика</span>{% endif %}</p>
+{% if p.evidence %}<p>Доказательство: {{ p.evidence }}</p>{% endif %}
+{% if p.status not in ("HIT", "MISS", "DROPPED") %}
+<form class="act" data-post="/s4/promises/{{ p.promise_id|urlencode }}/propose">
+<div class="row">
+<select name="status_candidate" aria-label="Кандидат статуса"><option>HIT</option><option>SLIP</option><option>MISS</option><option>DROPPED</option></select>
+<input name="evidence" maxlength="4000" placeholder="Доказательство" aria-label="Доказательство">
+<input name="slip_new_due" type="date" aria-label="Новый срок (для SLIP)">
+<input name="slip_reason" maxlength="500" placeholder="Причина (для SLIP)" aria-label="Причина SLIP">
+<input name="outcome" maxlength="500" placeholder="Кто снял и почему (для DROPPED)" aria-label="Исход DROPPED">
+<button type="submit">Предложить статус</button></div>
+</form>
+{% endif %}
+{% if is_fund and p.status_candidate and p.evidence %}
+{% if p.entered_by|lower == me|lower %}
+<p class="muted confirm-blocked">Подтвердить нельзя: запись внесена этой же учётной записью. Нужен другой аккаунт.</p>
+{% else %}
+<button class="act" data-post="/s4/promises/{{ p.promise_id|urlencode }}/confirm" type="button">Подтвердить (станет FACT)</button>
+{% endif %}
+{% endif %}
+<details><summary>История ревизий ({{ p.history|length }})</summary>
+<table><tr><th>rev</th><th>действие</th><th>статус</th><th>кандидат</th><th>доказательство</th><th>кто</th><th>когда</th></tr>
+{% for h in p.history %}<tr><td>{{ h.rev }}</td><td>{{ h.action }}</td><td>{{ h.status }}</td><td>{{ h.status_candidate or "—" }}</td><td>{{ h.evidence_status }}</td><td>{{ h.entered_by }}{% if h.confirmed_by %} / подтвердил {{ h.confirmed_by }}{% endif %}</td><td>{{ h.recorded_at }}</td></tr>{% endfor %}
+</table></details>
+</section>
+{% endfor %}
+{% if is_fund %}<button class="act" data-post="/s4/companies/{{ company_id|urlencode }}/review" type="button">Проверить просрочки (кандидат MISS)</button>{% endif %}
+</div>
+
+<div class="card" id="reports-card">
+<h2>Отчёты</h2>
+{% if not reports %}<p id="empty-reports">Отчётов пока нет.</p>{% endif %}
+{% for r in reports %}
+<p class="report" data-report-id="{{ r.event_id }}"><b>{{ r.period }}</b> · {{ r.actor }} · {{ r.at }}<br>{{ r.body }}
+{% if is_fund %}{% if r.event_id in received %}<span class="badge">получен фондом</span>{% else %}
+<button class="act" data-post="/s4/updates/{{ r.event_id|urlencode }}/receive" type="button">Отметить получение</button>{% endif %}{% endif %}</p>
+{% endfor %}
+</div>
+
+<div class="card" id="questions-card">
+<h2>{% if is_fund %}Вопросы фонда{% else %}Открытые вопросы{% endif %}</h2>
+{% if is_fund %}
+<form class="act" data-post="/s4/companies/{{ company_id|urlencode }}/questions">
+<textarea name="text" required maxlength="4000" placeholder="Внутренний вопрос основателю (черновик, до release не виден)" aria-label="Текст вопроса"></textarea>
+<button type="submit">Сохранить вопрос</button></form>
+{% endif %}
+{% if not questions %}<p id="empty-questions">{% if is_fund %}Вопросов пока нет.{% else %}Открытых вопросов нет.{% endif %}</p>{% endif %}
+{% for q in questions %}
+<section class="question" data-question="{{ q.event_id }}">
+<p>{{ q.body }} <span class="muted">({{ q.at }})</span>
+{% if is_fund %}{% if q.released %}<span class="badge">открыт основателю</span>{% else %}<span class="badge b-claim">внутренний, основатель не видит</span>{% endif %}{% endif %}</p>
+{% if q.answer %}<p class="answer">Ответ: {{ q.answer.body }} <span class="muted">({{ q.answer.actor }}, {{ q.answer.at }})</span></p>
+{% elif is_founder %}
+<form class="act" data-post="/s4/questions/{{ q.event_id|urlencode }}/answer">
+<textarea name="text" required maxlength="4000" aria-label="Ответ"></textarea><button type="submit">Ответить</button></form>
+{% elif is_fund and not q.released %}
+<button class="act" data-post="/s4/questions/{{ q.event_id|urlencode }}/release" type="button">Открыть основателю в кабинете (без отправки)</button>
+{% elif is_fund %}<p class="muted">Ответа пока нет.</p>{% endif %}
+</section>
+{% endfor %}
+</div>
+{% endif %}
+</main>
+<script>
+(function(){
+var msg=document.getElementById("msg");
+function show(t){if(msg)msg.textContent=t;}
+function send(url,body){
+  fetch(url,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})})
+   .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,s:r.status,j:j};});})
+   .then(function(x){if(x.ok){location.reload();}else{show("Ошибка "+x.s+": "+(x.j.error||x.j.code||"запрос отклонён"));}})
+   .catch(function(){show("Сеть недоступна: действие не выполнено");});
+}
+function fields(form){var o={};Array.prototype.forEach.call(form.elements,function(e){
+  if(e.name&&e.value&&e.value.trim()&&e.type!=="submit"){o[e.name]=e.value.trim();}});return o;}
+Array.prototype.forEach.call(document.querySelectorAll("button[data-post]"),function(b){
+  b.addEventListener("click",function(){send(b.getAttribute("data-post"),{});});});
+Array.prototype.forEach.call(document.querySelectorAll("form[data-post]"),function(f){
+  f.addEventListener("submit",function(ev){ev.preventDefault();
+    var o=fields(f);
+    if(o.status_candidate&&o.status_candidate!=="SLIP"){delete o.slip_new_due;delete o.slip_reason;}
+    if(o.status_candidate&&o.status_candidate!=="DROPPED"){delete o.outcome;}
+    send(f.getAttribute("data-post"),o);});});
+var rf=document.getElementById("report-form");
+if(rf){rf.addEventListener("submit",function(ev){ev.preventDefault();var o=fields(rf),ps=[];
+  for(var i=0;i<3;i++){var t=o["p_text_"+i],d=o["p_due_"+i];if(t||d){ps.push({text:t||"",due:d||""});}}
+  send(rf.getAttribute("data-report"),{period:o.period||"",text:o.text||"",promises:ps});});}
+})();
+</script>
+{% endblock %}
