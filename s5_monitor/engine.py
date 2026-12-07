@@ -86,8 +86,10 @@ def runway_months(metrics: dict, as_of: date) -> Optional[Decimal]:
     net = _dec(cash) - _dec(metrics.get("obligations") or 0)
     months = net / burn_d
     cash_date = metrics.get("cash_date")
-    if isinstance(cash_date, date):
-        months -= Decimal((as_of - cash_date).days) / Decimal(30)
+    # The balance must be dated as of or before the reporting cutoff.
+    if type(cash_date) is not date or cash_date > as_of:
+        return None
+    months -= Decimal((as_of - cash_date).days) / Decimal(30)
     return months
 
 

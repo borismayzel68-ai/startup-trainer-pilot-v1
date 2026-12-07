@@ -1,5 +1,8 @@
 # HANDOFF (индекс)
 
+## PM-01-DEV-006 (07.12) — regression for S5 cash date
+- See `docs/handoff/16.md`. Extracted calculation tests passed after patch; repository CI and independent review required.
+
 Подробный handoff ведётся по задачам в `docs/handoff/<issue>.md`; здесь — только ссылки. При каждом коммите обновляется файл своей задачи (и эта таблица, если появилась новая задача).
 
 ## T-403 шаги 1–2 (FEAT-004, 14.11): формат `detail` журнала просмотров — на согласование Борису (Claude, Refs #114)
