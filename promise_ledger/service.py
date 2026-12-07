@@ -298,6 +298,14 @@ class Ledger:
         today = self.today()
         return [present(r, today) for r in self.store.promises_for(company_id)]
 
+    def readable_synthetic_companies(self, p: Principal) -> list[str]:
+        """Синтетические компании реестра, читаемые этим пользователем. Права считаются до чтения базы:
+        в запрос попадают только id из грантов (или все — при гранте со scope «*»)."""
+        reader = READ_ROLES | {"founder"}
+        if any(r in reader and s == "*" and r != "founder" for r, s in p.grants):
+            return self.store.synthetic_company_ids()
+        return self.store.synthetic_company_ids({s for r, s in p.grants if r in reader and s != "*"})
+
     def promise(self, p: Principal, promise_id: str) -> dict:
         row = self._latest_for(p, promise_id)
         return {**present(row, self.today()), "history": self.store.promise_history(promise_id)}

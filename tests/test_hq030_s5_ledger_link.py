@@ -89,29 +89,95 @@ def _promise(led, pid, eid, **over):
 FOUNDER_ATOM = Principal("f@example.test", (("founder", "SYN-ATOM"),))
 
 
-def _stores(tmp_path):
-    yield "sqlite", LedgerStore("sqlite:///" + str(tmp_path / "atom.db"))
-    if PG_URL:
-        yield "postgres", LedgerStore(PG_URL)
+class _Spy:
+    """Прокси соединения: записывает, какой INSERT выполнен и чем закончился (имя класса исключения)."""
+
+    def __init__(self, conn, log):
+        self._c, self._log = conn, log
+
+    def execute(self, sql, params=()):
+        table = ("s4_events" if "INTO s4_events" in sql
+                 else "promise_ledger" if "INTO promise_ledger" in sql else "other")
+        try:
+            cur = self._c.execute(sql, params)
+        except Exception as exc:
+            self._log.append((table, type(exc).__name__))
+            raise
+        self._log.append((table, "ok"))
+        return cur
+
+    def __getattr__(self, name):
+        return getattr(self._c, name)
 
 
-@pytest.mark.parametrize("failure", ["unique", "not_null"])
-def test_report_rolls_back_on_second_insert_failure(tmp_path, failure):
-    for name, store in _stores(tmp_path):
-        led = Ledger(store, today=lambda: TODAY)
-        eid, a, b = "REP-" + uuid.uuid4().hex[:10], "PRM-" + uuid.uuid4().hex[:10], "PRM-" + uuid.uuid4().hex[:10]
-        first = _promise(led, a, eid)
-        second = {**first} if failure == "unique" else _promise(led, b, eid, due=None)
-        with pytest.raises((Conflict, sqlite3.IntegrityError, Exception)) as exc:
+@pytest.fixture(params=["sqlite", pytest.param("postgres", marks=pytest.mark.skipif(
+    not PG_URL, reason="нет HQ018_PG_URL (в CI задан)"))])
+def db_store(request, tmp_path):
+    """Явная параметризация БД. Postgres: схема из миграций проекта (идемпотентно), как в test_hq030_s4."""
+    if request.param == "sqlite":
+        return request.param, LedgerStore("sqlite:///" + str(tmp_path / "atom.db"))
+    import subprocess
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    subprocess.run([sys.executable, str(root / "scripts" / "hq018_migrate.py")], check=True,
+                   env={**os.environ, "SESSION_DATABASE_URL": PG_URL})
+    return request.param, LedgerStore(PG_URL)
+
+
+def _failing_report(store, first, second, eid):
+    """Запускает append_report под шпионом. Возвращает (исключение, журнал INSERT)."""
+    log: list = []
+    real = store._connect
+    store._connect = lambda: _Spy(real(), log)
+    try:
+        with pytest.raises(Exception) as exc:
             store.append_report(_event(eid), [first, second])
-        assert exc.type is not AssertionError, name
-        assert store.event(eid) is None, name           # событие откатилось
-        assert store.promise_latest(a) is None, name    # и первое обещание тоже
+    finally:
+        store._connect = real
+    return exc.value, log
 
 
-def test_report_commits_together(tmp_path):
-    for name, store in _stores(tmp_path):
-        led = Ledger(store, today=lambda: TODAY)
-        eid, a = "REP-" + uuid.uuid4().hex[:10], "PRM-" + uuid.uuid4().hex[:10]
-        ev, created = store.append_report(_event(eid), [_promise(led, a, eid)])
-        assert ev["event_id"] == eid and created[0]["update_ref"] == eid, name
+def _engine_errors(name):
+    if name == "sqlite":
+        return sqlite3.IntegrityError, sqlite3.IntegrityError
+    import psycopg
+    return psycopg.errors.UniqueViolation, psycopg.errors.NotNullViolation
+
+
+def test_report_rolls_back_on_unique_violation_after_first_insert(db_store):
+    name, store = db_store
+    led = Ledger(store, today=lambda: TODAY)
+    unique_exc, _ = _engine_errors(name)
+    eid, a = "REP-" + uuid.uuid4().hex[:10], "PRM-" + uuid.uuid4().hex[:10]
+    first = _promise(led, a, eid)
+    err, log = _failing_report(store, first, {**first}, eid)      # тот же (promise_id, rev)
+    assert isinstance(err, Conflict) and type(err.__cause__) is unique_exc
+    if name == "sqlite":
+        assert "UNIQUE constraint failed" in str(err.__cause__)
+    # сбой именно на втором обещании: событие и первое обещание уже были вставлены
+    assert log == [("s4_events", "ok"), ("promise_ledger", "ok"), ("promise_ledger", unique_exc.__name__)]
+    assert store.event(eid) is None and store.promise_latest(a) is None     # откатились обе записи
+
+
+def test_report_rolls_back_on_not_null_violation_after_first_insert(db_store):
+    name, store = db_store
+    led = Ledger(store, today=lambda: TODAY)
+    _, null_exc = _engine_errors(name)
+    eid, a, b = ("REP-" + uuid.uuid4().hex[:10], "PRM-" + uuid.uuid4().hex[:10], "PRM-" + uuid.uuid4().hex[:10])
+    first, second = _promise(led, a, eid), _promise(led, b, eid, due=None)
+    err, log = _failing_report(store, first, second, eid)
+    assert type(err) is null_exc                                     # не Conflict: это не уникальность
+    if name == "sqlite":
+        assert "NOT NULL constraint failed: promise_ledger.due" in str(err)
+    assert log == [("s4_events", "ok"), ("promise_ledger", "ok"), ("promise_ledger", null_exc.__name__)]
+    assert store.event(eid) is None
+    assert store.promise_latest(a) is None and store.promise_latest(b) is None
+
+
+def test_report_commits_together(db_store):
+    name, store = db_store
+    led = Ledger(store, today=lambda: TODAY)
+    eid, a = "REP-" + uuid.uuid4().hex[:10], "PRM-" + uuid.uuid4().hex[:10]
+    ev, created = store.append_report(_event(eid), [_promise(led, a, eid)])
+    assert ev["event_id"] == eid and created[0]["update_ref"] == eid, name

@@ -155,6 +155,22 @@ class LedgerStore:
             (company_id,), "all")
         return [_row(PROMISE_COLUMNS, r) for r in rows]
 
+    def synthetic_company_ids(self, scopes=None) -> list[str]:
+        """Компании реестра, у которых ВСЕ строки (обещания и события) синтетические.
+        scopes=None — без ограничения; иначе читаются только перечисленные id (scope до чтения)."""
+        params: tuple = ()
+        where = ""
+        if scopes is not None:
+            scopes = sorted(scopes)
+            if not scopes:
+                return []
+            where = " WHERE company_id IN (" + ", ".join("?" for _ in scopes) + ")"
+            params = tuple(scopes) * 2
+        sql = ("SELECT company_id FROM (SELECT company_id, synthetic FROM promise_ledger" + where +
+               " UNION ALL SELECT company_id, synthetic FROM s4_events" + where + ") u "
+               "GROUP BY company_id HAVING SUM(CASE WHEN synthetic = 1 THEN 0 ELSE 1 END) = 0 ORDER BY company_id")
+        return [r[0] for r in self._exec(sql, params, "all")]
+
     # ------------------------------------------------------------------- отчёт
     def append_report(self, event: dict, promises: list[dict]) -> tuple[dict, list[dict]]:
         """Отчёт и его обещания — одна транзакция: любой сбой откатывает всё (ни события, ни обещаний)."""

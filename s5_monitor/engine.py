@@ -137,9 +137,7 @@ def evaluate(case: dict) -> dict:
     has_thesis = isinstance(thesis, str) and bool(thesis.strip())
     # Признаки thesis_bearing / missing_from_update ledger не хранит. Неизвестный признак не равен «нет»:
     # он помечается явно, и отсутствие риска по нему не считается доказанным.
-    unknown = [{"promise_id": p.get("promise_id"),
-                "fields": [f for f in ("thesis_bearing", "missing_from_update") if p.get(f) is None]}
-               for p in promises if p.get("thesis_bearing") is None or p.get("missing_from_update") is None]
+    unknown = unknown_signals(promises)
     base = {
         "company_id": company_id,
         "unknown_signals": unknown,
@@ -224,4 +222,57 @@ def evaluate(case: dict) -> dict:
         "draft_actions": drafts,
         "human_gate": color == RED or bool(drafts),
         **_attach_hq042(case, company_id),
+    }
+
+
+def unknown_signals(promises: list[dict]) -> list[dict]:
+    return [{"promise_id": p.get("promise_id"),
+             "fields": [f for f in ("thesis_bearing", "missing_from_update") if p.get(f) is None]}
+            for p in promises if p.get("thesis_bearing") is None or p.get("missing_from_update") is None]
+
+
+def promises_summary(promises) -> dict:
+    """Счётчики для экрана. Кандидат MISS считается отдельно и в «подтверждённые» не попадает."""
+    rows = _promise_rows(promises)
+    by_status: dict[str, int] = {}
+    for p in rows:
+        by_status[p["status"]] = by_status.get(p["status"], 0) + 1
+    return {
+        "total": len(rows),
+        "by_status": by_status,
+        "fact": sum(1 for p in rows if p.get("evidence_status") == "FACT"),
+        "claim": sum(1 for p in rows if p.get("evidence_status") == "CLAIM"),
+        "candidate_miss": sum(1 for p in rows if p.get("status_candidate") == "MISS" and p.get("status") != "MISS"),
+    }
+
+
+def evaluate_ledger_only(company_id: str, promises) -> dict:
+    """Компания есть в общем реестре S4, но не в источнике финансов/тезиса S5.
+
+    Финансовых метрик и тезиса у нас нет и мы их не выдумываем: цвет не ставится (UNEVALUATED).
+    Отсутствие риска не доказано. Черновик действий — только для человека (Human Gate)."""
+    if not isinstance(company_id, str) or not company_id.strip():
+        raise Stop("нет company_id")
+    rows = _promise_rows(promises)
+    th = thresholds_of(None)
+    unknown = unknown_signals(rows)
+    return {
+        "company_id": company_id,
+        "synthetic": True,
+        "state": "UNEVALUATED",
+        "color": None,
+        "color_label": None,
+        "runway_months": None,
+        "thresholds": {"runway_red_below": format(th.red_below, "f"), "runway_yellow_upto": format(th.yellow_upto, "f")},
+        "threshold_note": (f"Порог: красный < {th.red_below} мес, жёлтый {th.red_below}–{th.yellow_upto} мес "
+                           f"включительно, зелёный > {th.yellow_upto} мес"),
+        "drivers": [{"code": "no_financial_source", "text": "нет данных о деньгах и тезисе: оценка не выставляется"}],
+        "draft_actions": ["Черновик запроса данных основателю — не отправлен"],
+        "human_gate": True,
+        "sent": False,
+        "dispatched": False,
+        "facts_accepted": [],
+        "facts_rejected": [],
+        "unknown_signals": unknown,
+        "risk_absence_proven": False,
     }
