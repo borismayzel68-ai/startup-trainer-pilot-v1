@@ -57,6 +57,11 @@ owner (Владелец фонда), fund_staff (Сотрудник фонда),
 | `POST /s2/checks` | POST | owner, fund_staff или admin-токен, и только пройденный S6. Нет id → 409. Периметр NEEDS_EVIDENCE → **403 blocked** и запись deny в `audit_log` для всех ролей, включая admin и owner. Исключение — явное решение человека (`s6.human_waiver` в аудит-логе), не поле release в JSON | — | secret |
 | `/s6/gates/<id>/release` | POST | owner | только `*` | — (решение человека о снятии блокировки) |
 | `/s5/today`, `/s5/today/<id>` | GET | owner, fund_staff, investor | любой грант | — (только чтение, синтетика, отправки нет) |
+| `/s4/companies/<cid>/updates` (HQ-030 S4 v0.2) | POST | founder (scope = `cid`), owner | founder — только своя компания | — (отчёт основателя; наружу не уходит) |
+| `/s4/companies/<cid>/promises`, `/thread`, `/s5`, `/s4/promises/<pid>` | GET | owner, fund_staff, investor, founder | founder — своя компания; investor/fund_staff — `cid` или `*` | — (внутренние вопросы до release видит только фонд) |
+| `/s4/companies/<cid>/promises`, `/s4/promises/<pid>/propose` | POST | owner, fund_staff, founder | как выше | — (меняется только `status_candidate`) |
+| `/s4/promises/<pid>/confirm`, `/s4/companies/<cid>/review`, `/questions`, `/s4/updates/<uid>/receive`, `/s4/questions/<qid>/release` | POST | owner, fund_staff (аналитик = fund_staff) | `cid` или `*` | — (FACT только здесь; внёсший не подтверждает; release — Human Gate, `sent=false`) |
+| `/s4/my/questions`, `/s4/questions/<qid>/answer` | GET, POST | founder | только своя компания и только открытые вопросы | — |
 
 Отказ в любом маршруте: без входа — 401 (HTML-GET → redirect `/auth/login`), вошёл, но нет роли/scope или нет CSRF — 403.
 
