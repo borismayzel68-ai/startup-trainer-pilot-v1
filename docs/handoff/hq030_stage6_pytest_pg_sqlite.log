@@ -1,0 +1,4 @@
+=========================== short test summary info ============================
+SKIPPED [7] tests/test_auth.py:231: публичный маршрут
+SKIPPED [1] tests/test_t402_admin_access.py:70: owner: проверяется выше
+1249 passed, 8 skipped, 1 warning, 35 subtests passed in 38.49s

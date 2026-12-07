@@ -1,0 +1,58 @@
+# KABINET-V04-FIX-02 · журнал pytest (07.12.2026, песочница Claude). Синтетика; PostgreSQL 16 локальный, временный.
+# База: 44c225afc3859880341330f96dc47e5ad0c6ba46 (FIX-01). PG: HQ018_PG_URL/KABINET_PG_URL=postgresql://pgtest@127.0.0.1:55432/<db>
+
+## 1. Новые тесты на коде ДО правки (44c225a), SQLite + PostgreSQL
+$ python -m pytest -q tests/test_kabinet_v04_fix02.py
+FAILED tests/test_kabinet_v04_fix02.py::test_concurrent_create_returns_own_id[sqlite]
+FAILED tests/test_kabinet_v04_fix02.py::test_concurrent_create_returns_own_id[postgres]
+FAILED tests/test_kabinet_v04_fix02.py::test_parallel_create_many[sqlite] - a...
+FAILED tests/test_kabinet_v04_fix02.py::test_parallel_create_many[postgres]
+FAILED tests/test_kabinet_v04_fix02.py::test_authority_in_two_orgs_denied_even_if_only_one_matches_project[sqlite]
+FAILED tests/test_kabinet_v04_fix02.py::test_authority_in_two_orgs_denied_even_if_only_one_matches_project[postgres]
+FAILED tests/test_kabinet_v04_fix02.py::test_non_cabinet_role_in_other_org_also_ambiguous[sqlite]
+FAILED tests/test_kabinet_v04_fix02.py::test_non_cabinet_role_in_other_org_also_ambiguous[postgres]
+8 failed, 16 passed in 2.32s
+
+## 2. Новые тесты ПОСЛЕ правки (по одному, SQLite + PostgreSQL)
+$ python -m pytest -v tests/test_kabinet_v04_fix02.py
+tests/test_kabinet_v04_fix02.py::test_concurrent_create_returns_own_id[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_concurrent_create_returns_own_id[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_parallel_create_many[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_parallel_create_many[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_staff_star_no_conflict_allowed[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_staff_star_no_conflict_allowed[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_staff_star_plus_founder_project_conflict[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_staff_star_plus_founder_project_conflict[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_staff_star_plus_founder_star_conflict[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_staff_star_plus_founder_star_conflict[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_founder_star_denied_founder_project_allowed[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_fix01_founder_star_denied_founder_project_allowed[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_authority_in_two_orgs_denied_even_if_only_one_matches_project[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_authority_in_two_orgs_denied_even_if_only_one_matches_project[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_same_grant_invited_in_two_orgs_denied[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_same_grant_invited_in_two_orgs_denied[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_non_cabinet_role_in_other_org_also_ambiguous[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_non_cabinet_role_in_other_org_also_ambiguous[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_unbacked_grant_does_not_borrow_other_grants_org[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_unbacked_grant_does_not_borrow_other_grants_org[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_invite_without_grant_in_other_org_ignored[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_invite_without_grant_in_other_org_ignored[postgres] PASSED
+tests/test_kabinet_v04_fix02.py::test_cross_org_objects_invisible_and_immutable[sqlite] PASSED
+tests/test_kabinet_v04_fix02.py::test_cross_org_objects_invisible_and_immutable[postgres] PASSED
+
+## 3. Целевые (v04 + fix02), 3 прогона подряд
+$ python -m pytest -q tests/test_kabinet_v04_fix02.py tests/test_kabinet_v04.py
+41 passed in 1.93s
+41 passed in 2.06s
+41 passed in 2.18s
+
+## 4. Полный pytest с PostgreSQL-тестами (HQ018_PG_URL задан)
+до правки (44c225a):  1139 passed, 8 skipped, 1 warning, 35 subtests passed in 36.04s
+после правки:
+SKIPPED [7] tests/test_auth.py:231: публичный маршрут
+SKIPPED [1] tests/test_t402_admin_access.py:70: owner: проверяется выше
+1163 passed, 8 skipped, 1 warning, 35 subtests passed in 37.52s
+
+## 5. Полный pytest без HQ018_PG_URL (29 PG-тестов репозитория пропущены; новые PG-тесты FIX-02 шли через KABINET_PG_URL)
+до правки (44c225a):  1111 passed, 36 skipped, 1 warning, 35 subtests passed in 33.55s
+после правки:         1135 passed, 36 skipped, 1 warning, 35 subtests passed in 32.38s

@@ -7,6 +7,33 @@
 
 Подробный handoff ведётся по задачам в `docs/handoff/<issue>.md`; здесь — только ссылки. При каждом коммите обновляется файл своей задачи (и эта таблица, если появилась новая задача).
 
+## HQ-030 порция B: S4-UI-MVP (Claude, ветка `claude/issue-15-20261207-1120` поверх порции A, 07.12; Refs #15) — ВЫСОКИЙ РИСК (`promise_ledger/`, `templates/`)
+- Новые адреса `GET /s4/ui` и `GET /s4/ui/companies/<cid>` (`promise_ledger/ui.py`, `templates/s4_ui.html`, extends `base.html`). Чтение — через `Ledger` под Principal из сессии; действия — запросы страницы к существующему JSON-API `/s4/*` с CSRF-заголовком `X-CSRF-Token` из `base.html` (как в auth.py). Второго реестра, новой роли и миграций нет; owner/fund_staff, 008 и Human Gate сохранены. Роли UI: owner, fund_staff, founder (investor/expert — 403).
+- Основатель: отчёт с обещаниями, предложить статус с доказательством (CLAIM), история ревизий, только открытые ему вопросы и ответ. Аналитик: просмотр, «Подтвердить» (другим аккаунтом; своя запись — кнопки нет, API даёт 403 same_account), вопрос, «Открыть основателю» (release; ничего не отправляется), отметка получения, проверка просрочек.
+- Отдельно показано: CLAIM / FACT, кандидат MISS (в т.ч. «просрочка»), «риски по thesis_bearing/missing_from_update неизвестны», пустые состояния, ошибка 403/401/503 (без текста исключений и чужих id). Текст пользователя — автоэкранирование Jinja; тест на `<script>`.
+- Тесты `tests/test_hq030_s4_ui.py` (реальные разные сессии, отрицательные права, CSRF, escaping, 503). Логи: `docs/handoff/hq030_portion_b_pytest.log` (PG+SQLite: 1202 passed, 8 skipped; только SQLite: 1170 passed, 40 skipped).
+- НЕ проверено: JS страницы в браузере (browser test недоступен — готовность UI не заявляется); в меню шапки (`shell_menu.py`) ссылки на `/s4/ui` не добавлены (нужна правка ACCESS_MATRIX/#114); стенд, миграция 008 на стенде. Самоприёмки нет. Откат: `git revert` коммита.
+
+## HQ-030 порция A: компании из ledger в S5, неполнота оценки, точные rollback-тесты (Claude, ветка `claude/issue-15-20261207-1120` поверх `d0fc8fe`, 07.12; Refs #15) — ВЫСОКИЙ РИСК (`promise_ledger/`, `s5_monitor/`)
+- S5 `/s5/today` показывает не только шесть COMPANIES, но и синтетические компании из общего ledger (`LedgerStore.synthetic_company_ids`): права считаются до чтения (в SQL идут только id из грантов пользователя, при `*` — все), несинтетические компании не листятся, чужие id в ответ не попадают. Для такой компании финансов и тезиса нет и они не выдумываются: `state=UNEVALUATED`, цвет не ставится, показывается сводка обещаний (`promises_summary`: FACT / CLAIM / кандидат MISS отдельно).
+- Новое поле `assessment {complete, gaps, note}` отдельно от цвета. Пробелы: `ledger_denied`, `ledger_unavailable`, `thesis_bearing_unknown`, `missing_from_update_unknown`, `financial_or_thesis_data_absent`. Границы D68 не менялись. При `ledger_denied`/`ledger_unavailable` GREEN не выставляется (UNEVALUATED); RED/YELLOW сохраняются с пометкой. Сбой базы отличается от отказа по правам (`registry_status`: ok / denied / unavailable / not_connected; деталь компании из ledger при сбое — 503 без текста исключения).
+- Кандидат MISS в FACT не превращается (подтверждение — только `/s4/.../confirm` другим owner/fund_staff).
+- Rollback-тесты: явная параметризация sqlite/postgres, шпион над соединением доказывает порядок INSERT (событие ok, первое обещание ok, второе — ошибка), точные исключения (sqlite3.IntegrityError / psycopg UniqueViolation / NotNullViolation), обе записи отсутствуют после отката. Postgres: схема из `scripts/hq018_migrate.py` (идемпотентно).
+- Новый HTTP-цикл `tests/test_hq030_s4_s5_http_cycle.py`: create/propose/confirm → S5 list/detail на SYN-S4-NEW1, самоподтверждение, чужой scope, недоступный ledger.
+- Логи: `docs/handoff/hq030_portion_a_pytest.log` (PG+SQLite: 1194 passed, 8 skipped; только SQLite: 1162 passed, 40 skipped). Не проверялось: стенд, миграция 008 на стенде. Самоприёмки нет, нужна независимая приёмка. Откат: `git revert` коммита.
+
+## HQ-030: связка S5 с общим ledger, D68 9/12, атомарный отчёт (Claude, ветка `claude/issue-15-20261207-1033` поверх `78e7538`, 07.12; Refs #15, #155) — ВЫСОКИЙ РИСК (`promise_ledger/`, `s5_monitor/`)
+- S5 `/s5/today[/<id>]` берёт обещания из общего ledger под правами пользователя (`promises_source: ledger`; без ledger — синтетический срез, `synthetic_fixture`). Доступ #151 (SHA `06268b1`, cherry-pick `d6d6073`+`06268b1`) сохранён. Второй таблицы нет.
+- D68: движок S5 использует `portfolio/rag.py` (красный <9, жёлтый 9–12 включительно, зелёный >12); default 6/9 удалён. Ключ `runway_yellow_below` принимается как синоним `runway_yellow_upto`. Синтетические данные не менялись: цвета SYN-S5-03 и -05 теперь RED (были YELLOW), SYN-S5-06 — YELLOW (был GREEN); тесты обновлены с комментариями.
+- `thesis_bearing`/`missing_from_update` ledger не хранит: в ответе `unknown_signals` и `risk_absence_proven: false`, отсутствие риска не считается доказанным. Цвет из-за этого не меняется (решение исполнителя, обратимо).
+- Отчёт и обещания пишутся одной транзакцией (`LedgerStore.append_report`); тесты отката на SQLite и PostgreSQL. Роли owner/fund_staff, 008/009, PR #154 не тронуты. Лог: `docs/handoff/hq030_s5_link_pytest.log`. Не проверено: стенд, миграция 008 на стенде, конфликт 008 с #114 (только смотрел), правовая достаточность consent_ref. Самоприёмки нет.
+
+## HQ-030 каноническая ветка `feat/hq-030-s4-investor-update` (Claude, 07.12; Refs #15)
+- Ветка создана от `claude/hq030-s4-promise-ledger-v02` (`031745d`, PR #154) без изменений кода; пороги runway не менялись (красный <9, жёлтый 9–12, Д-68), значение <6 из старого issue не вводилось — нужно решение владельца. Соответствие всей S4 v0.2 НЕ заявляется: спецификация Drive недоступна. pytest: см. `docs/handoff/hq030_canonical_pytest.log`. Приёмка — не автор.
+
+## HQ-030 / PM-01-DEV-006 · S4 v0.2 единый реестр обещаний S4/S5 (Claude, ветка `claude/hq030-s4-promise-ledger-v02`, 07.12; Refs #15) — ВЫСОКИЙ РИСК (`app.py`, `db/migrations/008`)
+- Новый пакет `promise_ledger/` (хранилище только на дописывание, правила 1–10, маршруты `/s4/*`), миграция `008_promise_ledger.sql` (+ down), регистрация в `app.py`, строки в `docs/ACCESS_MATRIX.md`. pytest SQLite: 1136 passed, 37 skipped; Postgres: 1165 passed, 8 skipped (`docs/handoff/hq030_s4_v02_pytest_*.log`). Пороги runway, #152, #15, секреты, CI не тронуты. Blind QA Gate не пройден — нужен другой ревьюер. Подробно — `docs/handoff/hq030-s4-v02.md`.
+
 ## T-403 шаги 1–2 (FEAT-004, 14.11): формат `detail` журнала просмотров — на согласование Борису (Claude, Refs #114)
 - Только документ `docs/handoff/114_T403_format.md`: как пишется запись сейчас, вариант А (рекомендуется) и Б, вопрос «Принять А?». Код, тесты, схема, права не менялись. pytest: 1091 passed, 8 skipped (`docs/handoff/114_T403_pytest.log`). Шаги 3–5 — после ответа Бориса.
 
@@ -399,3 +426,27 @@
 - `intake.js` `clausesOf`: замена `'$1.$2'` → функция без `$`. Таблица перевода подсказок: плейсхолдеры `$1`/`$2` → `%1`/`%2`, подстановка через функцию-замену. Вывод RU/EN/DE прежний. Других `$`+цифра вне маркеров в app/ и preview/ нет (grep).
 - `preview/` синхронизирован (`apply_ta_fixes.py --check` чист). selfcheck 55/55, pytest 1116 passed, 8 skipped. `forbid_b15.py` в репо нет — не запускался. Merge и deploy нет.
 - Правка К4 поверх a8db51c (Claude, 29.11): «У нас один продукт. В штате пять инженеров» давало ложную подсказку «Команда» (после «нас один» шло любое слово) — теперь «один» должен стоять в конце фразы или перед названием человека; добавлена фраза «в штате нет / нет сотрудников». Пять новых случаев в `semantic_rules_selfcheck.js` (60/60), e2e 48/48.
+
+## KABINET-V04-FIX-02 (07.12, #114) — Claude, ветка claude/issue-114-20261206-1904
+- `cabinet_project/blueprint.py`: ID созданного вопроса берётся из самой вставки (PG `RETURNING id`, SQLite `lastrowid`), а не `max(id)`; организация — только из приглашений, подтверждающих действующие гранты; полномочия в >1 организации → 403 `tenant_ambiguous`. FIX-01 сохранён. Тесты `tests/test_kabinet_v04_fix02.py` (12 × SQLite/PostgreSQL). pytest с PG: 1139 → 1163 passed, 8 skipped (`docs/handoff/114_KABINET_FIX02_pytest.log`). HOLD полной tenant-изоляции не снят.
+
+## KABINET v0.4 (06.12, #114, этап 6/8) — Claude, ветка claude/issue-114-20261206-1904
+- Двусторонний обмен вопрос↔ответ: `cabinet_project/`, миграция 008 (+down), шаблон из эталона v0.3.6 (SHA сверен), ACCESS_MATRIX, tenant из приглашения (HOLD по полной изоляции: role_grants без tenant). pytest 1116 → 1139 passed, 8 skipped; браузерный E2E 9/9 (локально). Postgres/стенд не проверялись. Подробности: docs/handoff/114_KABINET_V04.md.
+
+## 07.12.2026 · #114 · MIG-RENUM: 008_cabinet_questions → 009 (Refs #114)
+Кабинет v0.4: миграция и down перенумерованы в 009 (S4 PR #155 сохраняет 008_promise_ledger). Обновлены auth_store.py (MIGRATION_009), тесты. Логика, OAuth, права не тронуты. migration_guard: additive-only; pytest 1151 passed / 20 skipped; 008(S4)+009 на одноразовой схеме Postgres применены, повтор идемпотентен, down 009 снят (docs/handoff/114_MIG009_pg_apply.log). БЛОКЕР РЕЛИЗА: применение 008_cabinet_questions на стенде/боевой БД неизвестно (доступа нет); если оно применялось, нужна ручная сверка/переименование таблицы не требуется (имя таблицы то же), но реестр версий стенда проверить. После мержа обоих PR в tests/test_mig005_fund_view.py EXPECTED должен содержать обе 008_promise_ledger и 009_cabinet_questions. Не мержено, не деплоено.
+
+## 07.12.2026 · HQ-030 этап 6: интеграционная проверка (Refs #15, #114) — Claude, ветка claude/issue-15-20261207-1137
+- Состав: master + `2129c49` (S4/S5/UI, #155) + `3db06e0` (кабинет 009, #114), обе истории сохранены (merge-коммиты). Конфликты: (1) `s5_monitor/blueprint.py` — взята сторона 2129c49 целиком (связка с ledger; `_actor` из #151 сохранён), (2) `tests/test_mig005_fund_view.py` — EXPECTED = 001…007, 008_promise_ledger, 009_cabinet_questions. Других конфликтов нет.
+- Миграции 001–009 на пустой синтетической PostgreSQL: применены, повтор идемпотентен, down 009/008 и повторный up — OK (`hq030_stage6_migrations_pg.log`).
+- Полный pytest с PostgreSQL (HQ018_PG_URL и KABINET_PG_URL на тот же тестовый сервер): 1249 passed, 8 skipped. Только SQLite: 1205 passed, 52 skipped (пропуски — тесты PostgreSQL). Лог: `hq030_stage6_pytest_pg_sqlite.log`.
+- Реальный браузер (Chromium 158 + Playwright, скрипт `hq030_stage6_browser_e2e.py`, лог `hq030_stage6_browser.log`): три независимые сессии + investor; отчёт→CLAIM→FACT→S5, вопрос→release→ответ, CSRF (без токена/неверный → 403), XSS (текст, не исполняется), чужой scope и investor → 403, внешних хостов нет. 28 из 32 проверок PASS; 4 FAIL — пункт меню: ссылки на `/s4/ui` в шапке нет ни у одной роли (права не расширялись, `shell_menu.py`/ACCESS_MATRIX не трогал).
+- Ограничения прогона: сессии выданы подписанным cookie приложения для синтетических пользователей (реальный Google OAuth не проходился); сервер — локальный, SQLite для ledger и auth. Prod-PostgreSQL через браузер не проверялся.
+- Блокеры кабинета НЕ сняты: (1) полная tenant-изоляция — HOLD, role_grants без tenant (в тестах — только регрессия FIX-02); (2) неизвестно, применялась ли на стенде старая 008_cabinet_questions — реестр версий стенда проверить вручную. Стенд недоступен.
+- Не делалось: merge, deploy, правки master/#155/workflow/секретов. /code-review и /security-review не запускались; независимая приёмка обязательна.
+
+## HQ-030 G6-06: ссылка /s4/ui в меню (Refs #15, #114) — 07.12.2026
+- База строго d12507b. Изменения: `shell_menu.py` (пункт «Реестр обещаний (S4)» для owner/fund_staff/founder, любой грант), `docs/ACCESS_MATRIX.md` (строка GET /s4/ui), тесты `test_t203_role_menu.py` (ожидаемое меню + роль×/s4/ui), `test_t202_role_route_matrix.py` (строка маршрута), `docs/handoff/hq030_stage6_browser_e2e.py` (menu-проверки: owner `w`, expert `x`, buyer `b`; `o` = founder другой компании).
+- Серверные права, auth, роли, миграции, секреты, workflow не менялись.
+- Логи: `hq030_g6_06_browser.log` (Chromium/Playwright, SQLite: 42 проверки, 0 FAIL, 28 исходных сохранены), `hq030_g6_06_pytest_*.log`.
+- DATA GAP: браузер на PostgreSQL не запускался; OAuth не проходился; tenant-изоляция (#114) и реестр миграций стенда не проверялись.

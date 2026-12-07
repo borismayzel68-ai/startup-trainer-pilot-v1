@@ -1,0 +1,4 @@
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1224 passed, 52 skipped, 1 warning, 35 subtests passed in 39.40s

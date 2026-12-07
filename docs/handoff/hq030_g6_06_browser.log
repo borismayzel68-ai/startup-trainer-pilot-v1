@@ -1,0 +1,90 @@
+S1 CONFIG: S1_TILDA_WEBHOOK_KEY is empty — webhook would accept anyone
+S1 CONFIG: S1_ADMIN_TOKEN missing or shorter than 24 chars
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET /auth/me HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 11:53:41] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+PASS menu[f:founder]: link to /s4/ui present count=1
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET /s4/ui HTTP/1.1" 200 -
+PASS menu[f:founder]: click opens /s4/ui with HTTP 200 status=200 url=http://localhost:5055/s4/ui
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET / HTTP/1.1" 200 -
+PASS menu[a:fund_staff]: link to /s4/ui present count=1
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET /s4/ui HTTP/1.1" 200 -
+PASS menu[a:fund_staff]: click opens /s4/ui with HTTP 200 status=200 url=http://localhost:5055/s4/ui
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET /auth/me HTTP/1.1" 200 -
+PASS menu[o:founder]: link to /s4/ui present count=1
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET /s4/ui HTTP/1.1" 200 -
+PASS menu[o:founder]: click opens /s4/ui with HTTP 200 status=200 url=http://localhost:5055/s4/ui
+127.0.0.1 - - [07/Dec/2026 11:53:41] "GET / HTTP/1.1" 200 -
+PASS menu[i:investor]: no link to /s4/ui count=0
+127.0.0.1 - - [07/Dec/2026 11:53:42] "[31m[1mGET /s4/ui HTTP/1.1[0m" 403 -
+PASS menu[i:investor]: direct /s4/ui -> 403 status=403
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET /auth/me HTTP/1.1" 200 -
+PASS menu[w:owner]: link to /s4/ui present count=1
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET /s4/ui HTTP/1.1" 200 -
+PASS menu[w:owner]: click opens /s4/ui with HTTP 200 status=200 url=http://localhost:5055/s4/ui
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET / HTTP/1.1" 200 -
+PASS menu[x:expert]: no link to /s4/ui count=0
+127.0.0.1 - - [07/Dec/2026 11:53:42] "[31m[1mGET /s4/ui HTTP/1.1[0m" 403 -
+PASS menu[x:expert]: direct /s4/ui -> 403 status=403
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET / HTTP/1.1" 200 -
+PASS menu[b:buyer]: no link to /s4/ui count=0
+127.0.0.1 - - [07/Dec/2026 11:53:42] "[31m[1mGET /s4/ui HTTP/1.1[0m" 403 -
+PASS menu[b:buyer]: direct /s4/ui -> 403 status=403
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS founder page loads 
+PASS founder: empty state 
+PASS founder: no analyst-only unknown-risk block 
+127.0.0.1 - - [07/Dec/2026 11:53:42] "[35m[1mPOST /s4/companies/SYN-E2E-001/updates HTTP/1.1[0m" 201 -
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS founder: promise shown after report (no evidence) 
+PASS XSS: payload shown as text, not executed 
+127.0.0.1 - - [07/Dec/2026 11:53:42] "[35m[1mPOST /s4/promises/PRM-79ef6bb097fd/propose HTTP/1.1[0m" 201 -
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS founder: CLAIM after propose, not FACT Promise <img src=x onerror=window.__xss=1>
+
+Срок: 2026-12-31 · статус: OPEN CLAIM — заявлено, не подтверждено кандидат H
+PASS founder: no confirm button 
+127.0.0.1 - - [07/Dec/2026 11:53:42] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS analyst: sees unknown-risk block 
+PASS analyst: sees CLAIM + confirm button 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s5/today/SYN-E2E-001 HTTP/1.1" 200 -
+PASS S5 before confirm: no FACT {"by_status": {"OPEN": 1}, "candidate_miss": 0, "claim": 1, "fact": 0, "total": 1}
+127.0.0.1 - - [07/Dec/2026 11:53:43] "[35m[1mPOST /s4/promises/PRM-79ef6bb097fd/confirm HTTP/1.1[0m" 201 -
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS analyst: FACT badge after confirm 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s5/today/SYN-E2E-001 HTTP/1.1" 200 -
+PASS S5 after confirm: FACT visible {"by_status": {"HIT": 1}, "candidate_miss": 0, "claim": 0, "fact": 1, "total": 1}
+PASS S5: sent=false / human gate sent=False gate=True
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS founder sees FACT after reload 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "[35m[1mPOST /s4/companies/SYN-E2E-001/questions HTTP/1.1[0m" 201 -
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS analyst: question saved as internal 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS founder: unreleased question hidden 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "[35m[1mPOST /s4/questions/QUE-1e752cf5bbb6/release HTTP/1.1[0m" 201 -
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS analyst: released badge 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS founder: question visible after release, XSS inert 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "[35m[1mPOST /s4/questions/QUE-1e752cf5bbb6/answer HTTP/1.1[0m" 201 -
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 11:53:43] "GET /s4/ui/companies/SYN-E2E-001 HTTP/1.1" 200 -
+PASS analyst sees answer 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "[31m[1mPOST /s4/promises/PRM-79ef6bb097fd/propose HTTP/1.1[0m" 403 -
+PASS CSRF: no token -> 403 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "[31m[1mPOST /s4/promises/PRM-79ef6bb097fd/propose HTTP/1.1[0m" 403 -
+PASS CSRF: wrong token -> 403 
+127.0.0.1 - - [07/Dec/2026 11:53:43] "[31m[1mGET /s4/ui/companies/SYN-E2E-001 HTTP/1.1[0m" 403 -
+PASS outsider founder: company page 403 status=403
+PASS outsider founder: no company data leaked 
+127.0.0.1 - - [07/Dec/2026 11:53:44] "[31m[1mGET /s4/ui/companies/SYN-E2E-001 HTTP/1.1[0m" 403 -
+PASS investor: company page 403 status=403
+PASS investor: no company data leaked 
+127.0.0.1 - - [07/Dec/2026 11:53:44] "[31m[1mGET /s5/today/SYN-E2E-001 HTTP/1.1[0m" 403 -
+PASS outsider founder: S5 detail 403 status=403
+PASS no external hosts contacted by browser ['localhost:5055']
+PASS no unexpected JS dialogs []
+SUMMARY: 42 checks, 0 failed

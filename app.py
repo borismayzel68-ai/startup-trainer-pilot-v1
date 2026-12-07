@@ -100,9 +100,16 @@ app.register_blueprint(portfolio_bp)
 # FEAT-001 T-003 (#114): админка пользователей и «Данные» (/admin/*), только owner; приглашения/блокировка — auth (T-002).
 from admin_users.blueprint import bp as admin_users_bp  # noqa: E402
 app.register_blueprint(admin_users_bp)
+
+from cabinet_project.blueprint import bp as cabinet_project_bp  # noqa: E402  (KABINET v0.4)
+app.register_blueprint(cabinet_project_bp)
 # HQ-031 (#16): светофор S5 по форме HQ-030, только чтение синтетики (/s5/today). Таблиц не добавляет.
 from s5_monitor.blueprint import bp as s5_bp  # noqa: E402
 app.register_blueprint(s5_bp)
+
+# HQ-030 / PM-01-DEV-006 · S4 v0.2: единый реестр обещаний S4/S5 (только дописывание) и «отчёт → вопрос → ответ».
+from promise_ledger.blueprint import init_ledger  # noqa: E402
+init_ledger(app, SESSION_DATABASE_URL)
 # 152-ФЗ: страница согласия (/consent) до входа. Чекбокс не отмечен; без него заявка и вход инвестора не принимаются.
 app.register_blueprint(consent_bp)
 ALLOWED_STATUS = {"fact","hypothesis","missing","weak"}

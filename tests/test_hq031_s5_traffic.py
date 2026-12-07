@@ -23,10 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 EXPECTED = {
     "SYN-S5-01": GREEN,
     "SYN-S5-02": RED,
-    "SYN-S5-03": YELLOW,
+    "SYN-S5-03": RED,     # runway 7,5 < 9: при default 6/9 был жёлтым; данные не менялись (D68)
     "SYN-S5-04": RED,
-    "SYN-S5-05": YELLOW,
-    "SYN-S5-06": GREEN,
+    "SYN-S5-05": RED,     # runway 7,5 < 9: при default 6/9 был жёлтым
+    "SYN-S5-06": YELLOW,  # runway 9,0 — граница жёлтого включительно; при default 6/9 был зелёным
 }
 
 
@@ -47,20 +47,23 @@ def _bare(**kw):
 
 
 def test_c_no_new_ledger_tables():
-    names = []
+    """S5 второго реестра не заводит. С HQ-030 S4 v0.2 (PM-01-DEV-006) реестр один: promise_ledger
+    из 008_promise_ledger.sql; других таблиц с ledger/promise в миграциях нет."""
+    tables = {}
     for path in (ROOT / "db" / "migrations").glob("*.sql"):
         for line in path.read_text(encoding="utf-8").splitlines():
-            if "CREATE TABLE" in line.upper():
-                names.append(line)
-    blob = "\n".join(names).lower()
-    assert "ledger" not in blob and "promise" not in blob
+            if "CREATE TABLE" in line.upper() and ("ledger" in line.lower() or "promise" in line.lower()):
+                tables.setdefault(path.name, []).append(line.strip())
+    assert tables == {"008_promise_ledger.sql": ["CREATE TABLE IF NOT EXISTS promise_ledger ("]}
     for path in (ROOT / "s5_monitor").glob("*.py"):
         text = path.read_text(encoding="utf-8")
         assert "CREATE TABLE" not in text.upper()
-        assert "promise_ledger" not in text
+        # S5 читает общий реестр только через сервис S4 (импорт модуля), собственного SQL нет
+        for sql in ("INSERT ", "SELECT ", "UPDATE ", "DELETE ", "sqlite3", "psycopg"):
+            assert sql not in text, (path.name, sql)
     assert "promise_id" in PROMISE_FIELDS
     assert not list((ROOT / "s5_monitor").glob("*.sql"))
-    assert not list((ROOT / "db" / "migrations").glob("*ledger*"))
+    assert [p.name for p in (ROOT / "db" / "migrations").glob("*ledger*")] == ["008_promise_ledger.sql"]
 
 
 def test_e_fact_without_verified_by_rejected():
@@ -83,16 +86,17 @@ def test_f_six_companies_red_yellow_green():
     assert {cid: row["color"] for cid, row in got.items()} == EXPECTED
     assert {row["color_label"] for row in got.values()} == {"красный", "жёлтый", "зелёный"}
     for row in got.values():
-        assert row["thresholds"] == {"runway_red_below": "6", "runway_yellow_below": "9"}
-        assert "6" in row["threshold_note"] and "9" in row["threshold_note"]
+        assert row["thresholds"] == {"runway_red_below": "9", "runway_yellow_upto": "12"}
+        assert "9" in row["threshold_note"] and "12" in row["threshold_note"]
         assert row["synthetic"] is True
     assert got["SYN-S5-01"]["runway_months"] == "19.5"
     assert got["SYN-S5-06"]["runway_months"] == "9.0"
     assert any(d["code"] == "repeat_miss" for d in got["SYN-S5-02"]["drivers"])
-    assert any(d["code"] == "promise_missing" for d in got["SYN-S5-03"]["drivers"])
+    assert any(d["code"] == "runway" for d in got["SYN-S5-03"]["drivers"])
 
 
-@pytest.mark.parametrize("runway,color", [("5.9", RED), ("6", YELLOW), ("8.9", YELLOW), ("9", GREEN), ("9.1", GREEN)])
+@pytest.mark.parametrize("runway,color", [("8.9", RED), ("9", YELLOW), ("12", YELLOW), ("12.1", GREEN),
+                                          ("5.9", RED), ("6", RED), ("20", GREEN)])
 def test_f_default_thresholds(runway, color):
     out = evaluate(_bare(metrics={"cash": runway, "cash_date": AS_OF, "regular_burn": 1, "obligations": 0,
                                   "last_update": AS_OF}))
@@ -100,7 +104,7 @@ def test_f_default_thresholds(runway, color):
 
 
 def test_f_investor_threshold_and_range():
-    custom = {"runway_red_below": 8, "runway_yellow_below": 14}
+    custom = {"runway_red_below": 8, "runway_yellow_upto": 14}
     assert evaluate(_bare(thresholds=custom, metrics={"cash": 7, "cash_date": AS_OF, "regular_burn": 1,
                                                       "obligations": 0, "last_update": AS_OF}))["color"] == RED
     mid = evaluate(_bare(thresholds=custom, metrics={"cash": 10, "cash_date": AS_OF, "regular_burn": 1,
@@ -108,9 +112,9 @@ def test_f_investor_threshold_and_range():
     assert mid["color"] == YELLOW and mid["thresholds"]["runway_red_below"] == "8"
     assert evaluate(_bare(thresholds=custom, metrics={"cash": 15, "cash_date": AS_OF, "regular_burn": 1,
                                                       "obligations": 0, "last_update": AS_OF}))["color"] == GREEN
-    for bad in ({"runway_red_below": 5, "runway_yellow_below": 9},
-                {"runway_red_below": 6, "runway_yellow_below": 19},
-                {"runway_red_below": 12, "runway_yellow_below": 12}):
+    for bad in ({"runway_red_below": 5, "runway_yellow_upto": 12},
+                {"runway_red_below": 6, "runway_yellow_upto": 19},
+                {"runway_red_below": 12, "runway_yellow_upto": 12}):
         with pytest.raises(InvalidThresholds):
             evaluate(_bare(thresholds=bad))
 
@@ -188,3 +192,22 @@ def test_today_endpoint_is_read_only(monkeypatch):
         assert "sent" in json.dumps(body)
     finally:
         appmod.app.config["AUTH_ENFORCED"] = previous
+
+
+def test_d68_legacy_key_and_single_logic():
+    """Прежний ключ runway_yellow_below — синоним верхней границы жёлтого; устаревший default 6 не действует."""
+    legacy = {"runway_red_below": 8, "runway_yellow_below": 14}
+    m = {"cash": 14, "cash_date": AS_OF, "regular_burn": 1, "obligations": 0, "last_update": AS_OF}
+    assert evaluate(_bare(thresholds=legacy, metrics=m))["color"] == YELLOW  # 14 включительно
+    out = evaluate(_bare())
+    assert out["thresholds"] == {"runway_red_below": "9", "runway_yellow_upto": "12"}
+    import s5_monitor.engine as eng
+    assert not hasattr(eng, "DEFAULT_RED") and not hasattr(eng, "DEFAULT_YELLOW")
+
+
+def test_unknown_signals_are_marked_not_assumed_absent():
+    row = _bare(promises=[{"promise_id": "P1", "text": "t", "status": "HIT", "evidence": "SYN"}])
+    out = evaluate(row)
+    assert out["risk_absence_proven"] is False
+    assert out["unknown_signals"] == [{"promise_id": "P1", "fields": ["thesis_bearing", "missing_from_update"]}]
+    assert evaluate(COMPANIES[0])["risk_absence_proven"] is True

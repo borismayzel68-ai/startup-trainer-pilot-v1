@@ -1,0 +1,8 @@
+# pytest, ветка claude/issue-15-20261207-1033 поверх 78e7538 (PostgreSQL по HQ018_PG_URL, TCP localhost)
+## python -m pytest -q
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1185 passed, 8 skipped, 1 warning, 35 subtests passed in 41.70s
+## целевые: s5_ledger_link, s4_promise_ledger, hq031_s5_traffic, pm006_s5_scope
+......................................................................   [100%]
+70 passed in 2.14s
