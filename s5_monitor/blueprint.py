@@ -4,9 +4,11 @@
 """
 from __future__ import annotations
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, current_app, jsonify
 
 import auth
+from portfolio.access import Actor, can_list, can_view
+from portfolio.blueprint import actor_from_user
 
 from .engine import RED, YELLOW, evaluate
 from .synthetic import COMPANIES
@@ -30,10 +32,20 @@ def _noindex(resp):
     return resp
 
 
+def _actor():
+    # Preserve the explicitly disabled authentication mode only in tests.
+    if current_app.testing and not current_app.config.get("AUTH_ENFORCED", True):
+        return Actor("owner")
+    return actor_from_user(auth.current_user())
+
+
 @bp.get("/today")
 @auth.require_role(READERS)
 def today():
-    rows = [_public(evaluate(c)) for c in COMPANIES]
+    actor = _actor()
+    if not can_list(actor):
+        return jsonify({"error": "forbidden"}), 403
+    rows = [_public(evaluate(c)) for c in COMPANIES if can_view(actor, c["company_id"])]
     rows.sort(key=lambda r: _ORDER.get(r.get("color"), 9))
     return jsonify({"synthetic": True, "sent": False, "companies": rows})
 
@@ -41,6 +53,8 @@ def today():
 @bp.get("/today/<company_id>")
 @auth.require_role(READERS)
 def one(company_id):
+    if not can_view(_actor(), company_id):
+        return jsonify({"error": "forbidden"}), 403
     case = next((c for c in COMPANIES if c["company_id"] == company_id), None)
     if case is None:
         return jsonify({"error": "not found"}), 404
