@@ -66,6 +66,7 @@ owner (Владелец фонда), fund_staff (Сотрудник фонда),
 | `/s4/companies/<cid>/promises`, `/thread`, `/s5`, `/s4/promises/<pid>` | GET | owner, fund_staff, investor, founder | founder — своя компания; investor/fund_staff — `cid` или `*` | — (внутренние вопросы до release видит только фонд) |
 | `/s4/companies/<cid>/promises`, `/s4/promises/<pid>/propose` | POST | owner, fund_staff, founder | как выше | — (меняется только `status_candidate`) |
 | `/s4/promises/<pid>/confirm`, `/s4/companies/<cid>/review`, `/questions`, `/s4/updates/<uid>/receive`, `/s4/questions/<qid>/release` | POST | owner, fund_staff (аналитик = fund_staff) | `cid` или `*` | — (FACT только здесь; внёсший не подтверждает; release — Human Gate, `sent=false`) |
+| `/s4/ui`, `/s4/ui/companies/<cid>` | GET | owner, fund_staff, founder | любой грант; данные — как у `/s4/companies/<cid>/…` (founder — своя компания, иначе 403) | — (HTML-страница поверх `/s4/*`; ссылка в меню `shell_menu.MENU`; investor/expert/buyer и др. → 403) |
 | `/s4/my/questions`, `/s4/questions/<qid>/answer` | GET, POST | founder | только своя компания и только открытые вопросы | — |
 
 Отказ в любом маршруте: без входа — 401 (HTML-GET → redirect `/auth/login`), вошёл, но нет роли/scope или нет CSRF — 403.

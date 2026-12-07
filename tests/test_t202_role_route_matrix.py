@@ -36,6 +36,7 @@ ROUTES = [
     ("GET", "/s1/tasks", ["owner", "fund_staff"], True, M + "50"),
     ("GET", "/s6/gates/synth-gate", ["owner", "fund_staff"], False, M + "55"),
     ("GET", "/s5/today", ["owner", "fund_staff", "investor"], False, M + "58"),
+    ("GET", "/s4/ui", ["owner", "fund_staff", "founder"], False, M + "s4/ui (G6-06)"),
     # админка T-003 и профиль T-004 в матрице отсутствуют
     ("GET", "/profile", ALL, False, NO_MATRIX + ": T-004"),
     ("GET", "/admin/users", ["owner"], False, NO_MATRIX + ": T-003 API-004"),

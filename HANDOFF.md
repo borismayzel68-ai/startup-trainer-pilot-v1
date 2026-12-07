@@ -444,3 +444,9 @@
 - Ограничения прогона: сессии выданы подписанным cookie приложения для синтетических пользователей (реальный Google OAuth не проходился); сервер — локальный, SQLite для ledger и auth. Prod-PostgreSQL через браузер не проверялся.
 - Блокеры кабинета НЕ сняты: (1) полная tenant-изоляция — HOLD, role_grants без tenant (в тестах — только регрессия FIX-02); (2) неизвестно, применялась ли на стенде старая 008_cabinet_questions — реестр версий стенда проверить вручную. Стенд недоступен.
 - Не делалось: merge, deploy, правки master/#155/workflow/секретов. /code-review и /security-review не запускались; независимая приёмка обязательна.
+
+## HQ-030 G6-06: ссылка /s4/ui в меню (Refs #15, #114) — 07.12.2026
+- База строго d12507b. Изменения: `shell_menu.py` (пункт «Реестр обещаний (S4)» для owner/fund_staff/founder, любой грант), `docs/ACCESS_MATRIX.md` (строка GET /s4/ui), тесты `test_t203_role_menu.py` (ожидаемое меню + роль×/s4/ui), `test_t202_role_route_matrix.py` (строка маршрута), `docs/handoff/hq030_stage6_browser_e2e.py` (menu-проверки: owner `w`, expert `x`, buyer `b`; `o` = founder другой компании).
+- Серверные права, auth, роли, миграции, секреты, workflow не менялись.
+- Логи: `hq030_g6_06_browser.log` (Chromium/Playwright, SQLite: 42 проверки, 0 FAIL, 28 исходных сохранены), `hq030_g6_06_pytest_*.log`.
+- DATA GAP: браузер на PostgreSQL не запускался; OAuth не проходился; tenant-изоляция (#114) и реестр миграций стенда не проверялись.

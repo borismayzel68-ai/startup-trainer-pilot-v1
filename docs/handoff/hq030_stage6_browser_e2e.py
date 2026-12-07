@@ -2,8 +2,10 @@
 import os, sys, json, threading, tempfile
 sys.path.insert(0, "/tmp/pw"); sys.path.insert(0, os.getcwd())
 os.environ.setdefault("OPENAI_API_KEY", "test-key"); os.environ["SESSION_DATABASE_URL"] = "sqlite:///:memory:"
-EM = {"f": "e2e-founder@example.test", "a": "e2e-analyst@example.test", "o": "e2e-outsider@example.test", "i": "e2e-investor@example.test"}
-os.environ["AUTH_ALLOWLIST"] = ",".join(f"{EM[k]}:{r}" for k, r in (("f","founder"),("a","fund_staff"),("o","founder"),("i","investor")))
+EM = {"f": "e2e-founder@example.test", "a": "e2e-analyst@example.test", "o": "e2e-outsider@example.test", "i": "e2e-investor@example.test",
+      "w": "e2e-owner@example.test", "x": "e2e-expert@example.test", "b": "e2e-buyer@example.test"}
+ROLE = {"f": "founder", "a": "fund_staff", "o": "founder", "i": "investor", "w": "owner", "x": "expert", "b": "buyer"}  # o = founder of ANOTHER company, not owner
+os.environ["AUTH_ALLOWLIST"] = ",".join(f"{EM[k]}:{r}" for k, r in ROLE.items())
 import app as appmod
 from auth_store import AuthStore
 from datetime import date
@@ -16,7 +18,7 @@ tmp = tempfile.mkdtemp()
 store = AuthStore("sqlite:///" + tmp + "/auth.db"); appmod.app.extensions["auth_store"] = store
 appmod.app.extensions["promise_ledger"] = Ledger(LedgerStore("sqlite:///" + tmp + "/led.db"), today=lambda: date(2026, 12, 7))
 appmod.app.config["AUTH_ENFORCED"] = True
-G = {"f": [("founder", CO)], "a": [("fund_staff", "*")], "o": [("founder", OTHER)], "i": [("investor", "*")]}
+G = {"f": [("founder", CO)], "a": [("fund_staff", "*")], "o": [("founder", OTHER)], "i": [("investor", "*")], "w": [("owner", "*")], "x": [("expert", "*")], "b": [("buyer", "*")]}
 cookies = {}
 for k, e in EM.items():
     u = store.upsert_user(e, "Synthetic " + k)
@@ -37,9 +39,17 @@ with sync_playwright() as pw:
     f, a, o, i = (pages[x] for x in "faoi")
     dlg = []
     for p in pages.values(): p.on("dialog", lambda d: (dlg.append(d.message), d.dismiss()))
-    # menu reachability
+    # menu reachability (G6-06): allowed roles (founder f/o, fund_staff a, owner w) see /s4/ui, click it, get HTTP 200;
+    # investor i, expert x, buyer b: no link, direct URL -> 403
     for k, p in pages.items():
-        p.goto(B + "/"); chk(f"menu[{k}]: link to /s4/ui present", False if p.locator('a[href^="/s4/ui"]').count() == 0 else True, f"count={p.locator('a[href^=\"/s4/ui\"]').count()} status-of-/ ok")
+        p.goto(B + "/"); n = p.locator('nav a[href^="/s4/ui"]').count()
+        if ROLE[k] in ("owner", "fund_staff", "founder"):
+            chk(f"menu[{k}:{ROLE[k]}]: link to /s4/ui present", n == 1, f"count={n}")
+            with p.expect_navigation() as nav: p.click('nav a[href="/s4/ui"]')
+            chk(f"menu[{k}:{ROLE[k]}]: click opens /s4/ui with HTTP 200", nav.value.status == 200 and p.url.rstrip("/").endswith("/s4/ui"), f"status={nav.value.status} url={p.url}")
+        else:
+            chk(f"menu[{k}:{ROLE[k]}]: no link to /s4/ui", n == 0, f"count={n}")
+            r = p.goto(B + "/s4/ui"); chk(f"menu[{k}:{ROLE[k]}]: direct /s4/ui -> 403", r.status == 403, f"status={r.status}")
     # 1 founder: report with XSS payload
     XSS = "<img src=x onerror=window.__xss=1>"
     f.goto(B + "/s4/ui/companies/" + CO); chk("founder page loads", f.locator("#human-gate").count() == 1)

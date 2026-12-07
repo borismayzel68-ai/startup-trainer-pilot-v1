@@ -10,6 +10,8 @@
 MENU = [
     ("Тренажёр", "/", ("founder", "owner"), False, "ACCESS_MATRIX.md:38 (POST /api/start: founder, owner)"),
     ("Кабинет владельца", "/cabinet", ("owner",), False, "ACCESS_MATRIX.md:39 (/cabinet: любая роль); T-205: кабинет owner"),
+    ("Реестр обещаний (S4)", "/s4/ui", ("owner", "fund_staff", "founder"), False,
+     "ACCESS_MATRIX.md: GET /s4/ui — UI_ROLES promise_ledger/ui.py (owner, fund_staff, founder)"),
     ("Пользователи", "/admin/users", ("owner",), True, "нет в матрице; T-003 API-004 (owner, scope *)"),
     ("Сессии", "/admin/sessions", ("owner",), True, "ACCESS_MATRIX.md:45 (owner, только *)"),
 ]
