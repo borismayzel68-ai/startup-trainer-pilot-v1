@@ -1,0 +1,17 @@
+# empty scratch PostgreSQL DB stage6_empty (synthetic), first pass then repeat pass (copied from run output)
+OK  001_roles_access
+OK  002_jobs_queue
+OK  003_dealflow
+OK  004_portfolio_passport
+OK  005_fund_view
+OK  006_pdn_consent
+OK  007_access_invites
+OK  008_promise_ledger
+OK  009_cabinet_questions
+repeat pass: all 9 OK (idempotent)
+# down/up check:
+down OK 009_cabinet_questions
+down OK 008_promise_ledger
+re-up OK 008_promise_ledger.sql
+re-up OK 009_cabinet_questions.sql
+scratch db dropped

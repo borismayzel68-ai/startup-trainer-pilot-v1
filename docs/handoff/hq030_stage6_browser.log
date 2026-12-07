@@ -1,0 +1,37 @@
+S1 CONFIG: S1_TILDA_WEBHOOK_KEY is empty — webhook would accept anyone
+S1 CONFIG: S1_ADMIN_TOKEN missing or shorter than 24 chars
+FAIL menu[f]: link to /s4/ui present count=0 status-of-/ ok
+FAIL menu[a]: link to /s4/ui present count=0 status-of-/ ok
+FAIL menu[o]: link to /s4/ui present count=0 status-of-/ ok
+FAIL menu[i]: link to /s4/ui present count=0 status-of-/ ok
+PASS founder page loads 
+PASS founder: empty state 
+PASS founder: no analyst-only unknown-risk block 
+PASS founder: promise shown after report (no evidence) 
+PASS XSS: payload shown as text, not executed 
+PASS founder: CLAIM after propose, not FACT Promise <img src=x onerror=window.__xss=1>
+
+Срок: 2026-12-31 · статус: OPEN CLAIM — заявлено, не подтверждено кандидат H
+PASS founder: no confirm button 
+PASS analyst: sees unknown-risk block 
+PASS analyst: sees CLAIM + confirm button 
+PASS S5 before confirm: no FACT {"by_status": {"OPEN": 1}, "candidate_miss": 0, "claim": 1, "fact": 0, "total": 1}
+PASS analyst: FACT badge after confirm 
+PASS S5 after confirm: FACT visible {"by_status": {"HIT": 1}, "candidate_miss": 0, "claim": 0, "fact": 1, "total": 1}
+PASS S5: sent=false / human gate sent=False gate=True
+PASS founder sees FACT after reload 
+PASS analyst: question saved as internal 
+PASS founder: unreleased question hidden 
+PASS analyst: released badge 
+PASS founder: question visible after release, XSS inert 
+PASS analyst sees answer 
+PASS CSRF: no token -> 403 
+PASS CSRF: wrong token -> 403 
+PASS outsider founder: company page 403 status=403
+PASS outsider founder: no company data leaked 
+PASS investor: company page 403 status=403
+PASS investor: no company data leaked 
+PASS outsider founder: S5 detail 403 status=403
+PASS no external hosts contacted by browser ['localhost:5055']
+PASS no unexpected JS dialogs []
+SUMMARY: 32 checks, 4 failed
